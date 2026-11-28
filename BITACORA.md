@@ -121,3 +121,13 @@ que es el test correcto de la misma idea.
 - preguntar a Rojas por la agrupación 22-26 y por 620 contra 800;
 - hacer público el repo antes de la entrega;
 - grabar el video si van remotos.
+
+## 2026-11-28 ~02:40 · Regla única para la pregunta 2: el embudo
+
+**Qué pasó:** el usuario notó que la respuesta a la pregunta 2 tenía dos listas y ninguna regla de elección explícita.
+**Qué decidí:** la respuesta es la lista del embudo:
+398 → 89 con la forma (v2, CONGELADO) → 50 con mitades no paralelas → orden por p con nulo de grupos (E5) → 5.
+La lista congelada de la v2 queda como transparencia. El paso 2 se declara como posterior al resultado.
+**Corrección:** QU0231 entra al top 5 directamente por p (49/1001, empatada con QU0501); QU0089 es 50/1001.
+No hacía falta desempate cualitativo, como se había dicho antes.
+**Qué cambió:** `RESULTADOS.md` (nueva §0 y punto 5) y lámina 7 de `PRESENTACION.md`.

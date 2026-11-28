@@ -38,10 +38,17 @@
 - Lo que **no** pudimos distinguir del azar: el arreglo específico de Huánuco más allá de la composición de los grupos.
 - "No forzamos los datos": definimos, congelamos, corrimos y reportamos aunque el resultado no nos favorezca.
 
-## Lámina 7 · Los 5 candidatos (60 s)
-- Lista E4b (mitades no paralelas, nulo de grupos): QU0485 Incahuasi (0.009), QU0392 Ica (0.042),
-  QU0431 Pachacamac (0.043), QU0501 Incahuasi (0.049), **QU0231 Leymebamba** (0.049). 6.º: QU0089 (0.050).
-- 5.º contra 6.º: empate estadístico; QU0231 gana por composición (razón de largo 5.5, sumas 1718 / 1812).
+## Lámina 7 · Los 5 candidatos: el embudo (60 s)
+- Embudo dibujado: **398** fichas → **89** tienen la forma → **50** con mitades que no son copias → ordenadas por p
+  → **5**.
+- p, en una frase: *"de 1000 veces que desordenamos los grupos del propio quipu, cuántas quedan igual de
+  parecidas a Huánuco. Mientras más bajo, menos probable es que sea casualidad."*
+- Resultado: QU0485 Incahuasi (0.009), QU0392 Ica (0.042), QU0431 Pachacamac (0.043), QU0501 Incahuasi (0.049),
+  **QU0231 Leymebamba** (0.049). 6.º: QU0089 (0.050), por una permutación de diferencia.
+- Decirlo en voz alta: el filtro "mitades que no son copias" lo agregamos **después** de ver que la firma recuperaba
+  grupos paralelos.
+- Frase: *"Elegimos los 5 quipus que tienen la forma de Huánuco, cuyas mitades no son copias, y cuya forma es la
+  menos explicable por el azar."*
 - Destacado cualitativo: **QU0244 Leymebamba (UR015)**, con totales **500 / 500**, valores en centenas y anclaje
   verso. La colección de la Laguna de los Cóndores incluye un censo de tributarios (UR6, Urton 2001).
 - Ninguno sobrevive a BH: son **candidatos para un arqueólogo**, con su ficha de evidencia, no hallazgos confirmados.

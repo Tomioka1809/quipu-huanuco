@@ -19,17 +19,48 @@
 4. **Respuesta a la pregunta 3:** en este corpus, las correspondencias con la forma de Huánuco que van más allá
    de la composición de los grupos **no se distinguen del azar**. Lo que sí es regular, y no casual, es el
    paralelismo entre grupos consecutivos.
-5. **Respuesta a la pregunta 2:** presentamos dos listas.
-   - (a) El top 5 de la firma congelada: significativo, pero dominado por grupos paralelos.
-   - (b) Los 5 mejores candidatos con mitades no paralelas (E4b): QU0485 (Incahuasi), QU0392 (Ica), QU0431
-     (Pachacamac), QU0501 (Incahuasi) y QU0231 (Leymebamba). p con nulo de grupos entre 0.009 y 0.049;
-     **ninguno sobrevive a la corrección por comparaciones múltiples**. Son candidatos para revisión
-     arqueológica, no hallazgos confirmados.
+5. **Respuesta a la pregunta 2:** QU0485 (Incahuasi), QU0392 (Ica), QU0431 (Pachacamac), QU0501 (Incahuasi)
+   y QU0231 (Leymebamba). Salen del embudo de §0: tienen la forma, sus mitades no son copias y su forma es la
+   menos explicable por el azar (p con nulo de grupos entre 0.009 y 0.049). **Ninguno sobrevive a la
+   corrección por comparaciones múltiples**: son candidatos para revisión arqueológica, no hallazgos
+   confirmados. El top 5 de la firma congelada (§2) se muestra por transparencia, pero no es la respuesta
+   porque está dominado por grupos paralelos.
 6. **Dos candidatos de Leymebamba (Laguna de los Cóndores)** se parecen cualitativamente al modelo:
    - **QU0231**: mitades muy desiguales en cuerdas (razón 5.5; Huánuco 2.5) y sumas parecidas (1718 contra 1812).
    - **QU0244** (UR015): valores en centenas, **dos totales de 500 y 500** y anclaje verso como el modelo
      (p con nulo de grupos 0.059).
    En esa colección, otro quipu (UR6) fue interpretado por Urton como censo de tributarios. [EXPLORATORIO · FUENTES.md]
+
+## 0. Cómo elegimos los 5: el embudo
+
+Un quipu **representa** el género Huánuco si cumple tres condiciones:
+
+1. tiene la forma;
+2. se parece en lo que distingue a Huánuco: mitades de contenido distinto (estatal frente a local), no una
+   copia del mismo registro;
+3. esa forma no aparece por casualidad.
+
+| Paso | Filtro | Quedan | Fuente | Etiqueta |
+|---|---|---|---|---|
+| 0 | Fichas con cuerdas y datos suficientes | 398 | `resultados/fichas.csv` | — |
+| 1 | Tienen la forma (pasan alguna variante de la firma v2) | 89 | `resultados_v2/fichas.csv` | CONGELADO |
+| 2 | Tienen un candidato con mitades **no paralelas** (no "mismo largo y similitud ≥ 0.8") | 50 | `exploratorio/e4b_resultados/lista.csv` | EXPLORATORIO |
+| 3 | Se ordenan por **p con nulo de grupos** (E5, 1000 permutaciones). p ≤ 0.05 | 6 | idem | EXPLORATORIO |
+| 4 | Los 5 de menor p | **5** | idem | EXPLORATORIO |
+
+**Qué es p:** se desordenan los grupos del propio quipu 1000 veces y se cuenta qué fracción de esas versiones
+queda igual o más parecida a Huánuco que el quipu real. Si p es bajo, la forma no se explica por el contenido
+de sus grupos. Usar p y no el puntaje bruto corrige que los quipus grandes, con muchas particiones posibles,
+encuentren por suerte alguna casi perfecta.
+
+**Por qué no basta el puntaje:** 4 de los 5 primeros de la firma congelada son grupos paralelos (el mismo
+registro repetido), que pasan el paso 1 pero no el 2.
+
+**Declaración:** el paso 2 se agregó **después** de ver que la firma v2 recuperaba sobre todo grupos paralelos
+(BITACORA 00:20). Es una decisión posterior al resultado y se presenta como tal.
+
+**Resultado:** QU0485 (0.009), QU0392 (0.042), QU0431 (0.043), QU0501 (0.049), QU0231 (0.049). El 6.º, QU0089
+(0.050), queda fuera por una permutación de diferencia (50 frente a 49 de 1000). Detalle en §4.
 
 ## 1. Firma v1 (estricta) [CONGELADO]
 
@@ -110,6 +141,10 @@ Ninguno tiene q ≤ 0.10 con BH sobre las 398 fichas evaluables.
 **5.º contra 6.º:** p de 0.049 contra 0.050, prácticamente empatados. Lo que separa a QU0231 es cualitativo:
 mitades de composición muy distinta (razón 5.5, similitud 0.26) y sumas en el orden de los miles, más cerca
 del perfil de Huánuco que QU0089 (sumas de 37 / 26 y totales de 1).
+
+**Corrección (28-nov):** por la regla de orden (p), QU0231 ya entra al top 5 sin desempate. QU0231 y QU0501
+empatan exactamente (49/1001), y QU0089 queda detrás (50/1001). El argumento cualitativo de arriba es
+complementario, no la regla que decide.
 
 ## 5. Límites
 
