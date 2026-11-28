@@ -1,0 +1,13 @@
+{
+  "commit": "ef4947aff18e73f07dd62e64db1944406a8d9a70",
+  "firma": "v1",
+  "n_perm": 10000,
+  "semilla": 20261127,
+  "fichas_total": 587,
+  "fichas_evaluables": 398,
+  "fichas_que_pasan": 0,
+  "esperado_nulo": 0.33866613338666135,
+  "razon": 0.0,
+  "p_corpus": 0.9999999999999996,
+  "segundos": 4.1
+}
