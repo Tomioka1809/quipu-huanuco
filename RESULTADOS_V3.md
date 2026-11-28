@@ -75,11 +75,46 @@ Huánuco, como referencia: 800 / 700 / 800 / 580 / 500 / 500.
 
 **v3 con redondez (pre-registrada, W = 0.7):** QU0187 (Pachacamac), QU0054, QU0309, QU0271 y QU0182 (Pachacamac).
 
-## 5. Conclusión
+## 5. Ronda 4: ideas tomadas de otros [EXPLORATORIO, pre-registrado en 11ee000]
+
+| Ficha | Forma | p | Modelo real entre 180 (X16) | Cuerdas rotas (X17) | Aparece en 8 configuraciones (X18) | Consenso (X15) | Nota del catálogo |
+|---|---|---|---|---|---|---|---|
+| **QU0100** | 0.950 | 0.037 | **3.º** (específico) | 1 de 19 | 2 | 3 de 5 | Los nudos admiten otra lectura (dígitos sueltos) |
+| **QU0054** | 0.949 | 0.038 | **1.º** (específico) | 0 de 14 | **8** | 3 de 5 | Cordón principal remendado antes de la cuerda 51 (los bloques empiezan en la 64) |
+| **QU0501** | 0.926 | 0.017 | **1.º** (específico) | **6 de 23** | 2 | 3 de 5 | Excavación de Inkawasi; sumas como cota inferior |
+| QU0271 | 0.883 | 0.018 | 77.º | 0 de 14 | 4 | < 3 | — |
+| QU0411 | 0.803 | 0.034 | 103.º | 0 de 12 | 2 | 2 | — |
+| 6.º QU0155 | 0.800 | 0.019 | 101.º | 1 de 10 | 1 | < 3 | — |
+| QU0244 | 0.878 | 0.148 | 143.º | 2 de 14 | 0 | 3 de 5 | Valores revisados en 2004; dos subsidiarias podrían ser otro quipu |
+
+Líneas base del corpus: el modelo real queda en el 5 % superior en el 22 % de las fichas con candidato; el 16 % de las
+cuerdas de nivel 1 están rotas o cortadas. Los nudos de dirección "U" de QU0100 y QU0054 son un rasgo de las fichas
+de Ascher (AS), que no registran dirección, y no afectan los valores.
+
+- **X16 · Modelos falsos** (idea de una propuesta pública): se cambió el orden de las seis sumas de Huánuco en sus 179
+  permutaciones. **QU0100, QU0054 y QU0501 calzan con el Huánuco real mejor que con casi todos los modelos falsos**:
+  su parecido es específico, no una regularidad general de los quipus. QU0271, QU0411 y QU0244 calzan igual o mejor
+  con modelos falsos. Como grupo, el top 5 no difiere de la línea base (Mann-Whitney p = 0.13), por esos dos.
+- **X17 · Auditoría en Large** (idea de una propuesta pública): QU0501 tiene 6 de 23 cuerdas rotas, así que sus sumas son
+  cotas inferiores. Para QU0100, el catálogo advierte que sus nudos admiten otra lectura.
+- **X18 · Sensibilidad y 5.º contra 6.º** (idea de una propuesta pública, una propuesta pública y Nivel 3): solo **QU0054** aparece en las 8
+  configuraciones de pesos y umbrales. QU0411 (5.º) y QU0155 (6.º) están prácticamente empatados: forma 0.803 frente a
+  0.800, ninguno específico. El 5.º puesto es frágil y se presenta así.
+- **Validación cruzada externa:** una propuesta pública ETNO-26, con un método distinto (ventanas de 26 cuerdas), pone a
+  **QU0501** en su 2.º lugar.
+- **Fichas visuales:** `resultados_v3/fichas/<quipu>.png` muestran cada candidato debajo de Huánuco
+  (`scripts/fichas_v3.py`).
+
+**Núcleo robusto.** Tres quipus pasan las cuatro pruebas: p ≤ 0.05, parecido específico, consenso de 3 métodos y
+control físico informado. Son **QU0100, QU0054 y QU0501**. Es una lista depurada, declarada además del top 5, no en
+su lugar.
+
+## 6. Conclusión
 
 - **Pregunta 2:** la solución integrada propone QU0100, QU0054, QU0501, QU0271 y QU0411. Es el detector con
-  mejor potencia probada a igual tasa de falsos positivos. Tres de los cinco tienen apoyo de otros métodos
-  independientes.
+  mejor potencia probada a igual tasa de falsos positivos. Su núcleo robusto son **QU0100, QU0054 y QU0501**: su
+  parecido es específico de Huánuco y tienen apoyo de otros métodos (QU0501 también de otro equipo). QU0271 y
+  QU0411 se presentan como candidatos débiles.
 - **Pregunta 3:** ningún método, incluido el integrado, encuentra más quipus tipo Huánuco que los que da el azar.
   Como la potencia es alta (≥ 88 % con hasta 30 % de ruido), el resultado negativo es informativo: si el
   género existiera en el corpus con su agrupación registrada, lo habríamos visto. Los cinco son candidatos para

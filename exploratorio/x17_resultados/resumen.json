@@ -1,0 +1,87 @@
+{
+  "linea_base": {
+    "rotas": 0.1634,
+    "dir_incierta": 0.0877,
+    "notas": 0.0261,
+    "n_cuerdas": 33923
+  },
+  "candidatos": {
+    "QU0100#1": {
+      "cuerdas_bloques": 19,
+      "auditadas": 19,
+      "rotas_o_cortadas": 1,
+      "nudos_direccion_incierta": 19,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "1. AS087, AS089, AS090, AS092, and AS094 are associated in that the Museum designates them all as donated by Gaffron, and gives Peru as the provenance.  For a comparison of them, see AS087.\n2. AS090 is also discussed by Nordenskiold (see Introduction, Table 3).\n3. Long knots and figure eight knots appear in all 3 knot positions.  No single knots appear.  The numerical interpretation in the table is based on the positions of the knot clusters rather than on the type of knots used and their positions.  An interpretation fo the knot clusters as individual digits is also possible.\n4. When the knot clusters are interpreted as individual digits, each group of pendants can be viewed as 3 parallel rows of digits.",
+      "en_duda_por_roturas": true
+    },
+    "QU0054#1": {
+      "cuerdas_bloques": 14,
+      "auditadas": 14,
+      "rotas_o_cortadas": 0,
+      "nudos_direccion_incierta": 14,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "1.   The main cord is mended beginning at 15.0 cm and continuing for 1.0 cm to just after pendant 51.  One or more pendants could be missing.  (In observations 2 & 4, we assume a pendant is missing between pendants 48 and 49.)\n2.   The quipu is viewed in 3 parts: Part I is 6 groups of 6 pendants each; Part II is 4 groups of 4 pendants each; and Part III is 6 groups of 6 pendants each.\n3.   PART I:\n4.   PART II:\n5.   PART III:\n4i* Group 4 is subdivided by color: the first 3 pendants are one color, the last 3 another color, and the top cord is yet another color.",
+      "en_duda_por_roturas": false
+    },
+    "QU0501#1": {
+      "cuerdas_bloques": 23,
+      "auditadas": 23,
+      "rotas_o_cortadas": 6,
+      "nudos_direccion_incierta": 0,
+      "notas_cuerda": [],
+      "estado_quipu": null,
+      "completo": null,
+      "notas_quipu": "Sector A, Subsector 1, U.A. 4, Unidad 20N, UE 17",
+      "en_duda_por_roturas": true
+    },
+    "QU0271#1": {
+      "cuerdas_bloques": 14,
+      "auditadas": 14,
+      "rotas_o_cortadas": 0,
+      "nudos_direccion_incierta": 0,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "1.) Pendant cord thickness ranges from 0.10 to 0.18.",
+      "en_duda_por_roturas": false
+    },
+    "QU0411#1": {
+      "cuerdas_bloques": 12,
+      "auditadas": 12,
+      "rotas_o_cortadas": 0,
+      "nudos_direccion_incierta": 0,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "Needlework bundle at beginning of main cord",
+      "en_duda_por_roturas": false
+    },
+    "QU0155#1": {
+      "cuerdas_bloques": 10,
+      "auditadas": 10,
+      "rotas_o_cortadas": 1,
+      "nudos_direccion_incierta": 0,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "See AS100 for full listing of Ica khipus.",
+      "en_duda_por_roturas": true
+    },
+    "QU0244#1": {
+      "cuerdas_bloques": 14,
+      "auditadas": 14,
+      "rotas_o_cortadas": 2,
+      "nudos_direccion_incierta": 0,
+      "notas_cuerda": [],
+      "estado_quipu": "",
+      "completo": 0.0,
+      "notas_quipu": "1.  (khipu 257)\n2.  5s4 y 5s5 son los dos extremos de un hilo que se enlaca en un nudo que se encuentran a 12.5 cm a lo largo del pen. #5 *es bien probable que los subsidiarios 5s4 y 5s5 se constituyen el cordon principl (con valores) de khipu independente.\n3.  El Nudo finl de 5s5s2 tiene la forma de nudo simple en Z. \nSome cord values changed 11/17/2004 by carrie brezine based on reevalution of knot positions. ",
+      "en_duda_por_roturas": true
+    }
+  }
+}

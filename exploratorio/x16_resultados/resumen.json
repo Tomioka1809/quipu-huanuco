@@ -1,0 +1,54 @@
+{
+  "n_modelos": 180,
+  "fichas": 112,
+  "candidatos": {
+    "QU0100#1": {
+      "rango": 3,
+      "forma_real": 0.9498,
+      "mejor_forma": 0.9567,
+      "especifico": true
+    },
+    "QU0054#1": {
+      "rango": 1,
+      "forma_real": 0.9491,
+      "mejor_forma": 0.9491,
+      "especifico": true
+    },
+    "QU0501#1": {
+      "rango": 1,
+      "forma_real": 0.9256,
+      "mejor_forma": 0.9256,
+      "especifico": true
+    },
+    "QU0271#1": {
+      "rango": 77,
+      "forma_real": 0.8835,
+      "mejor_forma": 0.9488,
+      "especifico": false
+    },
+    "QU0411#1": {
+      "rango": 103,
+      "forma_real": 0.8026,
+      "mejor_forma": 0.8916,
+      "especifico": false
+    },
+    "QU0155#1": {
+      "rango": 101,
+      "forma_real": 0.7995,
+      "mejor_forma": 0.881,
+      "especifico": false
+    },
+    "QU0244#1": {
+      "rango": 143,
+      "forma_real": 0.8779,
+      "mejor_forma": 0.9714,
+      "especifico": false
+    }
+  },
+  "base": {
+    "mediana": 30.0,
+    "frac_especifico": 0.223
+  },
+  "top5_mediana": 3.0,
+  "mann_whitney_p": 0.12580334799709864
+}

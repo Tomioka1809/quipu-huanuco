@@ -68,6 +68,15 @@ Requerida por las bases (§9).
   - escritura del código del detector y de los tests.
 - Las decisiones de diseño las aprobó el equipo, que puede explicar cada módulo.
 
+| Módulo | Qué hizo la IA | Qué decidió o revisó el equipo |
+|---|---|---|
+| `firma.md`, `firma_v2.md`, `firma_v3.md` | Redacción de las definiciones y pre-registros | Criterios, tolerancias y regla de selección |
+| `src/quipu_huanuco/` (`cargar`, `firma`, `firma_v2`, `firma_v3`, `nulo`) | Código del detector y de los nulos | Revisión y controles con QU1001 |
+| `tests/` | Controles positivos y negativos | Qué debe pasar antes de congelar |
+| `exploratorio/` (E1-E6, X1-X18) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
+| `scripts/` (corridas, demo, fichas, verificación) | Código | Ejecución y verificación (`verificar.py`) |
+| Comparación con otros (Ronda 4) | Lectura de sus repos públicos y adaptación de sus ideas | Qué ideas adoptar |
+
 ## Datos
 
 El dataset (Open Quipu, basado en Open Khipu Repository 2.1.0) y los materiales oficiales **no se
