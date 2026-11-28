@@ -131,3 +131,12 @@ La lista congelada de la v2 queda como transparencia. El paso 2 se declara como 
 **Corrección:** QU0231 entra al top 5 directamente por p (49/1001, empatada con QU0501); QU0089 es 50/1001.
 No hacía falta desempate cualitativo, como se había dicho antes.
 **Qué cambió:** `RESULTADOS.md` (nueva §0 y punto 5) y lámina 7 de `PRESENTACION.md`.
+
+## 2026-11-28 ~03:00 · Búsqueda de antecedentes
+
+**Qué pasó:** búsqueda web de competiciones, artículos y métodos parecidos. Resumen en `INVESTIGACION.md`.
+**Hallazgos clave:**
+- no hay otra competición de quipus;
+- el precedente directo es Medrano y Urton 2018 (documento ↔ quipu);
+- un reanálisis de 2026 (arXiv 2610.38580) muestra que el tamaño y el catalogador generan estructura aparente que desaparece frente a un nulo.
+**Qué decidí:** proponer X1 (sesgo de catalogador) y X2 (totales = cuerdas suma) como los experimentos más útiles antes de la entrega. No se ejecutaron todavía.
