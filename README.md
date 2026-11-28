@@ -19,7 +19,9 @@ etnohistórica están en [`firma.md`](firma.md). Las decisiones de diseño, con 
    - `datos/corpus/`: `git clone https://github.com/open-quipu/quipus` en el commit `00f56d7`
    - `datos/huanuco_QU1001/`: archivos de https://hackatonquipu.com/recursos/huanuco/
 2. `uv sync`
-3. `uv run pytest -s`: corre los controles de la firma (modelo de Rojas, lectura de Murra, negativos).
+3. `uv run pytest -s`: corre los controles de las firmas v1 y v2.
+4. `uv run python scripts/correr_corpus.py` (v1) y `uv run python scripts/correr_corpus_v2.py` (v2).
+5. `uv run python scripts/demo.py` y abrir `demo/index.html` (demo local; no se versiona porque contiene datos del corpus).
 
 ## Estructura
 
@@ -31,10 +33,23 @@ etnohistórica están en [`firma.md`](firma.md). Las decisiones de diseño, con 
 | `src/quipu_huanuco/nulo.py` | Test de permutaciones y Benjamini-Hochberg |
 | `tests/` | Controles positivos y negativos |
 | `consejo/` | Consejo de 5 agentes que definió la firma v1 |
+| `firma_v2.md`, `src/quipu_huanuco/firma_v2.py` | Grilla de 9 variantes con búsqueda corregida |
+| `scripts/` | Corridas (`correr_corpus*.py`), evidencia, reestudio, demo |
+| `resultados/`, `resultados_v2/` | Resultados congelados v1 y v2 |
+| `exploratorio/` | Análisis posteriores, rotulados (E1, E2, E3) |
+| `BITACORA.md`, `FUENTES.md` | Decisiones en orden y fuentes verificadas |
 
 ## Uso del corpus
 
-*Pendiente*: qué fichas se evaluaron, cuáles no y por qué, y qué evidencia se obtuvo.
+- **Fuente:** Open Quipu Medium (600 quipus, commit `00f56d7`). Solo cuerdas de nivel 1; cada registro KH es una ficha.
+- **Fichas:** 587 con cuerdas de nivel 1. **398 evaluables** (≥ 4 grupos y ≥ 10 cuerdas); 189 no evaluables, con su
+  motivo en `resultados/fichas.csv`.
+- **Faltantes:** vacío ≠ 0. Solo entran al ranking los candidatos con todas sus cuerdas con valor.
+- **Firma v1 (estricta, congelada):** 0 de 398 fichas. Esperado por azar: 0.34. Sin candidatos a reestudio (`resultados/reestudio.csv`).
+- **Firma v2 (grilla de 9 variantes, congelada, posterior a la v1):** 89 fichas pasan al menos una variante. Exceso
+  significativo frente al nulo de cuerdas (p corregido < 1e-4), pero gran parte se explica por grupos paralelos
+  (exploratorios E1 y E2). Ver `resultados_v2/` y `exploratorio/`.
+- **Evidencia por candidato:** `resultados_v2/evidencia_top6.md` (cuerdas, valores, colores, anclaje, museo, procedencia, imagen).
 
 ## Declaración de uso de IA
 

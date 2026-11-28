@@ -42,3 +42,33 @@ Plan:
 3. análisis exploratorios rotulados;
 4. demo visual;
 5. verificación de fuentes e informe.
+
+## 2026-11-28 ~00:10 · Firma v2 pre-registrada, congelada y corrida
+
+**Qué pasó:** grilla cerrada de 9 variantes (N1 estricta, N2 totales flexibles, N3 sin totales × t 0.10/0.20/0.30),
+con test min-p de Westfall-Young. Controles: Rojas p = 0.003; Rojas con 22-26 en un grupo p = 0.008 (falla N1, pasa N2);
+Murra p = 0.046; corpus sintético nulo p = 0.55 y con señal p = 0.0005. Tag `firma-v2` (commit a8c457b).
+Antes del tag se corrigieron dos cosas, sin usar el corpus: N2 (S2 = cuerda siguiente) y el criterio de Murra en N3 (d = 0.203).
+**Resultado:** N1 = 0. N2@0.10: 31 fichas frente a 11.9 esperadas; p_global corregido < 1e-4. 89 fichas pasan alguna variante.
+**Qué decidí:** no creerlo sin revisar los candidatos uno por uno.
+
+## 2026-11-28 ~00:20 · Revisión a mano: los mejores candidatos son grupos paralelos
+
+**Qué pasó:** los primeros del top son pares de grupos consecutivos con perfiles casi iguales
+(QU0219: 1, 9, 1, 9, 1, 9 dos veces; QU0451: 153, 14… en ambos).
+**Por qué importa:** el nulo de cuerdas destruye el paralelismo entre grupos. El exceso podría ser una propiedad
+genérica de los quipus (registros repetidos o pareados, documentados por Urton y Chu en Inkawasi) y no algo
+específico de Huánuco, cuyas mitades tienen composición distinta.
+**Qué decidí:** dos exploratorios rotulados.
+- E1: nulo de grupos enteros. Es más estricto, solo puede quitar afirmaciones.
+- E2: clasificar las mitades en paralelas, intermedias o distintas.
+
+## 2026-11-28 ~00:30 · E2, reestudio y E3
+
+**E2:** de 89 candidatos, 52 son paralelos, 26 intermedios y 11 distintos (referencia: Rojas 2.5 / 0.52 → distinto).
+**Reestudio (v1 §6):** QU0118#1 y QU0267#1 no pasarían con ningún valor de 0 a 5000 en su cuerda sin nudos.
+La v1 no tiene candidatos a reestudio.
+**E3 (segunda opinión por similitud de rasgos globales):** solapamiento de 5 con la v2 en el top 30, frente a 6.9
+esperados; p = 0.86. No corrobora la firma. QU1001 es atípico en valores redondos (z = 3.5), lo que domina la distancia.
+**Nota:** el primer commit de `exploratorio/e1_resultados/` contenía la corrida de prueba con 200 permutaciones;
+la de 1000 se commitea aparte.

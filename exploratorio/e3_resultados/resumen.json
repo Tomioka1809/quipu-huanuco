@@ -1,0 +1,99 @@
+{
+  "fichas": 386,
+  "pasan_v2": 89,
+  "top_n": 30,
+  "pasan_v2_en_top": 5,
+  "esperado": 6.92,
+  "p_hipergeometrica": 0.8643838114158686,
+  "rasgos_QU1001_z": [
+    0.73,
+    3.54,
+    1.1,
+    1.65,
+    -1.01,
+    -1.17,
+    0.91
+  ],
+  "top10": [
+    {
+      "puesto": 1,
+      "ficha": "QU0442#1",
+      "procedencia": "Ica",
+      "distancia": 0.802,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    },
+    {
+      "puesto": 2,
+      "ficha": "QU0269#1",
+      "procedencia": "Pueblo Libre, Lima, Peru",
+      "distancia": 2.064,
+      "pasa_v2": true,
+      "nivel_v2": "N2"
+    },
+    {
+      "puesto": 3,
+      "ficha": "QU0184#1",
+      "procedencia": "Pachacamac",
+      "distancia": 2.561,
+      "pasa_v2": true,
+      "nivel_v2": "N2"
+    },
+    {
+      "puesto": 4,
+      "ficha": "QU0434#1",
+      "procedencia": "Ica/Pisco",
+      "distancia": 2.806,
+      "pasa_v2": true,
+      "nivel_v2": "N2"
+    },
+    {
+      "puesto": 5,
+      "ficha": "QU0568#1",
+      "procedencia": "",
+      "distancia": 3.034,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    },
+    {
+      "puesto": 6,
+      "ficha": "QU0552#1",
+      "procedencia": "Costa Central, Huacho",
+      "distancia": 3.074,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    },
+    {
+      "puesto": 7,
+      "ficha": "QU0228#1",
+      "procedencia": "",
+      "distancia": 3.148,
+      "pasa_v2": true,
+      "nivel_v2": "N2"
+    },
+    {
+      "puesto": 8,
+      "ficha": "QU0118#1",
+      "procedencia": "Marquez",
+      "distancia": 3.203,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    },
+    {
+      "puesto": 9,
+      "ficha": "QU0138#1",
+      "procedencia": "Ica",
+      "distancia": 3.246,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    },
+    {
+      "puesto": 10,
+      "ficha": "QU0379#1",
+      "procedencia": "Valle de Ica Hacienda Callango Ocucaje",
+      "distancia": 3.3,
+      "pasa_v2": false,
+      "nivel_v2": ""
+    }
+  ]
+}

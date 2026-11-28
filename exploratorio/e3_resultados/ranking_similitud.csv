@@ -1,0 +1,387 @@
+puesto,ficha,procedencia,distancia,pasa_v2,nivel_v2
+1,QU0442#1,Ica,0.802,False,
+2,QU0269#1,"Pueblo Libre, Lima, Peru",2.064,True,N2
+3,QU0184#1,Pachacamac,2.561,True,N2
+4,QU0434#1,Ica/Pisco,2.806,True,N2
+5,QU0568#1,,3.034,False,
+6,QU0552#1,"Costa Central, Huacho",3.074,False,
+7,QU0228#1,,3.148,True,N2
+8,QU0118#1,Marquez,3.203,False,
+9,QU0138#1,Ica,3.246,False,
+10,QU0379#1,Valle de Ica Hacienda Callango Ocucaje,3.3,False,
+11,QU0420#1,Pachacamac,3.311,False,
+12,QU0449#1,Pisco,3.317,False,
+13,QU0064#1,Hacienda Ullujalla y Callengo,3.43,False,
+14,QU0046#1,"Maranga, Huaca 1",3.451,False,
+15,QU0569#1,,3.475,False,
+16,QU0135#1,Marquez,3.509,False,
+17,QU0004#1,,3.562,False,
+18,QU0150#1,Ica,3.581,False,
+19,QU0180#1,,3.602,False,
+20,QU0370#1,Donation from the collection Belli,3.639,False,
+21,QU0218#1,,3.648,False,
+22,QU0353#1,"Playa Miller #6, Arica, Chile",3.672,False,
+23,QU0031#1,"La puntilla, between Paracas and Pisco",3.678,False,
+24,QU0458#1,,3.685,False,
+25,QU0136#1,Marquez,3.687,False,
+26,QU0190#1,near Lima,3.699,True,N2
+27,QU0376#1,Hacienda Ullujalla y Callengo,3.708,False,
+28,QU0055#1,,3.754,False,
+29,QU0051#1,,3.793,False,
+30,QU0505#1,"Huaca San Pedro, Armatambo",3.835,False,
+31,QU0030#1,Aankoop,3.84,True,N3
+32,QU0145#1,Marquez,3.859,False,
+33,QU0425#1,Pachacamac,3.896,False,
+34,QU0391#1,Ica,3.933,False,
+35,QU0566#1,,3.939,False,
+36,QU0405#1,Chuquitanta,3.981,False,
+37,QU0029#1,,4.046,False,
+38,QU0168#1,Pachacamac,4.046,False,
+39,QU0377#1,,4.061,False,
+40,QU0430#1,,4.075,False,
+41,QU0493#1,Incahuasi,4.084,True,N3
+42,QU0479#1,Incahuasi,4.106,True,N2
+43,QU0117#1,Marquez,4.125,False,
+44,QU0475#1,Pachacamac,4.148,False,
+45,QU0441#1,Pachacamac,4.156,True,N2
+46,QU0506#1,"Huaca San Pedro, Armatambo",4.158,False,
+47,QU0105#1,Pachacamac,4.189,True,N2
+48,QU0571#1,,4.196,False,
+49,QU0431#1,Pachacamac,4.196,True,N2
+50,QU0492#1,Incahuasi,4.204,True,N2
+51,QU0450#1,Pisco,4.262,False,
+52,QU0428#1,,4.265,False,
+53,QU0244#1,Leymebamba,4.272,True,N2
+54,QU0344#1,Huacho,4.282,False,
+55,QU0477#1,Incahuasi,4.294,False,
+56,QU0483#1,Incahuasi,4.298,False,
+57,QU0445#1,Ica,4.313,True,N2
+58,QU0032#1,,4.34,True,N2
+59,QU0524#1,Pachacamac,4.346,False,
+60,QU0427#1,,4.385,False,
+61,QU0212#1,probably Central Coast Late Period,4.402,False,
+62,QU0231#1,Leymebamba,4.404,True,N2
+63,QU0497#1,Incahuasi,4.424,False,
+64,QU0354#1,Lluta Valley,4.428,False,
+65,QU0197#1,,4.435,False,
+66,QU0356#1,Lluta Valley,4.438,False,
+67,QU0501#1,Incahuasi,4.438,True,N2
+68,QU0317#1,,4.441,False,
+69,QU0189#1,near Lima,4.443,True,N3
+70,QU0459#1,Ica,4.47,False,
+71,QU0399#1,Chuquitanta,4.476,True,N2
+72,QU0313#1,Santa,4.481,False,
+73,QU0128#1,Ica,4.483,False,
+74,QU0341#1,Paracas,4.489,False,
+75,QU0461#1,,4.492,False,
+76,QU0455#1,Huacho,4.506,False,
+77,QU0161#1,Ocucaje,4.516,True,N2
+78,QU0028#1,,4.518,False,
+79,QU0469#1,Pachacamac,4.52,False,
+80,QU0159#1,Ocucaje,4.522,False,
+81,QU0100#1,Peru,4.528,True,N2
+82,QU0413#1,"Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)",4.534,False,
+83,QU0333#1,Nazca,4.536,False,
+84,QU0308#1,,4.537,False,
+85,QU0041#1,Pachacamac,4.548,True,N2
+86,QU0247#1,Leymebamba,4.567,False,
+87,QU0260#1,,4.573,False,
+88,QU0355#1,Lluta Valley,4.578,False,
+89,QU0329#1,,4.588,False,
+90,QU0125#1,Between Ica and Pisco,4.593,False,
+91,QU0426#1,,4.612,True,N2
+92,QU0201#1,Pachacamac,4.612,False,
+93,QU0521#1,Pachacamac,4.616,False,
+94,QU0283#1,,4.618,False,
+95,QU0507#1,"Armatambo, Huaca San Pedro",4.618,True,N2
+96,QU0245#1,Leymebamba,4.622,False,
+97,QU0416#1,"Peru, Fundort: Pachacmac",4.634,False,
+98,QU0386#1,Valle de Ica Hacienda Callango Ocucaje,4.637,False,
+99,QU0467#1,Pachacamac,4.637,True,N3
+100,QU0157#1,Pachacamac,4.648,False,
+101,QU0009#1,,4.649,False,
+102,QU0567#1,,4.66,False,
+103,QU0436#1,Pachacamac,4.66,False,
+104,QU0120#1,Ica,4.66,True,N2
+105,QU0242#1,Leymebamba,4.667,False,
+106,QU0258#1,,4.685,False,
+107,QU0047#1,,4.689,False,
+108,QU0489#1,Incahuasi,4.691,True,N3
+109,QU0498#1,Incahuasi,4.7,False,
+110,QU0172#1,Between Ica and Pisco,4.714,False,
+111,QU0440#1,Ocucaje,4.715,False,
+112,QU0303#1,Huaquerones,4.731,False,
+113,QU0021#1,,4.736,True,N2
+114,QU0271#1,,4.748,False,
+115,QU0234#1,Leymebamba,4.753,False,
+116,QU0241#1,Leymebamba,4.757,False,
+117,QU0286#1,Huaquerones,4.765,False,
+118,QU0412#1,,4.774,False,
+119,QU0504#1,Incahuasi,4.783,False,
+120,QU0277#1,,4.791,False,
+121,QU0266#1,,4.803,False,
+122,QU0395#1,,4.81,False,
+123,QU0417#1,Ica,4.837,True,N3
+124,QU0171#1,Between Ica and Pisco,4.843,False,
+125,QU0162#1,Ica,4.845,False,
+126,QU0406#1,"Chancay, Central Coast",4.849,False,
+127,QU0224#1,,4.852,False,
+128,QU0309#1,,4.863,False,
+129,QU0409#1,"Hda. Huando, Chancay",4.865,False,
+130,QU0486#1,Incahuasi,4.867,False,
+131,QU0347#1,Pachacamac,4.872,False,
+132,QU0312#1,Santa,4.893,True,N2
+133,QU0219#1,,4.902,True,N2
+134,QU0318#1,,4.913,False,
+135,QU0474#1,Pachacamac,4.937,False,
+136,QU0437#1,Pachacamac,4.942,False,
+137,QU0485#1,Incahuasi,4.953,True,N2
+138,QU0418#1,Huacho,4.954,True,N3
+139,QU0296#1,Huaquerones,4.959,False,
+140,QU0276#1,,4.961,True,N2
+141,QU0335#1,Pachacamac,4.975,False,
+142,QU0446#1,Ica,4.975,False,
+143,QU0472#1,,4.976,False,
+144,QU0006#1,,4.979,False,
+145,QU0148#1,Nazca,4.987,True,N2
+146,QU0183#1,Ica,4.989,False,
+147,QU0010#1,,4.991,False,
+148,QU0158#1,Ica,5.017,False,
+149,QU0163#1,Pachacamac,5.03,False,
+150,QU0134#1,Ica,5.032,False,
+151,QU0094#1,,5.037,True,N2
+152,QU0510#1,"Armatambo, Huaca San Pedro",5.038,False,
+153,QU0371#1,,5.041,False,
+154,QU0565#1,foothills of Cerro Solar,5.041,False,
+155,QU0529#1,Pachacamac,5.045,False,
+156,QU0101#1,,5.046,True,N2
+157,QU0336#1,,5.047,False,
+158,QU0124#1,Between Ica and Pisco,5.048,True,N2
+159,QU0373#1,Hacienda Ullujalla y Callengo,5.051,False,
+160,QU0114#1,Ica,5.052,False,
+161,QU0572#1,,5.055,True,N2
+162,QU0174#1,Ica,5.061,False,
+163,QU0471#1,Ica,5.068,False,
+164,QU0035#1,,5.068,False,
+165,QU0256#1,Atarco,5.087,False,
+166,QU0293#1,Huaquerones,5.089,False,
+167,QU0534#1,Pachacamac,5.092,False,
+168,QU0393#1,,5.094,False,
+169,QU0108#1,Between Ica and Pisco,5.097,False,
+170,QU0246#1,Leymebamba,5.109,False,
+171,QU0057#1,,5.111,True,N2
+172,QU0182#1,Pachacamac,5.115,True,N3
+173,QU0176#1,Ica,5.122,True,N2
+174,QU0457#1,,5.127,False,
+175,QU0248#1,Leymebamba,5.129,False,
+176,QU0095#1,,5.13,False,
+177,QU0110#1,Ica,5.13,True,N2
+178,QU0175#1,Pachacamac,5.134,False,
+179,QU0494#1,Incahuasi,5.136,False,
+180,QU0001#1,,5.136,False,
+181,QU0164#1,Ica,5.147,False,
+182,QU0198#1,,5.156,False,
+183,QU0229#1,Nazca,5.158,True,N3
+184,QU0452#1,Pachacamac,5.158,False,
+185,QU0423#1,Pachacamac,5.162,False,
+186,QU0280#1,Atarco,5.162,True,N2
+187,QU0270#1,"Pueblo Libre, Lima, Peru",5.166,False,
+188,QU0278#1,,5.173,False,
+189,QU0298#1,Huaquerones,5.174,False,
+190,QU0239#1,Leymebamba,5.177,True,N2
+191,QU0348#1,Pachacamac,5.177,False,
+192,QU0435#1,Pachacamac,5.182,False,
+193,QU0193#1,,5.198,False,
+194,QU0463#1,Ica,5.2,True,N2
+195,QU0156#1,Pachacamac,5.206,True,N2
+196,QU0540#1,Pachacamac,5.208,True,N3
+197,QU0432#1,Pisco,5.211,False,
+198,QU0465#1,Pachacamac,5.22,True,N2
+199,QU0462#1,,5.22,False,
+200,QU0007#1,,5.231,False,
+201,QU0263#1,,5.234,False,
+202,QU0390#1,Ica,5.236,False,
+203,QU0143#1,Pachacamac,5.26,False,
+204,QU0535#1,Pachacamac,5.26,False,
+205,QU0415#1,"Huaca Perez, Lima (a.k.a Hda. Infantas and Tambo Inca)",5.261,False,
+206,QU0027#1,,5.274,False,
+207,QU0570#1,,5.275,False,
+208,QU0424#1,Pachacamac,5.276,False,
+209,QU0153#1,Ica,5.277,False,
+210,QU0265#1,,5.282,True,N2
+211,QU0222#1,"Huaura Valley, near Lima, on Santa Rosalia Hacienda",5.289,False,
+212,QU0548#1,Pachacamac,5.292,True,N2
+213,QU0076#1,,5.294,True,N2
+214,QU0407#1,,5.307,False,
+215,QU0575#1,,5.314,False,
+216,QU0419#1,Pachacamac,5.315,False,
+217,QU0250#1,Leymebamba,5.322,True,N2
+218,QU0072#1,,5.326,False,
+219,QU0191#1,Ica,5.33,False,
+220,QU0013#1,,5.346,False,
+221,QU0554#1,Costa Sur,5.347,False,
+222,QU0078#1,"Monte de Cacatilla, Valle de Nazca",5.348,True,N2
+223,QU0520#1,Pachacamac,5.358,True,N2
+224,QU0325#1,,5.363,False,
+225,QU0537#1,Pachacamac,5.367,False,
+226,QU0454#1,Huacho,5.369,False,
+227,QU0056#1,,5.369,False,
+228,QU0098#1,Huacho,5.371,True,N3
+229,QU0054#1,,5.373,True,N2
+230,QU0514#1,"Armatambo, Huaca San Pedro",5.379,False,
+231,QU0026#1,,5.394,False,
+232,QU0226#1,,5.402,True,N2
+233,QU0350#1,,5.403,False,
+234,QU0389#1,"Huando, Chancay, Peru (Gaffron Collection)",5.406,False,
+235,QU0555#1,,5.413,False,
+236,QU0551#1,"Ullujaya, Ocucaje, Ica",5.417,False,
+237,QU0102#1,Peru,5.418,True,N2
+238,QU0546#1,Pachacamac,5.418,False,
+239,QU0369#1,Acari,5.421,False,
+240,QU0547#1,Pachacamac,5.426,True,N2
+241,QU0254#1,,5.427,False,
+242,QU0339#1,Paracas,5.433,False,
+243,QU0152#1,Nazca,5.433,True,N2
+244,QU0107#1,Pachacamac,5.435,False,
+245,QU0099#1,Peru,5.438,False,
+246,QU0177#1,Pachacamac,5.45,False,
+247,QU0088#1,"Hacienda Copara, Nazca",5.457,False,
+248,QU0240#1,Leymebamba,5.457,False,
+249,QU0037#1,,5.465,False,
+250,QU0279#1,,5.472,False,
+251,QU0255#1,Atarco,5.473,False,
+252,QU0300#1,Huaquerones,5.476,True,N3
+253,QU0515#1,"Armatambo, Huaca San Pedro",5.476,False,
+254,QU0238#1,Leymebamba,5.482,False,
+255,QU0559#1,"Región Sur, Quillagua, Valle de Loa",5.483,False,
+256,QU0288#1,Huaquerones,5.488,False,
+257,QU0187#1,Pachacamac,5.488,True,N2
+258,QU0284#1,Huaquerones,5.489,False,
+259,QU0181#1,,5.506,True,N2
+260,QU0249#1,Leymebamba,5.514,False,
+261,QU0262#1,,5.514,False,
+262,QU0332#1,,5.519,False,
+263,QU0008#1,,5.523,False,
+264,QU0060#1,,5.524,False,
+265,QU0211#1,,5.527,True,N2
+266,QU0049#1,,5.533,False,
+267,QU0140#1,Nazca,5.536,False,
+268,QU0070#1,,5.542,True,N3
+269,QU0290#1,Huaquerones,5.544,False,
+270,QU0470#1,Pachacamac,5.557,False,
+271,QU0448#1,Pachacamac,5.557,False,
+272,QU0316#1,,5.561,False,
+273,QU0297#1,Puruchuco,5.561,False,
+274,QU0561#1,,5.566,False,
+275,QU0392#1,"Ica Valley, near Callango",5.568,True,N2
+276,QU0394#1,,5.57,False,
+277,QU0488#1,Incahuasi,5.575,False,
+278,QU0536#1,Pachacamac,5.576,False,
+279,QU0562#1,"Armatambo, Lima, Central Coast",5.577,False,
+280,QU0251#1,Leymebamba,5.582,False,
+281,QU0460#1,,5.587,False,
+282,QU0560#1,,5.592,False,
+283,QU0146#1,Pachacamac,5.594,False,
+284,QU0169#1,,5.601,False,
+285,QU0499#1,Incahuasi,5.607,True,N2
+286,QU0476#1,Incahuasi,5.609,False,
+287,QU0502#1,Incahuasi,5.613,True,N2
+288,QU0345#1,Nazca,5.618,False,
+289,QU0287#1,Puruchuco,5.621,False,
+290,QU0281#1,"Playa Miller #6, Arica, Chile",5.633,False,
+291,QU0342#1,Paracas,5.648,True,N2
+292,QU0456#1,,5.667,False,
+293,QU0473#1,,5.673,False,
+294,QU0291#1,Huaquerones,5.681,False,
+295,QU0558#1,,5.682,False,
+296,QU0544#1,Pachacamac,5.687,False,
+297,QU0549#1,Pachacamac,5.687,False,
+298,QU0343#1,Paracas,5.692,False,
+299,QU0036#1,,5.693,False,
+300,QU0487#1,Incahuasi,5.697,True,N3
+301,QU0077#1,,5.711,False,
+302,QU0346#1,Nazca,5.711,False,
+303,QU0299#1,Huaquerones,5.714,False,
+304,QU0058#1,,5.739,False,
+305,QU0005#1,,5.746,False,
+306,QU0087#1,,5.767,False,
+307,QU0512#1,"Armatambo, Huaca San Pedro",5.781,False,
+308,QU0410#1,"Ica Valley, near Callango",5.802,True,N2
+309,QU0422#1,Pachacamac,5.804,True,N3
+310,QU0464#1,Pachacamac,5.806,False,
+311,QU0186#1,Between Ica and Pisco,5.807,False,
+312,QU0045#1,,5.807,False,
+313,QU0257#1,Atarco,5.819,True,N2
+314,QU0292#1,Puruchuco,5.819,False,
+315,QU0236#1,Leymebamba,5.825,False,
+316,QU0155#1,Ica,5.84,False,
+317,QU0338#1,Paracas,5.84,False,
+318,QU0490#1,Incahuasi,5.842,True,N2
+319,QU0243#1,Leymebamba,5.857,False,
+320,QU0576#1,,5.859,False,
+321,QU0531#1,Pachacamac,5.867,False,
+322,QU0491#1,Incahuasi,5.87,True,N2
+323,QU0285#1,Huaquerones,5.871,False,
+324,QU0089#1,,5.876,True,N2
+325,QU0223#1,,5.883,True,N2
+326,QU0421#1,"Santa Clara, Nazca",5.907,True,N2
+327,QU0451#1,Ica,5.909,True,N2
+328,QU0320#1,,5.911,False,
+329,QU0233#1,Leymebamba,5.921,False,
+330,QU0232#1,Leymebamba,5.929,False,
+331,QU0103#1,,5.939,True,N2
+332,QU0126#1,Ica,5.945,False,
+333,QU0216#1,Ica,5.96,False,
+334,QU0522#1,Pachacamac,5.965,False,
+335,QU0048#1,Costa Sur,5.969,True,N3
+336,QU0230#1,Leymebamba,5.971,False,
+337,QU0061#1,Hacienda Ullujalla y Callengo,5.978,False,
+338,QU0518#1,Pachacamac,5.986,False,
+339,QU0411#1,,6.018,True,N3
+340,QU0310#1,Santa,6.027,True,N2
+341,QU0362#1,Cuzco,6.043,False,
+342,QU0083#1,"Rancho San Juan, Ica Valley",6.083,False,
+343,QU0109#1,Pachacamac,6.103,False,
+344,QU0267#1,,6.115,False,
+345,QU0106#1,Pachacamac,6.117,False,
+346,QU0351#1,,6.142,False,
+347,QU0137#1,Pachacamac,6.15,False,
+348,QU0235#1,Leymebamba,6.152,False,
+349,QU0334#1,Nazca,6.159,False,
+350,QU0068#1,,6.17,False,
+351,QU0188#1,Nazca,6.181,False,
+352,QU0304#1,Huaquerones,6.186,False,
+353,QU0388#1,La Molina,6.204,False,
+354,QU0364#1,Valle de Ica Hacienda Callango Ocucaje,6.226,False,
+355,QU0012#1,,6.229,False,
+356,QU0433#1,Ica/Pisco,6.287,False,
+357,QU0496#1,Incahuasi,6.296,False,
+358,QU0084#1,,6.296,True,N3
+359,QU0119#1,Between Ica and Pisco,6.297,False,
+360,QU0282#1,,6.314,False,
+361,QU0268#1,"Pueblo Libre, Lima, Peru",6.346,False,
+362,QU0062#1,Hacienda Ullujalla y Callengo,6.37,False,
+363,QU0160#1,Ocucaje,6.391,False,
+364,QU0468#1,Pachacamac,6.415,False,
+365,QU0085#1,Pachacamac,6.418,True,N2
+366,QU0484#1,Incahuasi,6.428,False,
+367,QU0215#1,,6.469,False,
+368,QU0264#1,Nazca,6.479,False,
+369,QU0178#1,Ica,6.514,False,
+370,QU0214#1,,6.538,False,
+371,QU0080#1,Mollepampa,6.554,False,
+372,QU0115#1,Pachacamac,6.592,True,N3
+373,QU0363#1,Valle de Ica Hacienda Callango Ocucaje,6.678,False,
+374,QU0131#1,Ica,6.718,True,N2
+375,QU0301#1,Puruchuco,6.865,False,
+376,QU0577#1,,6.873,False,
+377,QU0556#1,,6.987,False,
+378,QU0553#1,,7.087,False,
+379,QU0495#1,Incahuasi,7.159,False,
+380,QU0081#1,,7.173,False,
+381,QU0067#1,,7.248,False,
+382,QU0042#1,,7.317,False,
+383,QU0033#1,Nazca,7.329,False,
+384,QU0453#1,Ica/Pisco,7.398,False,
+385,QU0132#1,Pachacamac,7.745,False,
+386,QU0079#1,Lluta Valley,8.113,False,
