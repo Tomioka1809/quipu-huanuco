@@ -22,6 +22,7 @@ etnohistórica están en [`firma.md`](firma.md). Las decisiones de diseño, con 
 3. `uv run pytest -s`: corre los controles de las firmas v1 y v2.
 4. `uv run python scripts/correr_corpus.py` (v1) y `uv run python scripts/correr_corpus_v2.py` (v2).
 5. `uv run python scripts/demo.py` y abrir `demo/index.html` (demo local; no se versiona porque contiene datos del corpus).
+6. `uv run python scripts/verificar.py`: recalcula los números clave y los compara con los guardados (29 chequeos; `--rapido` omite el checksum y los nulos).
 
 ## Estructura
 

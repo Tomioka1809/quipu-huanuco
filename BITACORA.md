@@ -150,3 +150,20 @@ No hacía falta desempate cualitativo, como se había dicho antes.
 - El estudio 01 de `undeciphered` muestra que los clusters de Contreras son regímenes de transcripción. Riesgo análogo para nosotros: P5 (completitud) y P7 (dependencia de un sitio).
 - Urton y Chu: la fórmula de Inkawasi (número fijo) podría explicar los totales 10/10 y 20/20 de QU0485 y QU0501 (P15, X8).
 **Qué decidí:** priorizar X8, X2, X1′ y X9. No se ejecutó ninguno todavía.
+
+## 2026-11-28 ~05:30 · Ronda 2: X8, X2, X1′, X9, X10, X11, X6 y E3b
+
+**Qué pasó:** se corrieron los 8 experimentos pre-registrados (criterios en `exploratorio/README.md`, commits
+d880936 y fb3a54b). Resultados en `RESULTADOS.md` §7.
+**Hallazgos clave:**
+- X8 refuta que los candidatos de Incahuasi sean la fórmula de almacén; la operacionalización reproduce a Urton y Chu (29 % frente a 1 %).
+- X9: el exceso de la v2 no depende de ningún sitio; el control reproduce exactamente los p publicados.
+- E3b: existe un vecindario real alrededor de QU1001, pero no coincide con la firma, salvo QU0231.
+- X11 refuta la predicción de seriación.
+
+**Desviaciones respecto del pre-registro:**
+- X2 se aplicó a 33 candidatos, no a 50: 17 son N3 y no tienen totales.
+- E3b excluye a QU0485 y QU0431 por el filtro de completitud (< 80 %) que se fijó antes de correr.
+
+**Qué decidí:** la lista del embudo no cambia. QU0231 se destaca como el candidato con tres señales
+independientes.

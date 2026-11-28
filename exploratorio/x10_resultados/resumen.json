@@ -1,0 +1,101 @@
+{
+  "n": 139,
+  "a_menos_de_5pct_en_ambas_mitades": [],
+  "a_menos_de_15pct": [
+    "QU0502#1 (E4b)",
+    "QU0094#1 (v2)",
+    "QU0094#1 (E4b)",
+    "QU0231#1 (v2)",
+    "QU0231#1 (E4b)"
+  ],
+  "mas_cercanos": [
+    {
+      "fuente": "E4b",
+      "ficha": "QU0502#1",
+      "procedencia": "Incahuasi",
+      "A": 1888.0,
+      "B": 2105.0,
+      "d_Rojas": 0.052,
+      "d_Murra": 0.098,
+      "d_total_Rojas": 0.029,
+      "d_total_Murra": 0.014
+    },
+    {
+      "fuente": "v2",
+      "ficha": "QU0094#1",
+      "procedencia": "",
+      "A": 2190.0,
+      "B": 1730.0,
+      "d_Rojas": 0.095,
+      "d_Murra": 0.079,
+      "d_total_Rojas": 0.01,
+      "d_total_Murra": 0.005
+    },
+    {
+      "fuente": "E4b",
+      "ficha": "QU0094#1",
+      "procedencia": "",
+      "A": 2190.0,
+      "B": 1730.0,
+      "d_Rojas": 0.095,
+      "d_Murra": 0.079,
+      "d_total_Rojas": 0.01,
+      "d_total_Murra": 0.005
+    },
+    {
+      "fuente": "v2",
+      "ficha": "QU0231#1",
+      "procedencia": "Leymebamba",
+      "A": 1718.0,
+      "B": 1812.0,
+      "d_Rojas": 0.094,
+      "d_Murra": 0.107,
+      "d_total_Rojas": 0.09,
+      "d_total_Murra": 0.104
+    },
+    {
+      "fuente": "E4b",
+      "ficha": "QU0231#1",
+      "procedencia": "Leymebamba",
+      "A": 1718.0,
+      "B": 1812.0,
+      "d_Rojas": 0.094,
+      "d_Murra": 0.107,
+      "d_total_Rojas": 0.09,
+      "d_total_Murra": 0.104
+    },
+    {
+      "fuente": "v2",
+      "ficha": "QU0492#1",
+      "procedencia": "Incahuasi",
+      "A": 1532.0,
+      "B": 1602.0,
+      "d_Rojas": 0.199,
+      "d_Murra": 0.211,
+      "d_total_Rojas": 0.192,
+      "d_total_Murra": 0.204
+    },
+    {
+      "fuente": "v2",
+      "ficha": "QU0502#1",
+      "procedencia": "Incahuasi",
+      "A": 2290.0,
+      "B": 2324.0,
+      "d_Rojas": 0.218,
+      "d_Murra": 0.331,
+      "d_total_Rojas": 0.189,
+      "d_total_Murra": 0.172
+    },
+    {
+      "fuente": "v2",
+      "ficha": "QU0182#1",
+      "procedencia": "Pachacamac",
+      "A": 1389.0,
+      "B": 1498.0,
+      "d_Rojas": 0.261,
+      "d_Murra": 0.262,
+      "d_total_Rojas": 0.256,
+      "d_total_Murra": 0.267
+    }
+  ]
+}

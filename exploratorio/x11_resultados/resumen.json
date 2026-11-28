@@ -1,0 +1,65 @@
+{
+  "modelo_rojas_grupos_fisicos": {
+    "frac_banda": 0.731,
+    "frac_seriado": 0.0,
+    "grupos_ge2": 3,
+    "colores": {
+      "W": 13,
+      "W:KB": 2,
+      "KB": 2,
+      "AB": 6,
+      "BL": 1,
+      "GG": 2
+    }
+  },
+  "modelo_rojas_bloques_1_6_7_12_13_21": {
+    "frac_banda": 0.731,
+    "frac_seriado": 0.0,
+    "grupos_ge2": 4,
+    "colores": {
+      "W": 13,
+      "W:KB": 2,
+      "KB": 2,
+      "AB": 6,
+      "BL": 1,
+      "GG": 2
+    }
+  },
+  "corpus_evaluables": {
+    "n": 393,
+    "frac_banda_media": 0.502,
+    "frac_seriado_media": 0.33
+  },
+  "pasan_v2": {
+    "n": 89,
+    "frac_banda_media": 0.584,
+    "frac_seriado_media": 0.471
+  },
+  "top5_embudo": {
+    "QU0231#1": {
+      "frac_banda": 0.294,
+      "frac_seriado": 0.0,
+      "grupos_ge2": 6
+    },
+    "QU0392#1": {
+      "frac_banda": 0.976,
+      "frac_seriado": 0.875,
+      "grupos_ge2": 8
+    },
+    "QU0431#1": {
+      "frac_banda": 0.014,
+      "frac_seriado": 0.452,
+      "grupos_ge2": 31
+    },
+    "QU0485#1": {
+      "frac_banda": 0.21,
+      "frac_seriado": 0.2,
+      "grupos_ge2": 40
+    },
+    "QU0501#1": {
+      "frac_banda": 0.927,
+      "frac_seriado": 0.118,
+      "grupos_ge2": 17
+    }
+  }
+}

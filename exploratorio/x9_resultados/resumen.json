@@ -1,0 +1,136 @@
+{
+  "control_todas": {
+    "v2_cuerdas": {
+      "fichas": 398,
+      "p_global": 0.0001,
+      "variante": "N2@0.10",
+      "X": 31,
+      "esperado": 11.91
+    },
+    "e5_grupos": {
+      "fichas": 398,
+      "p_global": 0.1878,
+      "variante": "N3@0.10",
+      "X": 22,
+      "esperado": 16.43
+    }
+  },
+  "publicado": {
+    "v2_cuerdas": 9.999000099990002e-05,
+    "e5_grupos": 0.1878121878121878
+  },
+  "sin_sitio": {
+    "(desconocida) (127)": {
+      "v2_cuerdas": {
+        "fichas": 271,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 26,
+        "esperado": 8.97
+      },
+      "e5_grupos": {
+        "fichas": 271,
+        "p_global": 0.2488,
+        "variante": "N3@0.10",
+        "X": 15,
+        "esperado": 11.4
+      }
+    },
+    "Pachacamac (65)": {
+      "v2_cuerdas": {
+        "fichas": 333,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 25,
+        "esperado": 10.88
+      },
+      "e5_grupos": {
+        "fichas": 333,
+        "p_global": 0.2537,
+        "variante": "N3@0.10",
+        "X": 20,
+        "esperado": 15.59
+      }
+    },
+    "Ica (30)": {
+      "v2_cuerdas": {
+        "fichas": 368,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 28,
+        "esperado": 10.69
+      },
+      "e5_grupos": {
+        "fichas": 368,
+        "p_global": 0.1848,
+        "variante": "N2@0.20",
+        "X": 30,
+        "esperado": 24.39
+      }
+    },
+    "Incahuasi (23)": {
+      "v2_cuerdas": {
+        "fichas": 375,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 26,
+        "esperado": 10.42
+      },
+      "e5_grupos": {
+        "fichas": 375,
+        "p_global": 0.4016,
+        "variante": "N3@0.10",
+        "X": 17,
+        "esperado": 13.76
+      }
+    },
+    "Leymebamba (21)": {
+      "v2_cuerdas": {
+        "fichas": 377,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 31,
+        "esperado": 11.75
+      },
+      "e5_grupos": {
+        "fichas": 377,
+        "p_global": 0.2657,
+        "variante": "N3@0.10",
+        "X": 20,
+        "esperado": 15.62
+      }
+    },
+    "Huaquerones (16)": {
+      "v2_cuerdas": {
+        "fichas": 382,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 31,
+        "esperado": 11.56
+      },
+      "e5_grupos": {
+        "fichas": 382,
+        "p_global": 0.1828,
+        "variante": "N3@0.10",
+        "X": 22,
+        "esperado": 16.43
+      }
+    },
+    "Nazca (11)": {
+      "v2_cuerdas": {
+        "fichas": 387,
+        "p_global": 0.0001,
+        "variante": "N2@0.10",
+        "X": 29,
+        "esperado": 10.67
+      },
+      "e5_grupos": {
+        "fichas": 387,
+        "p_global": 0.1089,
+        "variante": "N3@0.10",
+        "X": 21,
+        "esperado": 14.65
+      }
+    }
+  }
+}

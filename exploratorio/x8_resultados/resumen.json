@@ -1,0 +1,214 @@
+{
+  "tasa_formula": {
+    "resto": {
+      "grupos_completos_ge3": 1409,
+      "con_formula": 16,
+      "tasa": 0.0114,
+      "fichas": 558,
+      "fichas_con_formula": 14
+    },
+    "Incahuasi": {
+      "grupos_completos_ge3": 243,
+      "con_formula": 71,
+      "tasa": 0.2922,
+      "fichas": 29,
+      "fichas_con_formula": 10
+    }
+  },
+  "fijos_incahuasi_top": [
+    [
+      15.0,
+      14
+    ],
+    [
+      10.0,
+      11
+    ],
+    [
+      47.0,
+      11
+    ],
+    [
+      109.0,
+      2
+    ],
+    [
+      126.0,
+      1
+    ],
+    [
+      112.0,
+      1
+    ],
+    [
+      95.0,
+      1
+    ],
+    [
+      133.0,
+      1
+    ],
+    [
+      186.0,
+      1
+    ],
+    [
+      55.0,
+      1
+    ],
+    [
+      51.0,
+      1
+    ],
+    [
+      525.0,
+      1
+    ],
+    [
+      593.0,
+      1
+    ],
+    [
+      384.0,
+      1
+    ],
+    [
+      319.0,
+      1
+    ]
+  ],
+  "fijos_resto_top": [
+    [
+      1.0,
+      3
+    ],
+    [
+      3.0,
+      2
+    ],
+    [
+      7.0,
+      1
+    ],
+    [
+      332.0,
+      1
+    ],
+    [
+      114.0,
+      1
+    ],
+    [
+      4.0,
+      1
+    ],
+    [
+      10.0,
+      1
+    ],
+    [
+      6.0,
+      1
+    ],
+    [
+      23.0,
+      1
+    ],
+    [
+      5.0,
+      1
+    ],
+    [
+      50.0,
+      1
+    ],
+    [
+      15.0,
+      1
+    ],
+    [
+      868.0,
+      1
+    ]
+  ],
+  "F": [
+    10.0,
+    15.0,
+    47.0
+  ],
+  "top5_embudo": [
+    {
+      "ficha": "QU0485#1",
+      "procedencia": "Incahuasi",
+      "p_grupos": 0.009,
+      "S1": 10.0,
+      "S2": 10.0,
+      "totales_en_F": true,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    },
+    {
+      "ficha": "QU0392#1",
+      "procedencia": "Ica Valley, near Callango",
+      "p_grupos": 0.042,
+      "S1": 4.0,
+      "S2": 5.0,
+      "totales_en_F": false,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    },
+    {
+      "ficha": "QU0431#1",
+      "procedencia": "Pachacamac",
+      "p_grupos": 0.043,
+      "S1": 20.0,
+      "S2": 20.0,
+      "totales_en_F": false,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    },
+    {
+      "ficha": "QU0501#1",
+      "procedencia": "Incahuasi",
+      "p_grupos": 0.049,
+      "S1": 20.0,
+      "S2": 20.0,
+      "totales_en_F": false,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    },
+    {
+      "ficha": "QU0231#1",
+      "procedencia": "Leymebamba",
+      "p_grupos": 0.049,
+      "S1": 12.0,
+      "S2": 10.0,
+      "totales_en_F": false,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    },
+    {
+      "ficha": "QU0089#1",
+      "procedencia": "",
+      "p_grupos": 0.05,
+      "S1": 1.0,
+      "S2": 1.0,
+      "totales_en_F": false,
+      "grupos_formula_en_ficha": 0,
+      "S1_en_grupo_formula": false,
+      "S2_en_grupo_formula": false,
+      "posible_formula_inkawasi": false
+    }
+  ],
+  "candidatos_marcados": []
+}

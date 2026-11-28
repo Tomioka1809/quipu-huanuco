@@ -49,6 +49,11 @@
   grupos paralelos.
 - Frase: *"Elegimos los 5 quipus que tienen la forma de Huánuco, cuyas mitades no son copias, y cuya forma es la
   menos explicable por el azar."*
+- Robustez, en una línea:
+  - no son la fórmula de almacén de Inkawasi;
+  - sus totales no son cuerdas suma;
+  - el resultado no depende de un sitio ni de un catalogador;
+  - **QU0231 aparece también por valores y por vecinos globales.**
 - Destacado cualitativo: **QU0244 Leymebamba (UR015)**, con totales **500 / 500**, valores en centenas y anclaje
   verso. La colección de la Laguna de los Cóndores incluye un censo de tributarios (UR6, Urton 2001).
 - Ninguno sobrevive a BH: son **candidatos para un arqueólogo**, con su ficha de evidencia, no hallazgos confirmados.

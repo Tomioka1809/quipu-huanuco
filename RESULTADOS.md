@@ -30,6 +30,16 @@
    - **QU0244** (UR015): valores en centenas, **dos totales de 500 y 500** y anclaje verso como el modelo
      (p con nulo de grupos 0.059).
    En esa colección, otro quipu (UR6) fue interpretado por Urton como censo de tributarios. [EXPLORATORIO · FUENTES.md]
+7. **Pruebas de robustez (Ronda 2, §7):**
+   - los 5 del embudo no son la fórmula de almacén de Inkawasi (X8);
+   - sus totales no son cuerdas suma (X2);
+   - no hay sesgo de catalogador (X1′);
+   - el resultado no depende de un sitio (X9);
+   - los números se reproducen desde cero (X6).
+
+   **QU0231 (Leymebamba)** es el único candidato con tres señales independientes: está en el top 5 del
+   embudo, sus sumas están a ~10 % de los valores del modelo (X10) y es el 9.º vecino más cercano de QU1001 por
+   rasgos globales (E3b). [EXPLORATORIO]
 
 ## 0. Cómo elegimos los 5: el embudo
 
@@ -158,9 +168,28 @@ complementario, no la regla que decide.
 - **El color no discrimina**: incluso en el modelo, su patrón aparece por azar (p_color = 0.39).
 - **Concentración**: Incahuasi y Pachacamac aportan buena parte de los candidatos.
 
+- **Completitud** (X1′): pasar la firma depende mucho de la fracción de cuerdas con valor y del tamaño. No sesga
+  los p, porque el nulo es por ficha, pero un quipu tipo Huánuco mal transcrito no se puede encontrar.
+
 ## 6. Preguntas para los mentores (checkpoint 2)
 
 1. ¿Cómo agrupa Rojas físicamente las cuerdas 22-26? (decide si N2 es la lectura correcta del modelo)
 2. ¿Por qué el bloque 7-12 suma 800 si la traducción de Murra da 620? ¿Qué edición usó?
 3. QU0231 y QU0244 (Leymebamba, Laguna de los Cóndores): ¿se conoce su contexto? ¿Los totales 500 / 500 de QU0244 tienen paralelo en la literatura?
 4. ¿Los quipus pareados de Inkawasi (Urton y Chu) deben excluirse del "género" Huánuco, o son el mismo género?
+
+## 7. Ronda 2: pruebas de robustez [EXPLORATORIO, pre-registradas]
+
+Inspiradas en los antecedentes (`ANTECEDENTES.md`). Criterios escritos antes de correr (`exploratorio/README.md`,
+commits d880936 y fb3a54b).
+
+| ID | Pregunta | Resultado | Veredicto |
+|---|---|---|---|
+| X8 | ¿Los totales de QU0485 (10/10) y QU0501 (20/20) son la fórmula de almacén de Inkawasi (número grande = número fijo + resto)? | La fórmula está en el 29 % de los grupos de Incahuasi y en el 1.1 % del resto (reproduce a Urton y Chu); números fijos {10, 15, 47}. Ninguno de los dos candidatos tiene grupos con la fórmula, y el 20 no es número fijo | **No son la fórmula: se quedan.** Matiz: el 10 de QU0485 es un valor fijo típico de Incahuasi |
+| X2 | ¿Los totales son cuerdas suma (Ascher)? | Suma directa 0/33; suma de una corrida contigua 11 frente a 8.9 esperados (p = 0.27); top 5: ninguno | **No son cuerdas suma**, como en Huánuco |
+| X1′ | ¿Sesgo de catalogador o de completitud? | Catalogador p = 0.18; completitud p < 1e-6; tamaño p < 1e-6; top 5 de UR (P ≈ 0.13 por azar) | Sin sesgo de catalogador; sí de completitud y tamaño (ver Límites) |
+| X9 | ¿El exceso depende de un sitio? | Sin cualquier sitio con ≥ 10 fichas: v2 p = 0.0001; E5 con nulo de grupos entre 0.11 y 0.40. El control reproduce exactamente los p publicados | **No depende de un sitio** |
+| X10 | ¿Algún candidato tiene los valores del modelo? | Ninguno a ≤ 5 %. A ≤ 15 %: QU0231 (1718/1812), QU0094 y QU0502 | QU0231 tiene sumas del orden del modelo |
+| X11 | ¿El modelo es seriado en color (Hyland: datos agregados)? | Bandas 0.73, seriación 0 | Predicción refutada: el criterio de color de Hyland no aplica |
+| E3b | ¿Los vecinos de QU1001 por rasgos de su lógica coinciden con la firma? | Hay un vecindario real (p = 0.001), pero no coincide con E4b ni con la v2 (p ≈ 0.99). QU0231 en el puesto 9 de 293; QU0250 (Leymebamba) en el 10 | **No corrobora** en conjunto; QU0231 es la excepción |
+| X6 | ¿Se reproduce todo? | `scripts/verificar.py` completo: **29/29 OK** (pytest, SHA256 del corpus, v1, observados y nulos de la v2, p global y p del embudo). Salida en `exploratorio/x6_verificar_completo.txt` | **Reproducible** |

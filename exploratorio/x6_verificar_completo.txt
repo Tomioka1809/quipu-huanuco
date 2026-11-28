@@ -1,0 +1,31 @@
+pytest                esperado=0 fallos     obtenido=28 passed in 0.49s OK
+SHA256 del corpus     esperado=0            obtenido=0            OK
+fichas evaluables     esperado=398          obtenido=398          OK
+v1: fichas que pasan  esperado=0            obtenido=0            OK
+v2 N1@0.10: X         esperado=0            obtenido=0            OK
+v2 N1@0.10: esperado  esperado=0.09         obtenido=0.09         OK
+v2 N1@0.20: X         esperado=0            obtenido=0            OK
+v2 N1@0.20: esperado  esperado=0.34         obtenido=0.34         OK
+v2 N1@0.30: X         esperado=0            obtenido=0            OK
+v2 N1@0.30: esperado  esperado=0.54         obtenido=0.54         OK
+v2 N2@0.10: X         esperado=31           obtenido=31           OK
+v2 N2@0.10: esperado  esperado=11.91        obtenido=11.91        OK
+v2 N2@0.20: X         esperado=57           obtenido=57           OK
+v2 N2@0.20: esperado  esperado=23.54        obtenido=23.54        OK
+v2 N2@0.30: X         esperado=70           obtenido=70           OK
+v2 N2@0.30: esperado  esperado=33.33        obtenido=33.33        OK
+v2 N3@0.10: X         esperado=50           obtenido=50           OK
+v2 N3@0.10: esperado  esperado=17.88        obtenido=17.88        OK
+v2 N3@0.20: X         esperado=68           obtenido=68           OK
+v2 N3@0.20: esperado  esperado=30.49        obtenido=30.49        OK
+v2 N3@0.30: X         esperado=86           obtenido=86           OK
+v2 N3@0.30: esperado  esperado=40.57        obtenido=40.57        OK
+v2 p global           esperado=0.0001       obtenido=0.0001       OK
+embudo QU0485#1 p     esperado=0.008991     obtenido=0.008991     OK
+embudo QU0392#1 p     esperado=0.041958     obtenido=0.041958     OK
+embudo QU0431#1 p     esperado=0.042957     obtenido=0.042957     OK
+embudo QU0501#1 p     esperado=0.048951     obtenido=0.048951     OK
+embudo QU0231#1 p     esperado=0.048951     obtenido=0.048951     OK
+embudo QU0089#1 p     esperado=0.04995      obtenido=0.04995      OK
+
+29/29 OK

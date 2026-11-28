@@ -1,0 +1,70 @@
+{
+  "n_candidatos": 33,
+  "suma_directa": 0,
+  "totales_suma_corrida_obs": 11,
+  "totales_posibles": 66,
+  "totales_suma_corrida_nulo_media": 8.87,
+  "p": 0.2697,
+  "top6": [
+    {
+      "ficha": "QU0485#1",
+      "p_grupos": 0.009,
+      "S1": 10.0,
+      "S2": 10.0,
+      "sumHA": 185.0,
+      "sumHB": 185.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    },
+    {
+      "ficha": "QU0392#1",
+      "p_grupos": 0.042,
+      "S1": 4.0,
+      "S2": 5.0,
+      "sumHA": 32.0,
+      "sumHB": 21.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    },
+    {
+      "ficha": "QU0431#1",
+      "p_grupos": 0.043,
+      "S1": 20.0,
+      "S2": 20.0,
+      "sumHA": 291.0,
+      "sumHB": 299.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    },
+    {
+      "ficha": "QU0501#1",
+      "p_grupos": 0.049,
+      "S1": 20.0,
+      "S2": 20.0,
+      "sumHA": 199.0,
+      "sumHB": 199.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    },
+    {
+      "ficha": "QU0231#1",
+      "p_grupos": 0.049,
+      "S1": 12.0,
+      "S2": 10.0,
+      "sumHA": 1706.0,
+      "sumHB": 1802.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    },
+    {
+      "ficha": "QU0089#1",
+      "p_grupos": 0.05,
+      "S1": 1.0,
+      "S2": 1.0,
+      "sumHA": 36.0,
+      "sumHB": 25.0,
+      "suma_directa": false,
+      "totales_suma_corrida": 0
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "n": 398,
+  "categoria_referencia": "UR",
+  "bloque_catalogador": {
+    "LR": 4.953,
+    "gl": 3,
+    "p": 0.1753
+  },
+  "bloque_completitud": {
+    "LR": 110.065,
+    "gl": 3,
+    "p": 0.0
+  },
+  "tamano_logn": {
+    "LR": 58.764,
+    "gl": 1,
+    "p": 0.0
+  },
+  "coeficientes": {
+    "intercepto": -15.888,
+    "log_cuerdas": 1.458,
+    "frac_valor": 10.299,
+    "nudo_U": 6.941,
+    "torsion_U": -7.701,
+    "AS": 1.383,
+    "PE": 0.04,
+    "QU": -15.578
+  },
+  "tasa_pasa_por_catalogador": {
+    "AS": "27/87",
+    "PE": "5/38",
+    "QU": "0/8",
+    "UR": "57/265"
+  },
+  "pasan_v2": {
+    "n": 89,
+    "cuerdas_mediana": 87.0,
+    "frac_valor": 0.879,
+    "nudo_u": 0.234,
+    "tors_u": 0.216,
+    "catalogador": {
+      "AS": 27,
+      "PE": 5,
+      "QU": 0,
+      "UR": 57
+    }
+  },
+  "no_pasan": {
+    "n": 309,
+    "cuerdas_mediana": 44.0,
+    "frac_valor": 0.677,
+    "nudo_u": 0.221,
+    "tors_u": 0.212,
+    "catalogador": {
+      "AS": 60,
+      "PE": 33,
+      "QU": 8,
+      "UR": 208
+    }
+  },
+  "lista_e4b": {
+    "n": 50,
+    "cuerdas_mediana": 77.5,
+    "frac_valor": 0.889,
+    "nudo_u": 0.184,
+    "tors_u": 0.184,
+    "catalogador": {
+      "AS": 13,
+      "PE": 2,
+      "QU": 0,
+      "UR": 35
+    }
+  },
+  "top5_embudo": {
+    "n": 5,
+    "cuerdas_mediana": 148.0,
+    "frac_valor": 0.834,
+    "nudo_u": 0.0,
+    "tors_u": 0.005,
+    "catalogador": {
+      "AS": 0,
+      "PE": 0,
+      "QU": 0,
+      "UR": 5
+    }
+  }
+}
