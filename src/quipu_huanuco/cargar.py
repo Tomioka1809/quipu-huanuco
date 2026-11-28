@@ -100,14 +100,17 @@ def listar_fichas(db: Path = CORPUS) -> list[tuple[str, int]]:
 GRUPOS_ROJAS = [6, 15, 3, 1, 1]
 
 
-def modelo_rojas(db: Path = MODELO) -> Ficha:
-    """QU1001 tal como lo publica la organización, con los grupos de la ficha física."""
+def modelo_rojas(db: Path = MODELO, grupos: list[int] | None = None) -> Ficha:
+    """QU1001 tal como lo publica la organización, con los grupos de la ficha física.
+
+    `grupos` permite probar agrupaciones alternativas (p. ej. 22-26 en un solo grupo: [6, 15, 5]).
+    """
     with sqlite3.connect(db) as con:
         filas = con.execute(
             "SELECT total_value, value_status, color_pattern, NULL FROM cord "
             "WHERE quipu_id = 'QU1001' AND okr_level = 1 ORDER BY recorded_order"
         ).fetchall()
-    return _ficha_desde_filas("QU1001-Rojas", filas, GRUPOS_ROJAS)
+    return _ficha_desde_filas("QU1001-Rojas", filas, grupos or GRUPOS_ROJAS)
 
 
 # Valores de la traducción de Murra (lecturas/visita_1549_chupaychu.md).
