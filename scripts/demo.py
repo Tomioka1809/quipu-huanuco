@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import html
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -149,9 +150,62 @@ def main():
         x.update({k: v for k, v in r.items() if v not in (None, "")})
         return tarjeta(x, f" · razón de largo {r['razon_largo']} · similitud {r['similitud']}"
                        f" · p (grupos, E5) = {float(r['p_ficha_grupos']):.4f}")
-    dist_html = "".join(tarjeta_e4b(r) for r in e4b[:6])
     filas_e5 = [[k, e5c["por_variante"][k]["X"], e5c["por_variante"][k]["esperado"], e5c["por_variante"][k]["p"],
                  e5g["por_variante"][k]["esperado"], e5g["por_variante"][k]["p"]] for k in e5c["por_variante"]]
+
+    # --- Ronda 2 y embudo ---
+    ex = RAIZ / "exploratorio"
+    rj = lambda p: json.loads((ex / p).read_text())
+    x8, x2, x1, x9 = rj("x8_resultados/resumen.json"), rj("x2_resultados/resumen.json"), \
+        rj("x1_resultados/resumen.json"), rj("x9_resultados/resumen.json")
+    x11, e3b = rj("x11_resultados/resumen.json"), rj("e3b_resultados/resumen.json")
+    x10 = {r["ficha"]: r for r in csv.DictReader(open(ex / "x10_resultados" / "distancias.csv")) if r["fuente"] == "E4b"}
+    x6 = (ex / "x6_verificar_completo.txt").read_text().strip().splitlines()[-1]
+    e4b.sort(key=lambda r: float(r["p_ficha_grupos"]))
+    n_le05 = sum(float(r["p_ficha_grupos"]) <= 0.05 for r in e4b)
+    pasos = [("Fichas evaluables", v2["fichas_evaluables"]), ("Tienen la forma (v2)", len(v2["fichas_que_pasan_alguna"])
+             if isinstance(v2["fichas_que_pasan_alguna"], list) else v2["fichas_que_pasan_alguna"]),
+             ("Mitades no paralelas", len(e4b)), ("p ≤ 0.05 (nulo de grupos)", n_le05), ("Top 5", 5)]
+    embudo_html = "".join(
+        f'<div class="paso"><div class="barra" style="width:{max(6, 100 * n / pasos[0][1]):.1f}%">{n}</div>'
+        f'<span>{html.escape(t)}</span></div>' for t, n in pasos)
+    top5_html = "".join(tarjeta_e4b(r) for r in e4b[:5])
+    sexto_html = tarjeta_e4b(e4b[5])
+    q231 = next(r for r in e4b if r["ficha"] == "QU0231#1")
+    d231 = x10["QU0231#1"]
+    pos231 = e3b["c_embudo"]["puestos"]["QU0231#1"]
+    filas_231 = [
+        ["Embudo (forma + mitades distintas)", f"p con nulo de grupos = {float(q231['p_ficha_grupos']):.4f} (puesto 5 de 50)"],
+        ["Valores (X10)", f"A / B = {d231['A']} / {d231['B']} frente a Rojas 2000 / 1880 (distancia {d231['d_Rojas']}) "
+                          f"y Murra 2030 / 1720 ({d231['d_Murra']})"],
+        ["Vecinos globales (E3b)", f"puesto {pos231} de {e3b['fichas']} entre los más parecidos a QU1001"],
+        ["Composición", f"razón de largo de mitades {q231['razon_largo']} (Huánuco 2.5), similitud {q231['similitud']}"],
+    ]
+    ss = x9["sin_sitio"]
+    filas_r2 = [
+        ["X8", "¿Fórmula de almacén de Inkawasi?",
+         f"Incahuasi {x8['tasa_formula']['Incahuasi']['tasa']:.0%} frente a {x8['tasa_formula']['resto']['tasa']:.1%} del resto; "
+         f"números fijos {', '.join(str(int(v)) for v in x8['F'])}; candidatos marcados: {len(x8['candidatos_marcados'])}",
+         "No: QU0485 y QU0501 se quedan"],
+        ["X2", "¿Los totales son cuerdas suma?",
+         f"suma directa {x2['suma_directa']}/{x2['n_candidatos']}; corrida {x2['totales_suma_corrida_obs']} frente a "
+         f"{x2['totales_suma_corrida_nulo_media']} (p = {x2['p']})", "No son sumas, como en Huánuco"],
+        ["X1′", "¿Catalogador o completitud?",
+         f"catalogador p = {x1['bloque_catalogador']['p']}; completitud p < 1e-6; tamaño p < 1e-6",
+         "Sin sesgo de catalogador; la completitud limita qué se puede encontrar"],
+        ["X9", "¿Depende de un sitio?",
+         "sin cada sitio: v2 p = " + ", ".join(sorted({str(v['v2_cuerdas']['p_global']) for v in ss.values()})) +
+         "; E5 grupos p " + f"{min(v['e5_grupos']['p_global'] for v in ss.values())}–"
+         f"{max(v['e5_grupos']['p_global'] for v in ss.values())}", "No depende de un sitio"],
+        ["X10", "¿Valores del modelo?", "ninguno a ≤ 5 %; QU0231, QU0094 y QU0502 a ≤ 15 %", "QU0231 del orden del modelo"],
+        ["X11", "¿El modelo es seriado en color?",
+         f"modelo: bandas {x11['modelo_rojas_grupos_fisicos']['frac_banda']}, seriación "
+         f"{x11['modelo_rojas_grupos_fisicos']['frac_seriado']}", "Criterio de Hyland no aplica"],
+        ["E3b", "¿Vecinos de QU1001 coinciden con la firma?",
+         f"vecindario real p = {e3b['a_vecindario']['p']}; coincidencia top 30 p = {e3b['b_coincidencia_top30']['e4b']['p']}",
+         "No corrobora; excepción QU0231"],
+        ["X6", "¿Se reproduce todo?", x6, "Reproducible"],
+    ]
 
     page = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Quipus tipo Huánuco</title>
@@ -165,6 +219,9 @@ table{{border-collapse:collapse;font-size:.9rem;margin:.5rem 0}} td,th{{border:1
 svg text{{fill:var(--fg)}} .val{{font-size:10px}} .num{{font-size:9px;fill:var(--muted)!important}} .etq{{font-size:11px;font-weight:600}}
 .ma{{fill:var(--ma)}} .mb{{fill:var(--mb)}} .ms{{fill:var(--ms)}} .cuerda{{filter:drop-shadow(0 0 .5px #0006)}}
 .big{{font-size:1.25rem;font-weight:600}}
+.embudo{{margin:1rem 0}} .paso{{display:flex;align-items:center;gap:.8rem;margin:.3rem 0}}
+.barra{{background:#c9a64a;color:#222;font-weight:700;padding:.25rem .6rem;border-radius:6px;text-align:right;min-width:2.5rem}}
+details{{margin:1rem 0}} summary{{cursor:pointer;color:var(--muted)}}
 </style></head><body>
 <h1>Quipus tipo Huánuco</h1>
 <p class="nota">Hackatón Global del Quipu 2026 · Pregunta 2 · Firma v1 y v2 congeladas antes de evaluar el corpus. Pasa el cursor sobre una cuerda para ver su valor y color.</p>
@@ -183,7 +240,8 @@ svg text{{fill:var(--fg)}} .val{{font-size:10px}} .num{{font-size:9px;fill:var(-
 {"<p>Nulo de <b>grupos enteros</b> (E1, exploratorio, " + str(e1['n_perm']) + " permutaciones): p global = " + f"{e1['p_global']:.4f}" + "</p>" + tabla(filas_e1, ["Variante", "Fichas que pasan", "Esperado (grupos)", "p"]) if e1 else ""}
 <p class="nota">Al conservar el contenido de cada grupo, el esperado sube mucho: parte del exceso se debe a grupos paralelos (registros repetidos, como los quipus pareados de Inkawasi), no al arreglo tipo Huánuco.</p>
 
-<h2>4. Top 6 de la v2 congelada (por p)</h2>
+<h2>4. Top 6 de la v2 congelada (por p) · transparencia</h2>
+<p class="nota">No es la respuesta: 4 de estos 6 son mitades paralelas (copias). La respuesta está en la sección 6.</p>
 {top_html}
 
 <h2>5. ¿Y si exigimos mitades no paralelas, como en Huánuco? (E5, exploratorio)</h2>
@@ -191,11 +249,37 @@ svg text{{fill:var(--fg)}} .val{{font-size:10px}} .num{{font-size:9px;fill:var(-
 {tabla(filas_e5, ["Variante", "Pasan (no paralelas)", "Esperado (cuerdas)", "p (cuerdas)", "Esperado (grupos)", "p (grupos)"])}
 <p class="big">Conclusión: el arreglo tipo Huánuco, más allá de la composición de los grupos, no se distingue del azar en este corpus.</p>
 
-<h2>6. Mejores candidatos con mitades no paralelas (E4b, exploratorio)</h2>
-<p class="nota">Ordenados por p con nulo de grupos (E5). Ninguno es significativo tras corregir por comparaciones múltiples (BH). Son candidatos para revisión arqueológica, no hallazgos confirmados.</p>
-{dist_html}
+<h2>6. Respuesta a la pregunta 2: el embudo</h2>
+<p>Un quipu <b>representa</b> el género Huánuco si (1) tiene la forma, (2) sus mitades tienen contenido distinto (no son copias)
+y (3) esa forma no aparece por casualidad. <b>p</b> = de 1000 veces que desordenamos los grupos del propio quipu, qué fracción queda
+igual o más parecida a Huánuco.</p>
+<div class="embudo">{embudo_html}</div>
+<p class="nota">El paso "mitades no paralelas" se agregó después de ver que la v2 recuperaba sobre todo copias (declarado en la bitácora).
+Ninguno sobrevive a la corrección por comparaciones múltiples (BH): son candidatos para un arqueólogo, no hallazgos confirmados.</p>
+{top5_html}
+<details><summary>6.º, fuera por una permutación de diferencia</summary>{sexto_html}</details>
+
+<h2>7. QU0231 (Leymebamba): el candidato más sólido</h2>
+<p>Es el único con tres señales independientes.</p>
+{tabla(filas_231, ["Señal", "Valor"])}
+
+<h2>8. Pruebas de robustez (ronda 2, pre-registradas)</h2>
+{tabla(filas_r2, ["ID", "Pregunta", "Resultado", "Veredicto"])}
+
+<h2>9. Flujo completo del análisis</h2>
+<p class="nota">Diagrama con los hiperparámetros de la firma, los valores del modelo y los resultados. <a href="flujo.html">Abrir en pantalla completa</a>.</p>
+<iframe src="flujo.html" title="Flujo del análisis" style="width:100%;height:1500px;border:1px solid var(--line);border-radius:10px"></iframe>
+
+<h2>10. Conclusión</h2>
+<ul class="big">
+<li>La forma estricta de Huánuco <b>no aparece</b> en el corpus (0 de 398).</li>
+<li>La forma flexible aparece más que por azar, pero el exceso se explica por <b>grupos paralelos</b> (copias, doble control).</li>
+<li>Con mitades distintas y un nulo que conserva los grupos, el exceso desaparece (p global {e5g['p_global']:.2f}).</li>
+<li>Los 5 del embudo son los mejores candidatos con evidencia; <b>QU0231</b> es el más sólido.</li>
+</ul>
 </body></html>"""
     SALIDA.write_text(page)
+    shutil.copyfile(RAIZ / "diagramas" / "flujo.html", SALIDA.parent / "flujo.html")
     print(SALIDA)
 
 

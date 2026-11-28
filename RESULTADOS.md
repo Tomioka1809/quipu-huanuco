@@ -191,5 +191,5 @@ commits d880936 y fb3a54b).
 | X9 | ¿El exceso depende de un sitio? | Sin cualquier sitio con ≥ 10 fichas: v2 p = 0.0001; E5 con nulo de grupos entre 0.11 y 0.40. El control reproduce exactamente los p publicados | **No depende de un sitio** |
 | X10 | ¿Algún candidato tiene los valores del modelo? | Ninguno a ≤ 5 %. A ≤ 15 %: QU0231 (1718/1812), QU0094 y QU0502 | QU0231 tiene sumas del orden del modelo |
 | X11 | ¿El modelo es seriado en color (Hyland: datos agregados)? | Bandas 0.73, seriación 0 | Predicción refutada: el criterio de color de Hyland no aplica |
-| E3b | ¿Los vecinos de QU1001 por rasgos de su lógica coinciden con la firma? | Hay un vecindario real (p = 0.001), pero no coincide con E4b ni con la v2 (p ≈ 0.99). QU0231 en el puesto 9 de 293; QU0250 (Leymebamba) en el 10 | **No corrobora** en conjunto; QU0231 es la excepción |
+| E3b | ¿Los vecinos de QU1001 por rasgos de su lógica coinciden con la firma? | Hay un vecindario real (p = 0.001), pero no coincide con E4b ni con la v2 (p ≈ 0.99). QU0231 en el puesto 9 de 159; QU0250 (Leymebamba) en el 10 | **No corrobora** en conjunto; QU0231 es la excepción |
 | X6 | ¿Se reproduce todo? | `scripts/verificar.py` completo: **29/29 OK** (pytest, SHA256 del corpus, v1, observados y nulos de la v2, p global y p del embudo). Salida en `exploratorio/x6_verificar_completo.txt` | **Reproducible** |

@@ -167,3 +167,13 @@ d880936 y fb3a54b). Resultados en `RESULTADOS.md` §7.
 
 **Qué decidí:** la lista del embudo no cambia. QU0231 se destaca como el candidato con tres señales
 independientes.
+
+## 2026-11-28 ~09:40 · Corrección: E3b tiene 159 fichas, no 293
+
+**Qué pasó:** en `RESULTADOS.md`, `exploratorio/README.md` y el diagrama escribí "QU0231 en el puesto 9 de 293".
+La población de E3b, después del filtro de completitud (≥ 80 %) y de exigir rasgos definidos, es de
+**159 fichas** (`e3b_resultados/resumen.json`, campo `fichas`). Lo detecté al ver la demo, que lee el número
+desde el JSON.
+**Qué decidí:** corregir el texto. Los cálculos no cambian (el esperado 8.11 = 30 × 43 / 159 ya usaba 159).
+**Además:** la demo incluye ahora el embudo, QU0231, la ronda 2, el diagrama de flujo (`diagramas/flujo.html`,
+generado con archify) y la conclusión.
