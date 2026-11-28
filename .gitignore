@@ -1,0 +1,10 @@
+# Datos y materiales oficiales: las bases prohíben redistribuirlos (§8)
+datos/
+docs/
+lecturas/
+marca/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

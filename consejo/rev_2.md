@@ -1,0 +1,8 @@
+**1. La más fuerte: B.** Es la única que calcula el problema en vez de solo nombrarlo: con los valores de Murra, la propia fuente queda en d≈0.15 y el N1 actual la castigaría. A partir de ahí saca consecuencias concretas: la validación con QU1001 es circular, hay que usar Murra como control positivo y sintéticos como negativos, no_knots no es lo mismo que una cuerda faltante, hay sesgo por tamaño (se corrige con un percentil contra el nulo del propio quipu) y, si no hay cinco, se responde "k<5 significativos" sin inflar la lista. E coincide en buena parte, pero propone pesos nuevos (0.55/0.45) que tampoco puede justificar.
+
+**2. El mayor punto ciego: C.** Admite intercalados y la fusión de grupos, y supone que "la permutación absorbe la libertad extra". No la absorbe. Cada grado de libertad que se suma infla los máximos del nulo y baja la potencia, y la pregunta 3 se vuelve más difícil de ganar. Además propone una escalera de niveles, fichas de evidencia, "candidatos a reestudio" y un módulo parametrizable, todo con 36 horas por delante y sin priorizar.
+
+**3. Lo que omitieron las cinco:**
+- **Comparaciones múltiples.** Con unos 587 tests, alrededor de 29 quipus darían p<0.05 por puro azar. Falta corregir con FDR (Benjamini-Hochberg).
+- **Sesgo de procedencia.** Nadie propone revisar que el top 5 no lo acapare un solo sitio (Pachacamac aporta 90 fichas) o una sola convención de registro de okr_group_id.
+- **Prueba de que la firma se congeló antes de mirar.** Conviene publicar firma.md con un commit o un hash fechado antes de abrir el corpus, para que el congelamiento se pueda verificar.
