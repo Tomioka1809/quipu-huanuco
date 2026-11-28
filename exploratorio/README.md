@@ -115,3 +115,22 @@ problemas de E3).
 - *Qué lo refuta:* ninguno de los dos.
 | X9 | Control: con las 398 fichas reproduce **exactamente** los p publicados (v2: 0.0001; E5 con nulo de grupos: 0.1878). Sin cada sitio con ≥ 10 fichas (desconocida, Pachacamac, Ica, Incahuasi, Leymebamba, Huaquerones, Nazca): **v2, p = 0.0001 en todos los casos** (N2@0.10). E5 con nulo de grupos: p entre 0.11 (sin Nazca) y 0.40 (sin Incahuasi) | **El exceso de la v2 no depende de un sitio.** La ausencia de exceso no paralelo (E5) tampoco depende de un sitio | `x9_resultados/` |
 | E3b | (a) **Vecindario real:** los 10 vecinos de QU1001 están más cerca que con rasgos permutados (3.03 frente a 3.56; **p = 0.001**). (b) Coincidencia en el top 30: E4b 4 frente a 8.1 esperados (p = 0.99); v2 9 frente a 13.6 (p = 0.98). (c) Embudo: QU0231 en el **puesto 9 de 159**; QU0501 en el 40; QU0392 en el 152; QU0485 y QU0431 quedan fuera por completitud < 80 % (70 % y 68 %). Percentil medio 0.42, p = 0.33 | **No corrobora** según el criterio. Sí existe un vecindario de quipus con perfil global parecido al modelo, pero es **otro conjunto** que el de la firma, con la excepción de QU0231 (y QU0250, también de Leymebamba, en el puesto 10) | `e3b_resultados/` |
+
+**X12 · ¿Por qué se eligieron los 5? Valores de Shapley exactos sobre la regla real** (pre-registro, 28-nov ~09:50)
+- *Por qué no SHAP con un modelo:* la selección es una regla, no un modelo entrenado. Un sustituto entrenado con
+  5 positivos explicaría al sustituto (lección del estudio 01 de `undeciphered`). Se usa la matemática de SHAP
+  (Shapley) sobre la regla misma, sin sustituto.
+- *Jugadores (criterios), para la variante de cada ficha:*
+  - **D**: sumas parecidas, d ≤ d_obs;
+  - **T**: totales parecidos, e ≤ e_obs;
+  - **O**: orden, cada mitad tiene un corte b1 > b2 > S (mA > S1 y mB > S2);
+  - **P**: mitades no paralelas.
+- *Base, siempre presente:* estructura completa (dos grupos consecutivos de ≥ 4 cuerdas con valor y sus totales
+  con valor).
+- *Valor de una coalición S:* v(S) = −log10 p_S, donde p_S = (1 + #permutaciones de grupos con algún candidato
+  que cumple la base y todos los criterios de S) / (N + 1). Nulo de grupos, N = 2000, semilla
+  [20261128, 12, crc32(ficha)].
+- *φ_i* = valor de Shapley exacto (4 jugadores, 16 coaliciones). Σφ = v(todos) − v(∅).
+- *Fichas:* los 5 del embudo; como contraste, QU0089 (6.º) y QU0244 (destacado).
+- *Lectura:* el criterio con mayor φ es el que más hace improbable por azar a ese quipu, es decir, "por qué fue
+  elegido". Es descriptivo, no un test nuevo.
