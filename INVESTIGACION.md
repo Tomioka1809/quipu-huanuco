@@ -94,3 +94,26 @@ ver los commits 3b5423b y anteriores.
 **Lectura:** los top 5 de los no se solapan con el nuestro (embudo) ni con la v3. Eso refuerza que, con
 este corpus, la lista de candidatos depende del método, mientras que las conclusiones negativas y las
 estructurales (copias, fórmula de Incahuasi) coinciden entre.
+
+### 5b. Más repos de (búsqueda por términos y por nombre de equipo, 28-nov ~12:30)
+
+Misma regla: solo se leyeron los README y las listas de archivos.
+
+| Repo | Equipo | Enfoque | Resultado que reportan |
+|---|---|---|---|
+| propuesta_publica propuesta pública | — | Pregunta 2. Puntaje posición / valor / color con pesos 45 / 35 / 20; permutación + BH sobre 578 fichas | Top 5: QU0175, QU0329, QU0537, QU0550, QU0192. Ninguno con q ≤ 0.05. Sensibilidad a los pesos: 3 de 5 estables |
+| propuesta_publica | — | Preguntas 3 y 2. Dos bloques de ≈ 2000 (valores fijos); permutación; prueba global | Ningún exceso (p ≈ 1). **Su control positivo falla** (QU1001, p = 0.85); el mejor es QU0342, p ≈ 0.02, que no sobrevive a la corrección |
+| propuesta_publica | una propuesta pública | Visor; "firma v2" con las proporciones 800 : 700 : 800 : 580 : 500 : 500, patrones y color; "8 ataques" | (no está en el README) |
+| propuesta_publica | — | Explorador en Laravel; las 3 preguntas | (no está en el README) |
+| propuesta_publica | — | Por ahora solo documentación de consulta | — |
+| propuesta_publica, propuesta_publica, propuesta_publica | ver §5 | | |
+| propuesta_publica, propuesta_publica, Ficapro543/Hackaton-Khipu | — | Vacíos o solo README | — |
+
+**Lectura conjunta:**
+- Ningún equipo reporta un candidato que sobreviva a la corrección por comparaciones múltiples.
+- Los top 5 no se solapan entre.
+- Las reglas de "valores fijos" (2000 / 1880) fallan el control positivo (propuesta_publica).
+- Varios usan el perfil de 6 proporciones, como la v3. Nuestro embudo (forma, sin proporciones fijas, con mitades distintas y nulo de grupos) es distinto a todos.
+
+**Nota:** un repo declara incluir `public/quipus.json` con datos de la base Medium. **No se descargó.** Usar datos
+de terceros podría violar §8 y §15.
