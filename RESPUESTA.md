@@ -84,6 +84,25 @@ servicios son estándar, "el orden mayor es más determinante" (el nulo de grupo
 se esperarían en **Leymebamba y Arica**, no en la costa. Ahí, el mejor candidato es **QU0244** (p = 0.067, totales
 500 / 500), al borde. Detalle en `ETNOHISTORIA.md`.
 
+### Los ataques de una propuesta pública (X26)
+
+El equipo una propuesta pública sometió a sus candidatos a 8 ataques. Cinco ya estaban en nuestro método (mezcla por grupos,
+BH, p específico con 179 permutaciones, pesos, y el color, que no puntuamos). Corrimos los dos que faltaban:
+
+| Quipu | p integrado | Leído al revés | Nulo por corridas de valores iguales |
+|---|---|---|---|
+| QU0271 | 0.016 | **pasa** (0.020) | **pasa** (0.004) |
+| QU0485 | 0.010 | no (0.15) | **pasa** (0.002) |
+| QU0155 | 0.020 | no (0.15) | no (0.47) |
+| QU0501 | 0.016 | no (0.09) | **pasa** (0.002) |
+| QU0411 | 0.028 | no (0.15) | no (0.08) |
+| QU0244 (mención) | 0.052 | **pasa** (0.016) | **pasa** (0.002) |
+
+Leer al revés pide que el parecido aparezca también en el sentido contrario; según Rojas, los quipus se leen
+"siempre desde la izquierda", así que no pasarlo no los descalifica. El de corridas es más exigente y lo pasan
+QU0271, QU0485 y QU0501. Sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) no se distinguen del azar en nuestro
+detector (p de 0.18 a 1.0).
+
 ## Pregunta 1: quipus compatibles
 
 113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
