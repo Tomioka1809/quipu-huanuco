@@ -16,3 +16,8 @@ declara su hipótesis y qué observación la refutaría.
 se filtran las fichas que pasan alguna variante de la v2, cuya clase E2 sea "distinto" o "intermedio" y cuyo
 p_ficha con nulo de grupos (E1) sea ≤ 0.05. Se ordenan por p de E1, después por p_ficha de la v2, después por nivel.
 Es exploratorio: los criterios se eligieron después de ver la v2.
+| E5 | ¿Los arreglos con mitades **no paralelas** (como Huánuco) aparecen más que por azar? Se aplica la grilla v2 con la condición extra "mitades no paralelas" **dentro del nulo**, con el nulo de cuerdas y con el de grupos | `e5_no_paralelas.py` | ver `e5_resultados/` |
+
+**Definición de E5** (antes de correrlo): no paralelo = NO (mismo largo Y similitud ≥ 0.8), con la misma similitud de E2.
+Un candidato cuenta solo si pasa la variante Y sus mitades no son paralelas. Hipótesis: si el exceso de la v2 se debe
+solo a registros repetidos, en E5 lo observado no superará al nulo. Qué la refuta: X_obs > nulo con p ≤ 0.05.
