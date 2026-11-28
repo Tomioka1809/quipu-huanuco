@@ -236,3 +236,26 @@ que son candidatos y no hallazgos.
 **Error de ejecución:** A4 con mínimo 3 falló (array vacío). La causa es una incompatibilidad lógica con F3, no
 un bug del embudo. Se eliminó esa configuración y se declaró.
 **Qué decidí:** proponer al equipo los cambios para `main` que están en `RESULTADOS_AB.md`. No se tocó `main`.
+
+## 2026-11-28 ~11:10-13:45 · Rondas 3 a 7: firma v3, pruebas de otros y detector integrado (rama `ramamikin`)
+
+**Qué pasó:**
+- Se comparó este repo con la "firma de invariantes" del repo `pregunta2` (perfil de seis categorías, nulo de
+  cuerdas). Dos de sus cinco candidatos eran mitades copiadas y uno no tenía la estructura.
+- **Firma v3** (8dbc050): perfil de seis categorías + estructura N2 + mitades no paralelas + nulo de grupos. Con
+  forma pura (W = 1.0) recupera 95-100 % de los plantados exactos; la decisión de quitar la redondez se tomó
+  después de ver el corpus y está declarada en `firma_v3.md`.
+- **Ronda 4** (ideas de otros): modelos falsos (X16), auditoría en Large (X17), sensibilidad (X18).
+- **Ronda 5**: X19 (p específico) se descartó por la regla; X20 mostró que el ranking depende de cómo se tratan las
+  cuerdas rotas.
+- **Ronda 6**: color relativo (X22), a partir de la charla ("tu blanco es mi marrón"). El modelo es distintivo
+  (p = 0.0005); ningún candidato lo reproduce.
+- **Ronda 7**: la prueba A3 del compañero (rama `prueba-ab`) mostró que el embudo detecta mejor el género con el
+  reparto alterado. Se pre-registró un **detector integrado (X23)** que mira con las dos lentes bajo un solo nulo,
+  con una regla de adopción fijada antes. **Cumplió la regla**: 93-100 % de recuperación en los tres escenarios
+  (exacto Rojas, exacto Murra, reparto alterado) y 1.7 % de falsos positivos.
+- **X21** (rama `experimento/busqueda-libre`): búsqueda que no depende de los grupos del catalogador, para el límite
+  que A5 midió. Corriendo.
+**Errores:** las horas escritas en los encabezados de las rondas 3-7 estaban mal; se corrigieron según los
+commits (3c7d48d). Un JSON del compañero estaba en codificación de Windows; los lectores aceptan ambas.
+**Qué decidí:** la respuesta pasa a ser el top 5 del detector integrado, por la regla pre-registrada (Ronda 7).
