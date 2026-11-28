@@ -1,5 +1,8 @@
 # Resultados de la solución integrada (firma v3)
 
+> **Respuesta final del equipo: [`RESPUESTA.md`](RESPUESTA.md)** (detector integrado, 28-nov 13:42). Este documento queda como
+> registro de una etapa anterior.
+
 > Estado al 2026-11-28 ~13:05. Definición en [`firma_v3.md`](firma_v3.md) (pre-registro en el commit 8dbc050).
 > Salidas en `resultados_v3/`, `exploratorio/x14_resultados*/` y `exploratorio/x15_resultados/`.
 > Todo es **posterior** a la v1, la v2 y los exploratorios; la v1 y la v2 no cambian.

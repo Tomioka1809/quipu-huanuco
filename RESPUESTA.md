@@ -1,0 +1,106 @@
+# Respuesta: los cinco quipus que mejor representan el género de Huánuco
+
+> **Pregunta principal: nivel 2**, con los niveles 1 y 3. Detector integrado (X23), pre-registrado en el commit
+> 09a706d y adoptado por su regla en a950f98. Datos: Open Quipu, commit `00f56d7`. Estado al 28-nov, 13:50.
+
+## En una frase
+
+Integramos las dos lentes del equipo en **un solo detector**, lo probamos con tres tipos de quipus tipo Huánuco
+plantados en quipus reales (los encuentra en el **93-100 %** de los casos, con **1.7 %** de falsas alarmas) y lo
+corrimos sobre 398 quipus. Sus cinco candidatos son **QU0271, QU0485, QU0155, QU0501 y QU0411**. El más sólido es
+**QU0501**, de Inkawasi.
+
+## Cómo elegimos
+
+Un quipu representa el género si tiene la estructura del modelo, sus dos mitades no son copia una de otra, y ese
+parecido no se explica por el azar. Lo miramos con dos lentes:
+
+| Lente | Qué mide | Ve mejor |
+|---|---|---|
+| **Seis categorías** (firma v3) | Cuánto se parece el **reparto** de las seis sumas (A, B, C, D y los totales E, F) al de Huánuco: 800 / 700 / 800 / 580 / 500 / 500, sin escala | Quipus con el reparto de Huánuco, aunque tengan mucho ruido o la lectura de Murra |
+| **Embudo** (firma v2, mitades no copiadas) | Si las dos mitades suman parecido, sus totales también, y cada mitad decrece | Quipus del mismo tipo con el reparto alterado |
+
+**Detector integrado:** las 10 estadísticas (9 del embudo y la forma de la v3) se calculan sobre las mismas
+permutaciones de grupos (1000 por quipu), y el p corrige por haber mirado con las dos lentes (min-p de
+Westfall-Young). **Top 5 = los cinco de menor p**; desempate por la forma.
+
+### ¿Funciona? Quipus tipo Huánuco plantados en 60 quipus reales
+
+| Escenario | Ruido por cuerda | Integrado | Seis categorías | Embudo |
+|---|---|---|---|---|
+| Perfil exacto de Rojas | 0 / 10 / 20 / 30 % | **100 / 100 / 98 / 95 %** | 100 / 98 / 100 / 95 % | 100 / 100 / 92 / 70 % |
+| Lectura de Murra | 0 / 10 / 20 / 30 % | **98 / 100 / 98 / 93 %** | 93 / 97 / 92 / 88 % | 97 / 85 / 70 / 48 % |
+| Mismo género, reparto alterado (×0.6 a ×1.4) | 0 / 10 / 20 % | **98 / 98 / 93 %** | 83 / 77 / 82 % | 93 / 90 / 88 % |
+| Falsas alarmas (sin nada plantado) | | **1.7 %** | 1.7 % | 1.7 % (0 % en A3) |
+
+La regla de adopción, escrita antes de correr, pedía no perder más de 5 puntos contra la mejor lente en ningún
+escenario y no pasar de 5 % de falsas alarmas. Se cumplió: el integrado supera a la mejor lente en 7 de los 11 escenarios, la iguala en 3 y
+queda 1.7 puntos debajo en uno. El escenario del reparto alterado es la prueba A3 del compañero (rama `prueba-ab`).
+
+## Los cinco candidatos (pregunta 2)
+
+| # | Quipu | Museo · procedencia | Lente | p | Qué se parece a Huánuco | A favor | En contra |
+|---|---|---|---|---|---|---|---|
+| 1 | **QU0271** | Museo Larco, Lima · sin procedencia | Seis categorías | 0.010 | 459 / 312 / 247 / 197 / 331 / 256 (forma 0.88) | El p más bajo del corpus; ninguna cuerda rota | Calza igual con otros órdenes de las mismas sumas (77.º de 180): parecido poco específico |
+| 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.011 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el 10 es un número fijo típico de Inkawasi (X8); mitades parecidas (0.76) |
+| 3 | **QU0155** | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.012 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | p bajo | Poco específico (101.º de 180) |
+| 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.025 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otro equipo (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos |
+| 5 | **QU0411** | Musée du quai Branly, París · sin procedencia | Seis categorías | 0.030 | 21914 / 6777 / 29188 / 10504 / 23284 / 24072 (forma 0.80) | Ninguna cuerda rota | Poco específico (103.º de 180) |
+| 6.º | QU0054 | Museo Nacional, Lima · sin procedencia | Seis categorías | 0.052 | 22 / 18 / 18 / 14 / 10 / 10 (forma 0.95) | El parecido más específico (1.º de 180) y el más estable (8 de 8 configuraciones) | Queda fuera por p; sumas pequeñas |
+
+Huánuco: A, B = 800, 700 (estatal); C, D = 800, 580 (local); E, F = 500, 500. "Modelo real entre 180": puesto del
+reparto de Huánuco entre sus 180 reordenamientos posibles (X16); 1.º = el quipu calza mejor con el orden real que
+con cualquier otro. Las cuerdas rotas vienen de la edición Large (X17, X24). Evidencia completa:
+`exploratorio/x24_resultados/evidencia.json`; dibujos de cada candidato debajo del modelo en `resultados_v3/fichas/`
+y en la demo.
+
+**Cómo leerlos:**
+- **QU0501** es el candidato que más señales independientes reúne. Viene de Inkawasi, un centro administrativo
+  inca, el tipo de lugar donde se esperaría un registro de tributo.
+- **QU0485** representa la forma de "dos mitades que suman igual", pero la mitad de sus cuerdas en ese tramo están
+  rotas: su igualdad podría ser incompleta.
+- **QU0271, QU0155 y QU0411** tienen el reparto de seis categorías, pero también calzan con otros órdenes de las
+  mismas sumas. Son candidatos numéricos, no específicos.
+- **Ninguno sobrevive a la corrección por comparaciones múltiples** (q mínimo 0.45). Son candidatos para revisión
+  arqueológica, no hallazgos.
+- **Mención:** QU0054 y QU0100 (6.º y 7.º, p 0.052 y 0.055) tienen el parecido más específico. QU0244 (Leymebamba,
+  9.º) tiene totales 500 / 500 y cuerdas resumen internas (una propuesta pública, verificado en B1).
+
+## Pregunta 1: quipus compatibles
+
+113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
+(`exploratorio/x23_resultados/corpus.csv`, ordenadas por p). Cinco tienen p ≤ 0.05: los del top 5.
+
+## Pregunta 3: ¿regularidad o coincidencia?
+
+| Método | Quipus con p ≤ 0.05 | Esperados por azar | p |
+|---|---|---|---|
+| Detector integrado | 5 de 113 | 5.7 | 0.67 |
+| Seis categorías (v3-forma) | 6 de 112 | 5.6 | 0.49 |
+| Embudo, nulo de grupos (E5) | | | p global 0.19 |
+| Alineamiento de secuencias, nulo de grupos (E6b) | 15 | 19.9 | 0.90 |
+
+- **Ningún método encuentra más quipus tipo Huánuco que los que da el azar.** Los cinco candidatos son, en número,
+  los que se esperan como falsos positivos.
+- **El negativo es informativo, con un límite medido.** El detector encuentra casi todos los quipus tipo Huánuco
+  que plantamos, así que, si el género fuera común en el corpus **y estuviera registrado con una agrupación como la
+  del modelo**, lo habríamos visto. Si el catalogador agrupó las cuerdas de otra forma, la recuperación cae (A5);
+  la búsqueda sin grupos (X21, rama `experimento/busqueda-libre`) ataca ese límite.
+- **Coherente con la etnohistoria:** cada quipu registraba un evento. El género de Huánuco (el reparto del tributo
+  de una unidad decimal) se espera en pocos quipus, y gran parte del corpus son cuentas de almacén y contextos
+  funerarios (`ETNOHISTORIA.md`).
+
+## Cómo llegamos aquí (transparencia)
+
+| Hora (28-nov) | Paso | Commit |
+|---|---|---|
+| madrugada | Firma v1 (0 de 398) y v2 (89 con la forma), congeladas con tags | `firma-v1`, `firma-v2` |
+| mañana | Embudo: mitades no copiadas + nulo de grupos; pruebas de robustez y potencia (X13) | 3b5423b … f6869e6 |
+| 11:11 | Firma v3 (seis categorías), integrando la firma de invariantes del repo `pregunta2` | 8dbc050 |
+| 12:25-13:42 | Rama `prueba-ab` del compañero: A1-A5, B1, B2 | 87be9af, 6a1ead8 |
+| 12:42-13:25 | Pruebas tomadas de otros (X16-X18), mejoras (X19, X20), color relativo (X22) | 11ee000 … 37c7274 |
+| 13:32 | Pre-registro del detector integrado (X23) y su regla de adopción | 09a706d |
+| 13:42 | X23 cumple la regla y pasa a ser la respuesta | a950f98 |
+
+Cada cambio de lista está declarado: primero el embudo, después la v3, ahora el integrado, siempre con una regla
+escrita antes de mirar el resultado.

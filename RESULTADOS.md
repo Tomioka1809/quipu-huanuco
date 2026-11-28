@@ -1,5 +1,8 @@
 # Resultados: quipus tipo Huánuco
 
+> **Respuesta final del equipo: [`RESPUESTA.md`](RESPUESTA.md)** (detector integrado, 28-nov 13:42). Este documento queda como
+> registro de una etapa anterior.
+
 > Estado al 2026-11-28. Cada número indica de qué archivo sale. Etiquetas: **[CONGELADO]** = salió de una
 > firma congelada con tag de git antes de evaluar el corpus; **[EXPLORATORIO]** = análisis posterior a ver un
 > resultado, que sirve para interpretarlo, no para reemplazarlo.

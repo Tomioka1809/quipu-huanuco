@@ -42,15 +42,17 @@ de otros; de sus repos solo leímos los README.
 | Firma v1 (estricta, congelada) | 0 de 398 fichas (0.34 esperadas por azar) | `resultados/corpus.json` |
 | Firma v2 (9 variantes, congelada) | 89 fichas con la forma flexible; la mayoría son mitades copiadas | `resultados_v2/` |
 | Embudo (v2 + mitades no copiadas + nulo de grupos) | 50 con mitades distintas; 6 con p ≤ 0.05 | `exploratorio/e4b_resultados/` |
-| **Firma v3-forma (respuesta)** | 112 fichas con candidato; 6 con p ≤ 0.05 (5.6 esperadas) | `resultados_v3/` |
-| Top 5 v3-forma | QU0100, QU0054, QU0501, QU0271, QU0411 (6.º QU0155) | `resultados_v3/resumen.json` |
-| Fichas visuales del top 5 | Cada candidato dibujado debajo de Huánuco | `resultados_v3/fichas/` |
+| Firma v3-forma (seis categorías) | 112 fichas con candidato; 6 con p ≤ 0.05 (5.6 esperadas) | `resultados_v3/` |
+| **Detector integrado (respuesta)** | 113 fichas con candidato en alguna lente; 5 con p ≤ 0.05 (5.7 esperadas) | `exploratorio/x23_resultados/` |
+| **Top 5** | QU0271, QU0485, QU0155, QU0501, QU0411 (6.º QU0054) | `RESPUESTA.md` |
+| Fichas visuales | Cada candidato dibujado debajo de Huánuco | `resultados_v3/fichas/`, demo |
+| Evidencia por candidato (X24) | Lente, p, especificidad, auditoría física, consenso, alineamiento y color relativo | `exploratorio/x24_resultados/` |
 | Especificidad (X16) | QU0100, QU0054 y QU0501 calzan con el modelo real mejor que con casi todos sus 179 reordenamientos | `exploratorio/x16_resultados/` |
 | Auditoría en Large (X17) | 16 % de las cuerdas del corpus están rotas o cortadas; QU0501 tiene 6 de 23 en sus bloques | `exploratorio/x17_resultados/` |
 | Datos limpios (X20) | Sin cuerdas superiores y con las rotas como "sin valor", el top 5 cambia: el ranking depende del estado físico | `exploratorio/x20_resultados/` |
 | Color relativo (X22) | La lógica de color del modelo es distintiva (p = 0.0005), pero ningún candidato la reproduce | `exploratorio/x22_resultados/` |
 | Exceso a nivel corpus (pregunta 3) | Ningún método supera al azar: v3 6 frente a 5.6; embudo con nulo de grupos p = 0.19; alineamiento E6b p = 0.90 | `RESULTADOS.md`, `RESULTADOS_V3.md` |
-| Potencia (X13, X14) | Con quipus tipo Huánuco plantados, la v3-forma detecta 95-100 % (Rojas) y 88-97 % (Murra), con 1.7 % de falsos positivos | `exploratorio/x14_resultados_w1/` |
+| Potencia (X13, X14, A3, X23) | Con quipus tipo Huánuco plantados, el detector integrado detecta 93-100 % (perfil de Rojas, lectura de Murra y reparto alterado), con 1.7 % de falsos positivos | `exploratorio/x23_resultados/validacion.json` |
 
 ## Qué no hicimos con el corpus
 

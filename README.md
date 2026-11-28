@@ -1,71 +1,80 @@
 # Quipus tipo Huánuco: Hackatón Global del Quipu 2026
 
-**Pregunta principal: nivel 2.** ¿Cuáles son los cinco quipus arqueológicos del corpus que mejor
-representan el género del modelo etnohistórico y qué evidencias sustentan su selección?
-Secundarias: nivel 1 (quipus compatibles) y nivel 3 (no es coincidencia).
+**Pregunta principal: nivel 2.** ¿Cuáles son los cinco quipus arqueológicos del corpus que mejor representan el
+género del modelo etnohistórico (Huánuco, 1549) y qué evidencias sustentan su selección?
+Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia).
 
-> Estado: firma v1 **congelada** (tag `firma-v1`). El corpus se evalúa después del tag.
+## Respuesta
 
-> **Solución integrada (firma v3, 28-nov):** combina este repo con la firma de invariantes del repo `pregunta2`.
-> Cuadro comparativo, top 5 y validación en [`RESULTADOS_V3.md`](RESULTADOS_V3.md). Reproducir: `python scripts/correr_v3.py`
-> y `python exploratorio/x14_inyeccion_v3.py --w=1.0` (con `PYTHONPATH=src`).
+| # | Quipu | Procedencia | Lente que lo elige | p | Lectura |
+|---|---|---|---|---|---|
+| 1 | QU0271 | Museo Larco (sin procedencia) | Seis categorías | 0.010 | Reparto parecido, poco específico |
+| 2 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.011 | Forma de mitades iguales; mitad de esas cuerdas rotas |
+| 3 | QU0155 | Ica | Seis categorías | 0.012 | Reparto parecido, poco específico |
+| 4 | **QU0501** | **Inkawasi** | **Las dos** | 0.025 | **El más sólido**: específico de Huánuco y elegido también por otro equipo |
+| 5 | QU0411 | Musée du quai Branly (sin procedencia) | Seis categorías | 0.030 | Reparto parecido, poco específico |
 
-## Idea
+6.º QU0054 (p = 0.052), con el parecido más específico de todos. Detalle, evidencia y límites en
+**[`RESPUESTA.md`](RESPUESTA.md)**.
 
-Un **quipu tipo Huánuco** tiene dos grupos consecutivos de cuerdas, registrados por el arqueólogo,
-seguidos de dos cuerdas sueltas casi iguales. Juntos forman dos mitades de tres categorías, con sumas
-parecidas, y cada mitad decrece de mayor a menor. La definición completa, sus reglas y su justificación
-etnohistórica están en [`firma.md`](firma.md). Las decisiones de diseño, con su porqué, están en [`consejo/`](consejo/).
+- **Cómo:** un detector integrado que mira con dos lentes (el reparto de las seis categorías tributarias y la forma de
+  dos mitades con sumas parecidas), con un solo nulo de permutaciones de grupos. Pre-registrado y adoptado por su
+  regla (commits 09a706d y a950f98).
+- **Validación:** con quipus tipo Huánuco plantados en 60 quipus reales, los detecta en el 93-100 % de los casos
+  (perfil de Rojas, lectura de Murra y reparto alterado), con 1.7 % de falsas alarmas.
+- **Pregunta 3:** ningún método encuentra más quipus tipo Huánuco que los que da el azar (5 con p ≤ 0.05 frente a
+  5.7 esperados). Con la potencia medida, el negativo es informativo para quipus registrados con una agrupación como
+  la del modelo.
+
+## Entregables
+
+| Entregable | Dónde |
+|---|---|
+| Respuesta y evidencia | [`RESPUESTA.md`](RESPUESTA.md), [`RESULTADOS_V3.md`](RESULTADOS_V3.md), [`RESULTADOS.md`](RESULTADOS.md) (embudo), [`RESULTADOS_AB.md`](RESULTADOS_AB.md) |
+| Coherencia etnohistórica | [`ETNOHISTORIA.md`](ETNOHISTORIA.md) |
+| Uso del corpus | [`USO_DEL_CORPUS.md`](USO_DEL_CORPUS.md) |
+| Demo en vivo | `python scripts/demo_v3.py` → `demo/v3.html` (se genera localmente porque contiene datos del corpus) |
+| Láminas | [`slides/index.html`](slides/index.html) (flechas para avanzar) y [`slides/pitch.pdf`](slides/pitch.pdf) |
+| Guion del pitch | [`PRESENTACION.md`](PRESENTACION.md) |
 
 ## Reproducir
 
-1. Descargar los datos oficiales (ver [`RECURSOS.md`](RECURSOS.md)) en `datos/`:
-   - `datos/corpus/`: `git clone https://github.com/open-quipu/quipus` en el commit `00f56d7`
+1. Datos oficiales en `datos/` (ver [`RECURSOS.md`](RECURSOS.md)); no se incluyen por el §8 de las bases:
+   - `datos/corpus/`: `git clone https://github.com/open-quipu/quipus` y `git checkout 00f56d7`
+     (en Windows, con `git -c core.autocrlf=false`, o los checksums de los CSV fallan);
    - `datos/huanuco_QU1001/`: archivos de https://hackatonquipu.com/recursos/huanuco/
-2. `uv sync`
-3. `uv run pytest -s`: corre los controles de las firmas v1 y v2.
-4. `uv run python scripts/correr_corpus.py` (v1) y `uv run python scripts/correr_corpus_v2.py` (v2).
-5. `uv run python scripts/demo.py` y abrir `demo/index.html` (demo local; no se versiona porque contiene datos del corpus). El diagrama de flujo del análisis está en `diagramas/flujo.html`.
-6. `uv run python scripts/verificar.py`: recalcula los números clave y los compara con los guardados (29 chequeos; `--rapido` omite el checksum y los nulos).
+2. Dependencias: `uv sync`, o `pip install numpy scipy matplotlib pytest` y `PYTHONPATH=src`.
+3. Controles: `pytest` (33 pruebas).
+4. Firmas: `python scripts/correr_corpus.py` (v1), `python scripts/correr_corpus_v2.py` (v2),
+   `python scripts/correr_v3.py` (v3).
+5. Detector integrado: `python exploratorio/x23_integrado.py validar` y `python exploratorio/x23_integrado.py corpus`.
+6. Demo y láminas: `python scripts/demo_v3.py` y `python scripts/slides.py --pdf`.
+7. Verificación: `python scripts/verificar.py --rapido` recalcula los números clave y los compara con los guardados.
 
 ## Estructura
 
 | Ruta | Qué es |
 |---|---|
-| `firma.md` | Definición congelable del criterio de parecido |
-| `src/quipu_huanuco/cargar.py` | Lectura de fichas (corpus y modelo, versiones Rojas y Murra) |
-| `src/quipu_huanuco/firma.py` | Detector: candidatos, filtros F1-F5, puntajes |
-| `src/quipu_huanuco/nulo.py` | Test de permutaciones y Benjamini-Hochberg |
+| `firma.md`, `firma_v2.md`, `firma_v3.md` | Definiciones pre-registradas de cada firma |
+| `src/quipu_huanuco/` | Carga de fichas, detectores (v1, v2, v3) y nulos de permutación |
+| `exploratorio/` | Experimentos rotulados (E1-E6, X1-X24, A1-A5, B1-B2), cada uno con su pre-registro en `exploratorio/README.md` |
+| `resultados/`, `resultados_v2/`, `resultados_v3/` | Resultados de cada firma; `resultados_v3/fichas/` tiene los dibujos de los candidatos |
+| `scripts/` | Corridas, demo, láminas, fichas y verificación |
 | `tests/` | Controles positivos y negativos |
 | `consejo/` | Consejo de 5 agentes que definió la firma v1 |
-| `firma_v2.md`, `src/quipu_huanuco/firma_v2.py` | Grilla de 9 variantes con búsqueda corregida |
-| `scripts/` | Corridas (`correr_corpus*.py`), evidencia, reestudio, demo |
-| `resultados/`, `resultados_v2/` | Resultados congelados v1 y v2 |
-| `exploratorio/` | Análisis posteriores, rotulados (E1, E2, E3) |
-| `BITACORA.md`, `FUENTES.md` | Decisiones en orden y fuentes verificadas |
-
-## Uso del corpus
-
-- **Fuente:** Open Quipu Medium (600 quipus, commit `00f56d7`). Solo cuerdas de nivel 1; cada registro KH es una ficha.
-- **Fichas:** 587 con cuerdas de nivel 1. **398 evaluables** (≥ 4 grupos y ≥ 10 cuerdas); 189 no evaluables, con su
-  motivo en `resultados/fichas.csv`.
-- **Faltantes:** vacío ≠ 0. Solo entran al ranking los candidatos con todas sus cuerdas con valor.
-- **Firma v1 (estricta, congelada):** 0 de 398 fichas. Esperado por azar: 0.34. Sin candidatos a reestudio (`resultados/reestudio.csv`).
-- **Firma v2 (grilla de 9 variantes, congelada, posterior a la v1):** 89 fichas pasan al menos una variante. Exceso
-  significativo frente al nulo de cuerdas (p corregido < 1e-4), pero gran parte se explica por grupos paralelos
-  (exploratorios E1 y E2). Ver `resultados_v2/` y `exploratorio/`.
-- **Evidencia por candidato:** `resultados_v2/evidencia_top6.md` (cuerdas, valores, colores, anclaje, museo, procedencia, imagen).
+| `BITACORA.md`, `FUENTES.md` | Decisiones en orden (con nuestros errores) y fuentes verificadas |
+| Rama `experimento/busqueda-libre` | X21: búsqueda que no depende de los grupos del catalogador (experimental) |
 
 ## Declaración de uso de IA
 
 Requerida por las bases (§9).
 
 - **Claude Code (Anthropic, modelo Claude Opus 5.5)**:
-  - lectura y resumen de las bases y los recursos;
+  - lectura y resumen de las bases, los recursos, las charlas y los repos públicos de otros (solo README);
   - exploración de la estructura del corpus;
   - "consejo" de 5 agentes para discutir el diseño de la firma (carpeta `consejo/`);
-  - redacción de `firma.md`;
-  - escritura del código del detector y de los tests.
+  - redacción de las firmas, los pre-registros, la documentación y las láminas;
+  - escritura del código de los detectores, los experimentos, la demo y los tests.
 - Las decisiones de diseño las aprobó el equipo, que puede explicar cada módulo.
 
 | Módulo | Qué hizo la IA | Qué decidió o revisó el equipo |
@@ -73,14 +82,15 @@ Requerida por las bases (§9).
 | `firma.md`, `firma_v2.md`, `firma_v3.md` | Redacción de las definiciones y pre-registros | Criterios, tolerancias y regla de selección |
 | `src/quipu_huanuco/` (`cargar`, `firma`, `firma_v2`, `firma_v3`, `nulo`) | Código del detector y de los nulos | Revisión y controles con QU1001 |
 | `tests/` | Controles positivos y negativos | Qué debe pasar antes de congelar |
-| `exploratorio/` (E1-E6, X1-X18) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
-| `scripts/` (corridas, demo, fichas, verificación) | Código | Ejecución y verificación (`verificar.py`) |
-| Comparación con otros (Ronda 4) | Lectura de sus repos públicos y adaptación de sus ideas | Qué ideas adoptar |
+| `exploratorio/` (E1-E6, X1-X24, A1-A5, B1-B2) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
+| `scripts/` (corridas, demo, láminas, fichas, verificación) | Código | Ejecución y verificación (`verificar.py`) |
+| `ETNOHISTORIA.md` | Búsqueda y redacción con fuentes verificadas | Las ideas de las charlas (quipus por evento, color relativo) |
+| Comparación con otros | Lectura de sus README públicos y adaptación de sus ideas, con cita | Qué ideas adoptar |
 
 ## Datos
 
-El dataset (Open Quipu, basado en Open Khipu Repository 2.1.0) y los materiales oficiales **no se
-incluyen**, por las condiciones de uso de la hackatón (§8). Ver `RECURSOS.md`.
+El dataset (Open Quipu, basado en Open Khipu Repository 2.1.0) y los materiales oficiales **no se incluyen**, por
+las condiciones de uso de la hackatón (§8). Ver `RECURSOS.md` y `USO_DEL_CORPUS.md`.
 
 ## Licencia
 
