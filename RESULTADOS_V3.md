@@ -109,7 +109,32 @@ de Ascher (AS), que no registran dirección, y no afectan los valores.
 control físico informado. Son **QU0100, QU0054 y QU0501**. Es una lista depurada, declarada además del top 5, no en
 su lugar.
 
-## 6. Conclusión
+## 6. Ronda 5: mejoras probadas [EXPLORATORIO, pre-registrado en 45c767c]
+
+Regla fijada antes: una variante reemplaza a la v3-forma solo si no pierde más de 5 puntos de recuperación en
+ninguna condición de la inyección y sus falsos positivos no pasan del 5 %.
+
+| Variante | Recuperación Rojas σ 0 / 0.1 / 0.2 / 0.3 | Recuperación Murra σ 0 / 0.1 / 0.2 / 0.3 | Falsos positivos | Exceso en el corpus | ¿Reemplaza? |
+|---|---|---|---|---|---|
+| v3-forma (actual) | 100 / 98 / 100 / 95 % | 93 / 97 / 92 / 88 % | 1.7 % | 6 frente a 5.6 | — |
+| X19 · p de parecido específico | 100 / 100 / 67 / 50 % | 23 / 27 / 25 / 23 % | 3.3 % | 8 frente a 5.6 (p = 0.20) | **No** |
+
+- **X19 se descarta por la regla.** Exigir que el quipu calce mejor con Huánuco que con todos sus reordenamientos
+  es tan estricto que pierde la lectura de Murra, cuyo perfil se parece más a otro orden de las mismas sumas.
+  Como dato: **QU0054 es el único del top 5 que pasa también esta prueba** (p_esp = 0.044).
+- **X20 · Datos limpios** (114 cuerdas superiores fuera; 2399 cuerdas rotas o cortadas pasan a "sin valor"):
+  el top 5 cambia mucho. Queda QU0572, QU0271, QU0431, QU0310 y QU0411; se mantienen 2 del original. QU0054 queda
+  al borde (p = 0.051), QU0100 sube a p = 0.093 y QU0501 sale (35 cuerdas rotas en la ficha). Tampoco hay exceso
+  (6 frente a 4.9). **Lectura:** el ranking depende de cómo se traten las cuerdas rotas. Es una advertencia para
+  el jurado, no una lista nueva.
+- **Búsqueda sin los grupos del catalogador: no se hizo.** Multiplica el espacio de búsqueda por ~100 y, con él, los
+  falsos positivos. No se puede validar con plantados en el tiempo que queda.
+
+**Candidato más robusto: QU0054.** Pasa la v3-forma, es el que mejor calza con el modelo real entre 180 (X16), pasa
+la prueba específica (X19), aparece en las 8 configuraciones (X18), no tiene cuerdas rotas en sus bloques (X17) y
+queda al borde con datos limpios (X20). Su límite: sus sumas son pequeñas (22 / 18 / 18 / 14 / 10 / 10).
+
+## 7. Conclusión
 
 - **Pregunta 2:** la solución integrada propone QU0100, QU0054, QU0501, QU0271 y QU0411. Es el detector con
   mejor potencia probada a igual tasa de falsos positivos. Su núcleo robusto son **QU0100, QU0054 y QU0501**: su

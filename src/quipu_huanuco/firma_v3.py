@@ -141,3 +141,35 @@ def p_valor(obs: np.ndarray, nulo: np.ndarray) -> np.ndarray:
     N = nulo.shape[1]
     p = (1 + (nulo >= obs[:, None] - 1e-12).sum(1)) / (N + 1)
     return np.where(obs > 0, p, 1.0)
+
+
+def forma_multi(values: np.ndarray, group_sizes, objetivos: np.ndarray, est=None) -> np.ndarray:
+    """Mejor forma (W = 1.0) de la ficha contra cada uno de K objetivos (K × 6). 0 si no hay candidato."""
+    O = np.asarray(objetivos, float)
+    O = O / O.sum(1, keepdims=True)                     # (K, 6)
+    est = estructura(list(group_sizes)) if est is None else est
+    best = np.zeros(len(O))
+    for par, tots in est:
+        HA, HB = values[par.a0:par.a1], values[par.b0:par.b1]
+        if np.isnan(HA).any() or np.isnan(HB).any() or not no_paralelo(HA, HB) or not tots:
+            continue
+        s1 = np.array([t.s1 for t in tots])
+        S1, S2 = values[s1], values[s1 + 1]
+        ok = ~np.isnan(S1) & ~np.isnan(S2)
+        if not ok.any():
+            continue
+        S1, S2 = S1[ok], S2[ok]
+        a, b, _ = _cortes(HA)
+        c, d, _ = _cortes(HB)
+        T = HA.sum() + HB.sum() + S1 + S2
+        if not (T > 0).any():
+            continue
+        T = np.where(T > 0, T, np.nan)
+        pa, pb = a[None] / T[:, None], b[None] / T[:, None]          # (nt, na)
+        pc, pd = c[None] / T[:, None], d[None] / T[:, None]
+        lab = (np.abs(pa[None] - O[:, 0, None, None]) + np.abs(pb[None] - O[:, 1, None, None])).min(2)   # (K, nt)
+        lcd = (np.abs(pc[None] - O[:, 2, None, None]) + np.abs(pd[None] - O[:, 3, None, None])).min(2)
+        lef = np.abs((S1 / T)[None] - O[:, 4, None]) + np.abs((S2 / T)[None] - O[:, 5, None])
+        L = np.nan_to_num(lab + lcd + lef, nan=9.0).min(1)
+        best = np.maximum(best, 1 - 0.5 * L)
+    return best
