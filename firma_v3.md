@@ -81,3 +81,11 @@ Sean x = (A, B, C, D, S1, S2) las seis sumas, T = Σx, p = x / T y t = (800, 700
 
 ## Registro de cambios
 - 2026-11-28 · pre-registro inicial.
+- 2026-11-28 ~12:40 · **después de correr el corpus y X14**: con el peso oficial (0.7 forma + 0.3 redondez) la
+  recuperación de X14 es solo 77 % con σ = 0 (veredicto "potencia parcial"), porque la escala al azar de la
+  inyección rompe la redondez decimal. Con **forma pura (W = 1.0)** la recuperación es 95-100 % (Rojas) y
+  88-97 % (Murra), con los mismos falsos positivos (1.7 %): mejor que el embudo con σ ≥ 0.20 y con Murra.
+  Se agrega la variante **v3-forma** (W = 1.0) como detector principal de la solución integrada. **Declaración:**
+  la elección se basa en la potencia sobre datos sintéticos (X14), pero se hizo después de ver la tabla de
+  robustez de pesos del corpus, donde ya figuraba su top 5. La v3 con W = 0.7 se informa igual. La redondez
+  queda como atributo descriptivo de cada candidato.

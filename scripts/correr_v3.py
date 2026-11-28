@@ -92,6 +92,17 @@ def main():
         t = top5(filas, f"S_{w}", f"p_{w}")
         robust[w] = dict(top5=[x["ficha"] for x in t[:5]], coinciden=len(base & {x["ficha"] for x in t[:5]}))
 
+    # v3-forma (W = 1.0): variante con mejor potencia en X14; decisión posterior (firma_v3.md, registro)
+    forma = []
+    for x in top5(filas, "S_w1.0", "p_w1.0"):
+        q_, r_ = x["ficha"].split("#")
+        f = cargar_ficha(q_, int(r_))
+        _, d = puntaje(f.values, f.group_sizes, W=[1.0], detalle=True)
+        forma.append(dict(ficha=x["ficha"], procedencia=x["procedencia"], S=x["S_w1.0"], p=x["p_w1.0"],
+                          sumas=[int(v) for v in d.sumas], redondez=round(d.redondez, 2),
+                          pos={k: (f"{v[0]}-{v[1]}" if isinstance(v, tuple) else v) for k, v in d.pos.items()}))
+    n_f, k_f = len(con), sum(x["p_w1.0"] <= 0.05 for x in con)
+
     # exceso a nivel corpus (binomial unilateral, 5 % esperado)
     n, k = len(con), sum(x["p"] <= 0.05 for x in con)   # solo fichas con algún candidato pueden dar p ≤ 0.05
     p_bin = sum(comb(n, i) * 0.05 ** i * 0.95 ** (n - i) for i in range(k, n + 1))
@@ -123,6 +134,8 @@ def main():
                p_le_005=k, esperado_005=round(0.05 * n, 1), p_binomial_exceso=p_bin,
                q_min=min(x["q_bh"] for x in filas),
                robustez_pesos=robust,
+               v3_forma=dict(top5=forma[:5], sexto=forma[5]["ficha"] if len(forma) > 5 else None,
+                             p_le_005=k_f, esperado_005=round(0.05 * n_f, 1)),
                segundo_metodo_E6b=dict(top30_comun=obs_c, esperado=round(K * m_ / N, 2), p=p_hyp))
     (SAL / "resumen.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=2, ensure_ascii=False))

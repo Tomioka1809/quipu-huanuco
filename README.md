@@ -6,6 +6,10 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (no es coincidencia).
 
 > Estado: firma v1 **congelada** (tag `firma-v1`). El corpus se evalúa después del tag.
 
+> **Solución integrada (firma v3, 28-nov):** combina este repo con la firma de invariantes del repo `pregunta2`.
+> Cuadro comparativo, top 5 y validación en [`RESULTADOS_V3.md`](RESULTADOS_V3.md). Reproducir: `python scripts/correr_v3.py`
+> y `python exploratorio/x14_inyeccion_v3.py --w=1.0` (con `PYTHONPATH=src`).
+
 ## Idea
 
 Un **quipu tipo Huánuco** tiene dos grupos consecutivos de cuerdas, registrados por el arqueólogo,

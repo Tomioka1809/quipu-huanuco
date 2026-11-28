@@ -19,16 +19,17 @@ from x13_inyeccion import inyectar  # noqa: E402
 from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas  # noqa: E402
 from quipu_huanuco.firma_v3 import nulo_grupos, p_valor, puntaje  # noqa: E402
 
-SAL = RAIZ / "exploratorio" / "x14_resultados"
+SAL = RAIZ / "exploratorio" / ("x14_resultados" + ("" if "--w=1.0" not in sys.argv else "_w1"))
 N_HUESPED, N_PERM = 60, 500
 SIGMAS = [0.0, 0.10, 0.20, 0.30]
+W = float(next((a.split("=")[1] for a in sys.argv if a.startswith("--w=")), 0.7))
 
 
 def p_v3(f, sem):
-    obs = puntaje(f.values, f.group_sizes, W=[0.7])
+    obs = puntaje(f.values, f.group_sizes, W=[W])
     if obs[0] <= 0:
         return 1.0
-    nu = nulo_grupos(f, N_PERM, W=[0.7], rng=np.random.default_rng(sem))
+    nu = nulo_grupos(f, N_PERM, W=[W], rng=np.random.default_rng(sem))
     return float(p_valor(obs, nu)[0])
 
 
@@ -50,6 +51,7 @@ def un_huesped(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--procesos", type=int, default=14)
+    ap.add_argument("--w", default="0.7", help="peso de la forma (sensibilidad: --w=1.0)")
     a = ap.parse_args()
     SAL.mkdir(exist_ok=True)
     ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv")) if x["evaluable"] == "True"]

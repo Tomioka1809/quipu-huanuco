@@ -1,0 +1,97 @@
+{
+  "lineas": {
+    "embudo": 50,
+    "v3": 112,
+    "alineamiento": 398,
+    "vecinos": 159,
+    "invariantes": 298
+  },
+  "top_por_linea": 40,
+  "distribucion_k": {
+    "0": 255,
+    "1": 98,
+    "2": 33,
+    "3": 12,
+    "4": 0,
+    "5": 0
+  },
+  "k_max": 3,
+  "p_k_max": 0.9778022197780222,
+  "fichas_k_ge_3": 12,
+  "esperado_k_ge_3": 3.48,
+  "p_k_ge_3": 0.00019998000199980003,
+  "top5": [
+    {
+      "puesto": 1,
+      "ficha": "QU0100#1",
+      "procedencia": "Peru",
+      "k": 3,
+      "percentil_medio": 0.112,
+      "embudo_puesto": 14,
+      "v3_puesto": 75,
+      "alineamiento_puesto": 4,
+      "vecinos_puesto": 122,
+      "invariantes_puesto": 12
+    },
+    {
+      "puesto": 2,
+      "ficha": "QU0187#1",
+      "procedencia": "Pachacamac",
+      "k": 3,
+      "percentil_medio": 0.126,
+      "embudo_puesto": 20,
+      "v3_puesto": 5,
+      "alineamiento_puesto": 78,
+      "vecinos_puesto": 134,
+      "invariantes_puesto": 19
+    },
+    {
+      "puesto": 3,
+      "ficha": "QU0228#1",
+      "procedencia": "",
+      "k": 3,
+      "percentil_medio": 0.158,
+      "embudo_puesto": 18,
+      "v3_puesto": 31,
+      "alineamiento_puesto": 171,
+      "vecinos_puesto": 76,
+      "invariantes_puesto": 24
+    },
+    {
+      "puesto": 4,
+      "ficha": "QU0239#1",
+      "procedencia": "Leymebamba",
+      "k": 3,
+      "percentil_medio": 0.159,
+      "embudo_puesto": 39,
+      "v3_puesto": 20,
+      "alineamiento_puesto": 140,
+      "vecinos_puesto": 31,
+      "invariantes_puesto": 92
+    },
+    {
+      "puesto": 5,
+      "ficha": "QU0257#1",
+      "procedencia": "Atarco",
+      "k": 3,
+      "percentil_medio": 0.166,
+      "embudo_puesto": 23,
+      "v3_puesto": 19,
+      "alineamiento_puesto": 1,
+      "vecinos_puesto": 144,
+      "invariantes_puesto": 149
+    }
+  ],
+  "sexto": {
+    "puesto": 6,
+    "ficha": "QU0426#1",
+    "procedencia": "",
+    "k": 3,
+    "percentil_medio": 0.176,
+    "embudo_puesto": 35,
+    "v3_puesto": 17,
+    "alineamiento_puesto": 149,
+    "vecinos_puesto": 28,
+    "invariantes_puesto": 126
+  }
+}
