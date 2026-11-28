@@ -391,3 +391,25 @@ con nuestro detector integrado (X23, 500 permutaciones):
 - *Regla:* es el mismo estimador con menos ruido, no un método nuevo. **El top 5 oficial pasa a ser los cinco de
   menor p con 10 000 permutaciones** (desempate por la forma). Si coincide con X23, la lista no cambia. Se reporta
   el error de Monte Carlo y cuántas veces entra cada ficha al top 5 en las 10 semillas.
+
+### Resultado de X27 (28-nov ~19:30)
+
+| Ficha | p X23 (1000) | p con 10 000 | Error MC | Veces en el top 5 (10 semillas) |
+|---|---|---|---|---|
+| QU0271 | 0.010 | **0.012** | 0.001 | 10 |
+| QU0485 | 0.011 | **0.013** | 0.001 | 10 |
+| QU0155 | 0.012 | **0.015** | 0.001 | 10 |
+| QU0501 | 0.025 | **0.019** | 0.001 | 10 |
+| QU0411 | 0.030 | **0.026** | 0.002 | 10 |
+| QU0100 (6.º) | 0.055 | 0.046 | 0.002 | 0 |
+| QU0054 | 0.052 | 0.066 | 0.003 | 0 |
+| QU0244 | 0.067 | 0.076 | 0.003 | 0 |
+
+- **El top 5 no cambia** (mismas fichas, mismo orden) y entra completo en las 10 semillas: la lista no depende del
+  ruido de las permutaciones. Desde aquí, los p de referencia del top 5 son los de 10 000 permutaciones.
+- Las diferencias con X26 (500 permutaciones, otra semilla) son ruido de Monte Carlo.
+- QU0100 baja a 0.046: con 10 000 permutaciones hay 6 fichas con p ≤ 0.05 (5.7 esperadas por azar). QU0054 sube a
+  0.066.
+- *Corrección al pre-registro:* decía "las 13 fichas con p ≤ 0.10"; con ese mismo criterio son 20, y se corrieron las
+  20. El número estaba mal contado; el criterio no cambió.
+- Archivos: `x27_resultados/orden.csv`, `x27_resultados/resumen.json`, `x27_log.txt`.
