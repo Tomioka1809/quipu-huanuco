@@ -55,7 +55,7 @@ class Mejor:
 
 
 def puntaje(values: np.ndarray, group_sizes: list[int], W=W_ROBUSTEZ, detalle: bool = False,
-            est=None, objetivo=None):
+            est=None, objetivo=None, t_rango=None):
     """Mejor S de la ficha para cada peso de W (array). Con detalle=True devuelve también el Mejor del W[0]."""
     W = np.atleast_1d(np.asarray(W, float))
     est = estructura(list(group_sizes)) if est is None else est
@@ -95,6 +95,8 @@ def puntaje(values: np.ndarray, group_sizes: list[int], W=W_ROBUSTEZ, detalle: b
             r = np.arange(len(T))
             tot = w + gab[r, ia] + gcd[r, ic] - 0.5 * w * lef + (1 - w) / 6 * ref
             tot = np.where(T > 0, tot, -np.inf)
+            if t_rango is not None:                                    # ventana de magnitud (X25)
+                tot = np.where((T >= t_rango[0]) & (T <= t_rango[1]), tot, -np.inf)
             it = int(np.argmax(tot))
             if tot[it] > best[wi]:
                 best[wi] = tot[it]
@@ -113,7 +115,7 @@ def puntaje(values: np.ndarray, group_sizes: list[int], W=W_ROBUSTEZ, detalle: b
     return (best, arg) if detalle else best
 
 
-def nulo_grupos(f: Ficha, n_perm: int = N_PERM, W=W_ROBUSTEZ, rng=None) -> np.ndarray:
+def nulo_grupos(f: Ficha, n_perm: int = N_PERM, W=W_ROBUSTEZ, rng=None, t_rango=None) -> np.ndarray:
     """(len(W), n_perm): mejor S con el orden de los grupos barajado (cada grupo conserva su contenido)."""
     W = np.atleast_1d(np.asarray(W, float))
     rng = rng if rng is not None else semilla(f.ficha_id)
@@ -128,7 +130,7 @@ def nulo_grupos(f: Ficha, n_perm: int = N_PERM, W=W_ROBUSTEZ, rng=None) -> np.nd
             cache[gs] = estructura(list(gs))
         if cache[gs]:
             idx = np.concatenate([bloques[g] for g in orden])
-            out[:, j] = puntaje(f.values[idx], gs, W, est=cache[gs])
+            out[:, j] = puntaje(f.values[idx], gs, W, est=cache[gs], t_rango=t_rango)
     return out
 
 

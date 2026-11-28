@@ -353,3 +353,16 @@ p tienen en el embudo (E5) y qué puesto en E6? Descriptivo; se cita cada equipo
 Ver `RESULTADOS_AB.md`. Desviación declarada: en A4, "mínimo 3 cuerdas por mitad" se eliminó porque es
 idéntico a "mínimo 4" (F3 exige bloques de ≥ 2 cuerdas, así que una mitad de 3 no tiene corte válido). El primer
 intento falló por eso (array vacío), y se volvió a correr sin esa configuración.
+
+## Ronda 8 (28-nov ~17:30): magnitud
+
+**X25 · ¿El parecido sobrevive si se exige la magnitud del modelo?** (pre-registro, antes de correr). Motivo: el
+equipo una propuesta pública reporta que "la coincidencia solo existe sin magnitud", y la v3 mide el reparto sin escala.
+- *Ventana:* el total de las seis sumas T debe estar entre 388 y 38 800 (un orden de magnitud a cada lado de 3 880,
+  el total de Huánuco). Un registro de una unidad decimal menor (una pachaka de 100 casas) o mayor queda dentro.
+- *Puntaje y nulo:* los de la v3-forma (W = 1.0), con la ventana aplicada también dentro del nulo de grupos (1000
+  permutaciones, misma semilla que la v3).
+- *Población:* las 398 evaluables. Se informa: cuántas fichas tienen candidato en la ventana, cuántas con p ≤ 0.05
+  frente al 5 % esperado, y qué pasa con cada uno de los cinco de la respuesta.
+- *Lectura:* es sensibilidad, no cambia la lista. Si los candidatos con magnitud del modelo siguen con p ≤ 0.05, el
+  parecido no depende de ignorar la escala.
