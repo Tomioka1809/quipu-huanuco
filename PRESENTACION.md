@@ -4,6 +4,9 @@
 > Demo en vivo: `python scripts/demo_v3.py` y abrir `demo/v3.html`. Respuesta completa: [`RESPUESTA.md`](RESPUESTA.md).
 > Unos 30 segundos por lámina. Las frases en cursiva son para decir casi textuales.
 
+> **Ojo con el tiempo:** la sección 13 de las bases dice 5 min + 3 de preguntas, pero el cronograma del domingo dice
+> "3 min exposición + 2 min preguntas". Ensayar también la **versión de 3 minutos** (al final de este archivo).
+
 ## 1 · Portada (15 s)
 *"Nuestra pregunta es la 2: qué quipus del corpus se parecen más al de Huánuco, y con qué evidencia. Antes de buscar,
 construimos un método y lo probamos con quipus plantados."*
@@ -72,3 +75,18 @@ construimos un método y lo probamos con quipus plantados."*
 | ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
 | ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
 | ¿Por qué la lectura de Murra? | Porque la reconstrucción es una interpretación: validamos contra dos lecturas del documento de 1549. |
+
+---
+
+## Versión de 3 minutos (si el slot es de 3 + 2)
+
+| Lámina | Tiempo | Qué decir |
+|---|---|---|
+| 2 · Respuesta | 40 s | Los cinco, QU0501 como el más sólido, 93-100 % de detección con 1.7 % de falsas alarmas |
+| 3 · Modelo | 25 s | 1549, khipukamayuq, seis categorías; "un quipu de planificación estatal" (Rojas) |
+| 6 · ¿Funciona? | 35 s | Plantados en 60 quipus reales; el integrado no pierde contra ninguna lente |
+| 8 · QU0501 | 40 s | Las dos lentes, específico, otro equipo, Inkawasi; cuerdas rotas |
+| 9 · Pregunta 3 | 30 s | Tantos como el azar; negativo informativo; color relativo |
+| 10 · Cierre | 10 s | Un candidato fuerte y un método repetible |
+
+Se saltan la 1, la 4, la 5 y la 7: quedan para las preguntas.

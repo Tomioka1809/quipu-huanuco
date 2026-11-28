@@ -326,6 +326,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
       <p style="margin-top:14px">Rojas lo reconstruye en dos mitades de tres categorías: <b>estatal</b> 800 + 700 (total 500) y <b>local</b> 800 + 580 (total 500).</p>
       <p class="quote" style="margin-top:22px">"Si identifican el patrón de las seis categorías tributarias, ya tienen resuelto medio problema."</p>
       <p class="mut" style="margin-top:6px">Alejo Rojas, charla del modelo (27-nov)</p>
+      <p style="margin-top:14px">Rojas lo llama <b>un quipu de planificación estatal</b>: reparte servicios laborales entre el Inka y lo local.</p>
     </div>
     <div class="card" style="text-align:center">__SEIS__
       <p class="mut" style="font-size:15px">A y B estatales, C y D locales, E y F totales</p></div>

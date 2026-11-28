@@ -27,6 +27,27 @@ La reconstrucción de Rojas (QU1001) agrupa las cuerdas en dos mitades de tres c
 En la charla del modelo, Rojas dijo que los servicios locales son "una constante, un estándar inca", y que quien
 identifique **el patrón de las seis categorías tributarias** "ya tiene resuelto medio problema".
 
+### La presentación de Rojas (publicada en las bases el 28-nov)
+
+La organización publicó las ocho láminas de Alejo Rojas sobre el modelo ("Quipu Huánuco", en
+hackatonquipu.com/recursos/huanuco/presentation.pdf). Aportan tres cosas:
+
+1. **Un protocolo jerárquico.** La mitad estatal son tres pares de servicios (albañiles y agricultores 800;
+   yanaconas 300; mitmas a Chachapoyas y a Quito 400), que suman 1.500, más 500 soldados y hamaqueros: **2.000**. La
+   mitad local son seis oficios (extractores 360, tejedores 440, pastores 240, productores 180, cazadores 40,
+   artesanos 120), que suman 1.380, más 500 agricultores que no salen de su tierra: **1.880**. Las cuerdas de tambo
+   y de las vírgenes del Inka (68, 80, 40) quedan fuera de las sumas, y las de 10 y 20 son subsidiarias.
+2. **La función del quipu.** Rojas lo llama "un quipu de planificación estatal inca": su función es el **reparto de
+   servicios laborales** y su gestión, la planificación y la ejecución. Lo presenta como un "quipu clave", con un
+   algoritmo constructivo de 10 pasos y un algoritmo lógico (el protocolo).
+3. **Por qué difieren las dos lecturas.** Rojas lee la cuerda 7 como las minas de oro ("de cada cient indios
+   hechaban tres": el 3 % de 4.000 casas, 120) y la 8 como las de plata (60), y pone el 10 y el 20 como
+   subsidiarias. La lista de Murra tiene en esas posiciones la guardia de Quito (200) y la del cuerpo de Huayna
+   Capac (20). Por eso los bloques 7-12 no suman lo mismo en las dos lecturas, y por eso validamos con las dos.
+
+Nuestros bloques A-F son exactamente los grupos gruesos de este protocolo (1-2, 3-6, 7-12, 13-21, 25 y 26). El
+nivel fino (tres pares iguales en la mitad estatal, seis oficios en la local) es la siguiente firma que probaríamos.
+
 ## 3. Qué significa "el mismo género", y cómo lo medimos
 
 | Lo que dice la etnohistoria | Lo que hace el método |
@@ -115,6 +136,7 @@ nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó co
   Texas Press.
 - Pärssinen, M. y J. Kiviharju (eds.) (2004, 2010). *Textos andinos: corpus de textos khipu incaicos y coloniales*.
   Madrid y Helsinki: Instituto Iberoamericano de Finlandia y Universidad Complutense de Madrid.
+- Rojas, A. (2026). "Quipu Huánuco" (ocho láminas). https://hackatonquipu.com/recursos/huanuco/presentation.pdf
 - Hackatón del Quipu 2026: bases y guía del modelo (https://hackatonquipu.com/bases#modelo); charla de Alejo Rojas
   (27-nov); charlas del 28-nov.
 - una propuesta pública, repo `propuesta_publica`, hallazgo H-005 (QU0244), verificado en nuestro corpus (rama `prueba-ab`).
