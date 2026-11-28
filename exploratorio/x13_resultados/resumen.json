@@ -1,0 +1,97 @@
+{
+  "n_huespedes": 60,
+  "n_perm": 500,
+  "falsos_positivos": {
+    "embudo": {
+      "n": 60,
+      "recuperacion": 0.017
+    },
+    "e6": {
+      "n": 60,
+      "recuperacion": 0.2
+    }
+  },
+  "recuperacion": {
+    "rojas@0.00": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 1.0
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.983
+      }
+    },
+    "rojas@0.10": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 1.0
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.95
+      }
+    },
+    "rojas@0.20": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.917
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.983
+      }
+    },
+    "rojas@0.30": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.7
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.983
+      }
+    },
+    "murra@0.00": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.967
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.75
+      }
+    },
+    "murra@0.10": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.85
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.733
+      }
+    },
+    "murra@0.20": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.7
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.7
+      }
+    },
+    "murra@0.30": {
+      "embudo": {
+        "n": 60,
+        "recuperacion": 0.483
+      },
+      "e6": {
+        "n": 60,
+        "recuperacion": 0.7
+      }
+    }
+  },
+  "veredicto_preregistrado": "informativo"
+}

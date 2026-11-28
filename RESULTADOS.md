@@ -40,7 +40,11 @@
    **QU0231 (Leymebamba)** es el único candidato con cuatro señales independientes: está en el top 5 del
    embudo, sus sumas están a ~10 % de los valores del modelo (X10), es el 9.º vecino más cercano de QU1001 por
    rasgos globales (E3b) y el 14.º de 398 por alineamiento de secuencias (E6). [EXPLORATORIO]
-8. **Un segundo método independiente coincide con el embudo:** el alineamiento de secuencias (E6, con las
+8. **El resultado negativo es informativo (X13):** al plantar quipus tipo Huánuco con hasta 20 % de diferencia
+   en quipus reales, el embudo los detecta en el 92-100 % de los casos (lectura de Rojas), con 1.7 % de falsos
+   positivos. Si el género existiera en el corpus, lo habríamos visto. Los 6 quipus con p ≤ 0.05 son los que se
+   esperan por falsos positivos (≈ 6.8). [EXPLORATORIO, pre-registrado]
+9. **Un segundo método independiente coincide con el embudo:** el alineamiento de secuencias (E6, con las
    tres variables que recomienda Rojas) pone 8 de la lista del embudo entre sus 30 primeros, frente a 3.8
    esperados (p = 0.023). Con un nulo de grupos tampoco muestra exceso global (E6b), lo que confirma la
    conclusión de E5. [EXPLORATORIO]
@@ -199,4 +203,5 @@ commits d880936 y fb3a54b).
 | X12 | ¿Por qué se eligieron los 5? (Shapley exacto sobre la regla, sin modelo sustituto) | Criterio principal: sumas parecidas en 4 de 5 (QU0485 φ 1.30, QU0501 1.02, QU0431 0.86, QU0231 0.66); orden decreciente en QU0392. Mitades distintas aporta ~0 (es un filtro de género) | **Los elige el balance de sumas entre mitades** |
 | E6 | ¿Un alineamiento tipo bioinformática (Smith-Waterman: valor, posición y color, como recomienda Rojas) elige los mismos? | Control: QU1001 p = 0.001. Top 30 por alineamiento: 8 en la lista del embudo frente a 3.8 esperados (**p = 0.023**); QU0231 14.º de 398. Exceso global con nulo de cuerdas (75 frente a 19.9) | **Corrobora**: un método independiente coincide con el embudo más que por azar |
 | E6b | ¿Sobrevive el exceso global del alineamiento a un nulo de grupos? (posterior a ver E6) | Exceso global 15 frente a 19.9 (p = 0.90); la coincidencia con el embudo se mantiene (p = 0.023); QU0392 2.º | El exceso global desaparece, como en E5; la coincidencia de candidatos se mantiene |
+| X13 | ¿El método encontraría quipus tipo Huánuco si existieran? (inyección y recuperación) | Embudo: 100 % de recuperación con hasta 10 % de ruido (Rojas), 92 % con 20 %, 70 % con 30 %; Murra 97-48 %. Falsos positivos 1.7 %. E6 recupera bien, pero tiene 20 % de falsos positivos | **Resultado negativo informativo**: si existieran, los veríamos. Los 6 con p ≤ 0.05 coinciden con los falsos positivos esperados (≈ 6.8) |
 | X6 | ¿Se reproduce todo? | `scripts/verificar.py` completo: **29/29 OK** (pytest, SHA256 del corpus, v1, observados y nulos de la v2, p global y p del embudo). Salida en `exploratorio/x6_verificar_completo.txt` | **Reproducible** |

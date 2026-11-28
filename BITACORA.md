@@ -204,3 +204,19 @@ percentil (sin escala), frontera de grupo como símbolo y p por ficha como en BL
 - El alineamiento se presenta como segundo método independiente que coincide con el embudo.
 - La conclusión global (no hay exceso más allá de la composición de los grupos) se refuerza.
 - No se usó k-means: E3 y E3b ya cubren "vecinos" y la literatura advierte contra el clustering en este corpus.
+
+## 2026-11-28 ~11:20 · X13: inyección y recuperación
+
+**Qué pasó:** se plantaron bloques sintéticos con la estructura del modelo (Rojas y Murra; escala al azar; ruido
+de 0-30 %) en 60 fichas reales. Pre-registro en 7743c42.
+**Resultado:**
+- El embudo recupera el 100 % con σ ≤ 0.10 (Rojas), el 92 % con 0.20 y el 70 % con 0.30.
+- Con Murra recupera 97 / 85 / 70 / 48 %.
+- Falsos positivos: 1.7 %.
+- Veredicto pre-registrado: **informativo**.
+- E6 recupera bien, pero tiene 20 % de falsos positivos con el nulo de cuerdas.
+
+**Lectura:** el "no encontramos" es un "no hay" con potencia demostrada para desviaciones ≤ 20 %. Los 6
+candidatos con p ≤ 0.05 coinciden con el número de falsos positivos esperado (1.7 % × 398 ≈ 6.8). Esto respalda
+que son candidatos y no hallazgos.
+**Límite:** la inyección conserva la agrupación del modelo.

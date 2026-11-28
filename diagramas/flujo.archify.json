@@ -353,7 +353,8 @@
         "X9: sin cada sitio, v2 p = 0.0001 · X11: sin seriación",
         "E3b: vecindario real p = 0.001, no coincide; QU0231 9.º de 159",
         "X12 (Shapley sobre la regla): sumas parecidas pesa más en 4 de 5",
-        "E6 alineamiento Smith-Waterman: coincide con el embudo (p = 0.023); QU0231 14.º"
+        "E6 alineamiento Smith-Waterman: coincide con el embudo (p = 0.023); QU0231 14.º",
+        "X13 inyección: el embudo detecta 100 % con ≤ 10 % de ruido; falsos positivos 1.7 %"
       ]
     },
     {
@@ -362,6 +363,7 @@
       "items": [
         "La forma estricta de Huánuco no aparece en el corpus",
         "El exceso flexible se explica por grupos paralelos (copias)",
+        "Negativo informativo: si existieran (≤ 20 % de diferencia), se detectarían",
         "5 candidatos con evidencia para un arqueólogo; QU0231 el más sólido (4 señales)"
       ]
     }

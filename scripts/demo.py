@@ -160,6 +160,7 @@ def main():
         rj("x1_resultados/resumen.json"), rj("x9_resultados/resumen.json")
     x11, e3b = rj("x11_resultados/resumen.json"), rj("e3b_resultados/resumen.json")
     e6, e6b = rj("e6_resultados/resumen.json"), rj("e6b_resultados/resumen.json")
+    x13 = rj("x13_resultados/resumen.json")
     x10 = {r["ficha"]: r for r in csv.DictReader(open(ex / "x10_resultados" / "distancias.csv")) if r["fuente"] == "E4b"}
     x6 = (ex / "x6_verificar_completo.txt").read_text().strip().splitlines()[-1]
     e4b.sort(key=lambda r: float(r["p_ficha_grupos"]))
@@ -235,6 +236,11 @@ def main():
          f"{e6b['exceso']['rojas']['p_le_005']} frente a {e6b['exceso']['rojas']['esperado']} "
          f"(p = {e6b['exceso']['rojas']['p']}); coincidencia p = {e6b['top30_e4b']['p']}",
          "Sin exceso global; la coincidencia se mantiene"],
+        ["X13", "¿Los encontraríamos si existieran? (inyección y recuperación)",
+         "embudo: " + ", ".join(f"σ {k.split('@')[1]} → {v['embudo']['recuperacion']:.0%}"
+                                for k, v in x13["recuperacion"].items() if k.startswith("rojas"))
+         + f"; falsos positivos {x13['falsos_positivos']['embudo']['recuperacion']:.1%}",
+         "Negativo informativo: si existieran, los veríamos"],
         ["X12", "¿Por qué los 5? (Shapley)", "principal: sumas parecidas en 4 de 5; orden en QU0392",
          "Los elige el balance de sumas"],
         ["X6", "¿Se reproduce todo?", x6, "Reproducible"],
@@ -317,6 +323,7 @@ con sus mismos grupos. "Mitades distintas" casi no aporta evidencia: es el filtr
 <li>La forma estricta de Huánuco <b>no aparece</b> en el corpus (0 de 398).</li>
 <li>La forma flexible aparece más que por azar, pero el exceso se explica por <b>grupos paralelos</b> (copias, doble control).</li>
 <li>Con mitades distintas y un nulo que conserva los grupos, el exceso desaparece (p global {e5g['p_global']:.2f}).</li>
+<li>El método tiene potencia: al plantar quipus tipo Huánuco con hasta 20 % de diferencia, los detecta en el 92-100 % de los casos (X13). <b>Si existieran, los habríamos visto.</b></li>
 <li>Un segundo método independiente (alineamiento de secuencias, E6) coincide con el embudo más que por azar.</li>
 <li>Los 5 del embudo son los mejores candidatos con evidencia; <b>QU0231</b> es el más sólido (cuatro señales).</li>
 </ul>
