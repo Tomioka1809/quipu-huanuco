@@ -215,3 +215,42 @@ grupos (del embudo). Resultados en `resultados_v3/`.
   alcance el k máximo observado y p del número de fichas con k ≥ 3.
 - *Límite declarado:* las líneas no son independientes (comparten datos y, L1 y L2, la estructura N2), así que
   la calibración es optimista. Es exploratorio y no reemplaza a la v3.
+
+## Rama `prueba-ab` (28-nov ~13:00): bloques A (validación) y B (etnohistoria y comparación)
+
+Pre-registro escrito antes de correr. Nada de esto cambia `main` hasta que el equipo lo apruebe.
+
+**A1 · Orden firme del embudo.** Para las 50 fichas de E4b: p con nulo de grupos (la misma regla de E5) con
+**10 000 permutaciones**, semilla [20261128, 101, crc32]. Se informa el nuevo top 5 y el error estándar de
+Monte Carlo de cada p. *Lectura:* si el nuevo top 5 coincide con el actual, el orden queda confirmado. Si
+cambia, el top 5 oficial pasa a ser el de 10 000 (más preciso), y se declara.
+
+**A2 · Estabilidad del top 5.** Las mismas 50 fichas, 1000 permutaciones, **10 semillas** distintas
+([20261128, 102, s, crc32], s = 0..9). Frecuencia con la que cada ficha queda en el top 5.
+
+**A3 · Potencia justa: embudo frente a v3-forma.** Mismos 60 huéspedes y misma inserción que X13, pero el bloque
+plantado tiene **proporciones distintas** a las de Huánuco:
+- cada una de las 4 categorías (1-2, 3-6, 7-12, 13-21) se multiplica por un factor U(0.6, 1.4) propio;
+- los dos totales comparten el mismo factor;
+- se exige el orden del modelo en cada mitad (categoría 1 > categoría 2 > total), y se re-sortea si no se cumple;
+- después, ruido por cuerda σ ∈ {0, 0.10, 0.20}.
+
+Los detectores son el embudo (puntajes de E5, nulo de grupos) y la v3 con W = 1.0 (su `puntaje` y su
+`nulo_grupos`). 500 permutaciones cada uno; falsos positivos sobre los huéspedes sin inserción. Semilla
+[20261128, 103, crc32]. *Lectura:* si la v3 recupera ≥ 10 puntos más que el embudo con σ = 0.10, tiene mejor
+potencia para el **género** (no solo para el perfil exacto); si no, el embudo es igual o más general.
+
+**A4 · Sensibilidad de umbrales del embudo.** Recalcular la lista del embudo (E5, nulo de grupos, 1000
+permutaciones) con similitud de paralelismo 0.7 y 0.9 (en lugar de 0.8) y con mínimo de cuerdas por mitad 3 y 5
+(en lugar de 4). Se informa el solapamiento del top 5 con el oficial en cada caso.
+
+**A5 · X13 con otra agrupación.** Mismo X13 (lectura Rojas, σ ∈ {0, 0.10, 0.20}) con el bloque plantado
+registrado como (a) [6, 15, 5] (cuerdas 22-26 en un grupo) y (b) [2, 4, 6, 9, 3, 1, 1] (cada mitad partida en
+sus dos categorías). Recuperación del embudo.
+
+**B1 · QU0244, comprobación independiente** del resumen interno reportado por una propuesta pública (H-005: suma del
+grupo 6 = 2018 = cuerda #57; grupo 8 = 220 = #60; grupo 7 = 2761 ≈ #58 + #59 = 2763). Se recalcula desde
+nuestro corpus Medium. Descriptivo; se cita la fuente.
+
+**B2 · Candidatos de otros en nuestro detector.** Para los top 5 públicos de otros (una propuesta pública, una propuesta pública, propuesta_publica) y de la v3: ¿son evaluables?, ¿pasan la v2?, ¿tienen mitades no paralelas?, ¿qué
+p tienen en el embudo (E5) y qué puesto en E6? Descriptivo; se cita cada equipo.
