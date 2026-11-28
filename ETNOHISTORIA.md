@@ -1,0 +1,117 @@
+# Coherencia etnohistórica: por qué medimos lo que medimos
+
+> Cada decisión del método sale de la fuente de 1549, de la reconstrucción de Alejo Rojas o de lo que dijeron los
+> especialistas durante la hackatón. Fuentes al final; las del repo están verificadas en [`FUENTES.md`](FUENTES.md).
+
+## 1. El documento: un quipu leído en voz alta en 1549
+
+En 1549, los visitadores Juan de Mori y Hernando Alonso Malpartida, con instrucciones de La Gasca, inspeccionaron
+a los chupaychu de Huánuco. Un especialista andino leyó un quipu y un escribano español lo copió como una lista de
+**26 "cuerdas"**: cuántas personas daba el grupo a cada servicio del Inka (Murra 1982; World History Commons).
+
+- Los incas contaban a los chupaychu como **4.000 casas**, es decir, cuatro *waranqa* de mil casas.
+- Las 26 cuerdas suman **3.938** personas: casi una por casa. La administración inca organizaba estas obligaciones
+  por **unidades decimales de casas** (Julien 1988), así que el tamaño de la unidad fija la escala del registro.
+- Las dos últimas cuerdas cierran el registro con **500 y 500**: una para acompañar al Inka a la guerra y cargarlo en
+  hamaca, otra para sembrar y trabajar **sin salir de su tierra**.
+
+## 2. El modelo: seis categorías en dos mitades
+
+La reconstrucción de Rojas (QU1001) agrupa las cuerdas en dos mitades de tres categorías:
+
+| Mitad | Categoría 1 | Categoría 2 | Total final |
+|---|---|---|---|
+| Estatal | cuerdas 1-2: **800** | cuerdas 3-6: **700** | cuerda 25: **500** |
+| Local | cuerdas 7-12: **800** | cuerdas 13-21: **580** | cuerda 26: **500** |
+
+En la charla del modelo, Rojas dijo que los servicios locales son "una constante, un estándar inca", y que quien
+identifique **el patrón de las seis categorías tributarias** "ya tiene resuelto medio problema".
+
+## 3. Qué significa "el mismo género", y cómo lo medimos
+
+| Lo que dice la etnohistoria | Lo que hace el método |
+|---|---|
+| Las obligaciones se organizaban por unidades decimales de casas; otra comunidad, con otro tamaño, tendría otros números pero, si seguía el mismo estándar, el **mismo reparto** | La firma v3 compara **proporciones** de las seis categorías, sin escala: 1.000 casas o 4.000 casas dan el mismo perfil |
+| Las dos mitades registran cosas **distintas** (servicio al Inka frente a trabajo local) | Excluimos las mitades que son copia una de otra (mismo largo y perfil casi igual) |
+| En Inkawasi, los quipus pareados repiten la misma cuenta para control doble (Urton y Chu) | Esas copias son otro género: por eso los filtramos y no cuentan como parecido |
+| El quipu se leía en orden: posición y valor importan | Las mitades son tramos **contiguos** y E y F van **después** de la segunda mitad |
+| "Vacío no es cero" (guía del modelo) | Un candidato con una cuerda sin valor no es completo y no entra |
+| La fuente es una **lectura** del quipu, y hay dos ediciones (Rojas y Murra) | Validamos contra las dos lecturas |
+
+## 4. Lo que aprendimos en las charlas del 28 de noviembre
+
+### Cada quipu registraba un evento
+
+Se explicó que los quipus se hacían para **eventos u ocasiones específicas**: no eran formularios que se repetían.
+Esto cambia qué podemos esperar del corpus:
+
+- el "género" de Huánuco no es una plantilla con números fijos, sino **un tipo de evento**: la asignación de tributo
+  de una unidad decimal, dividida entre el Inka y lo local;
+- es razonable que aparezca **poco**. Gran parte del corpus viene de otros tipos de evento: cuentas de almacén en
+  Inkawasi, contextos funerarios en Leymebamba, colecciones de la costa sin contexto;
+- por eso nuestro resultado global (no hay más quipus tipo Huánuco que los que daría el azar) es coherente con la
+  etnohistoria, y la prueba de potencia muestra que no se debe a que el método sea ciego;
+- el contexto importa para leer a cada candidato: **QU0501 viene de Inkawasi, un centro administrativo inca**;
+  QU0100 (colección Gaffron) y QU0054 (Museo Nacional, Lima) no tienen contexto de hallazgo.
+
+### El khipukamayuq y el color relativo: "tu blanco es mi marrón"
+
+El *khipukamayuq* (en grafía colonial, *quipucamayoc*) era el especialista que hacía, guardaba y leía los quipus.
+Se contó que, cuando dos khipukamayuq se encontraban, explicaban su quipu traduciendo sus colores: **"tu blanco es
+mi marrón"**. El color era una convención local, no un código universal. La guía del modelo dice lo mismo: "no
+asumir color = servicio".
+
+Lo aplicamos en dos pasos:
+
+1. **El color absoluto no entra al puntaje.** Comparar "blanco con blanco" entre quipus de lugares distintos no
+   tiene sentido si cada khipukamayuq usaba su propia convención. Además, el patrón absoluto de color del modelo
+   aparece por azar (firma v1: p_color = 0.39).
+2. **Probamos el color relativo (X22).** Comparamos qué bloques comparten color y cuáles contrastan, una medida que
+   no cambia si se renombran los colores. Con esta lectura, la estructura de color de Huánuco **sí es distintiva**
+   (control: p = 0.0005). Pero **ninguno de nuestros candidatos la reproduce** (p entre 0.25 y 1.0): su parecido
+   con Huánuco es numérico, no cromático.
+
+## 5. Cómo leemos a los cinco candidatos
+
+| Ficha | Contexto | Lectura etnohistórica |
+|---|---|---|
+| **QU0054** | Museo Nacional, Lima; sin procedencia | El parecido más firme: calza con el modelo real mejor que con 179 reordenamientos falsos de sus sumas. Valores pequeños (22 / 18 / 18 / 14 / 10 / 10): sería una unidad mucho menor que una waranqa, o otra escala de registro |
+| **QU0100** | Colección Gaffron; "Perú" | Sumas del orden del modelo (cientos a miles). El catálogo advierte que sus nudos admiten otra lectura |
+| **QU0501** | Inkawasi (Cañete), centro administrativo inca | El único que eligen también el embudo y otro equipo (una propuesta pública). Tiene cuerdas rotas: sus sumas son mínimos |
+| QU0271 | Museo Larco, Lima | Parecido débil: calza igual con reordenamientos falsos |
+| QU0411 | Musée du quai Branly, París | Parecido débil: calza igual con reordenamientos falsos |
+
+**QU0244 (Leymebamba)** merece mención aparte. No calza con las proporciones (puesto 143 de 180), pero tiene
+totales 500 / 500 y **cuerdas resumen que suman grupos anteriores** (G6 = 2018 = cuerda 57), como notaron una propuesta pública y confirmamos en nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó como censo de
+tributarios (Urton 2001).
+
+## 6. Límites
+
+- No leemos significado: encontramos **estructura compatible** con un registro tributario, como pide la guía.
+- El modelo es una reconstrucción. Las dos lecturas difieren (Rojas suma 800 en las cuerdas 7-12; la traducción de
+  Murra da 620), y por eso validamos con las dos.
+- Ningún candidato tiene contexto documental que confirme su contenido.
+
+## 7. Qué haría un etnohistoriador con esto
+
+- **Más modelos documentales.** *Textos andinos* (Pärssinen y Kiviharju 2004, 2010) publica unas treinta
+  transcripciones coloniales de quipus solo en su primer tomo. Nuestro método acepta cualquier modelo: cada transcripción con estructura
+  numérica clara podría ser una firma nueva, probada con el mismo nulo y los mismos plantados.
+- **Contexto de los candidatos.** Revisar el archivo de Inkawasi para QU0501 y la procedencia de QU0054 y QU0100.
+
+## Fuentes
+
+- Mori, J. de y H. A. Malpartida ([1549] 1967). Visita a los chupaychu. Extracto en inglés (trad. de Murra):
+  https://worldhistorycommons.org/report-general-inspection-chupaychu
+- Murra, J. V. (1982). "The Mit'a Obligations of Ethnic Groups to the Inka State". En *The Inca and Aztec States
+  1400-1800*, pp. 240-243.
+- Julien, C. J. (1988). "How Inca Decimal Administration Worked". *Ethnohistory* 35: 357-379.
+- Urton, G. y A. Chu. "Accounting in the King's Storehouse: the Inkawasi Khipu Archive". *Latin American Antiquity*.
+- Urton, G. (2001). "A Calendrical and Demographic Tomb Text from Northern Peru". *Latin American Antiquity*.
+- Urton, G. (2003). *Signs of the Inka Khipu: Binary Coding in the Andean Knotted-String Records*. University of
+  Texas Press.
+- Pärssinen, M. y J. Kiviharju (eds.) (2004, 2010). *Textos andinos: corpus de textos khipu incaicos y coloniales*.
+  Madrid y Helsinki: Instituto Iberoamericano de Finlandia y Universidad Complutense de Madrid.
+- Hackatón del Quipu 2026: bases y guía del modelo (https://hackatonquipu.com/bases#modelo); charla de Alejo Rojas
+  (27-nov); charlas del 28-nov.
+- una propuesta pública, repo `propuesta_publica`, hallazgo H-005 (QU0244), verificado en nuestro corpus (rama `prueba-ab`).
