@@ -26,3 +26,54 @@ solo a registros repetidos, en E5 lo observado no superará al nulo. Qué la ref
 
 **Corrección:** los p por ficha de `e1_resultados/` están sesgados a la baja por un redondeo (ver BITACORA, 01:25).
 La corrida corregida está en `e1_resultados_corregido/`. El conteo a nivel corpus de E1 no cambia.
+
+## Ronda 2 (28-nov ~04:00): experimentos derivados de los antecedentes (`ANTECEDENTES.md`)
+
+Definiciones y criterios escritos **antes** de correr cada experimento. Ninguno cambia la regla del embudo.
+Si un experimento señala un candidato, se reporta como **"lista depurada"**: una variante declarada, además de
+la lista original, no en su lugar.
+
+**X8 · ¿Los totales de los candidatos de Incahuasi son la fórmula de Inkawasi (Urton y Chu)?**
+- *Fórmula de Inkawasi (operacionalizada):* un grupo registrado de ≥ 3 cuerdas, todas con valor, donde la
+  primera cuerda es igual a la suma de las restantes (exacto). "Número fijo" = valor de la **segunda** cuerda de
+  esos grupos ("un número grande, seguido de un número fijo y de uno o más números adicionales").
+- *Paso 1 (descripción):* tasa de grupos con la fórmula por sitio (Incahuasi frente al resto), y los valores
+  más frecuentes en la posición del número fijo, en Incahuasi.
+- *Números fijos de Incahuasi (F):* los valores que aparecen ≥ 5 veces como número fijo en Incahuasi.
+- *Criterio por candidato:* un candidato es **"posible fórmula de Inkawasi"** si (a) sus dos totales S1 y S2
+  están en F y (b) la ficha tiene ≥ 1 grupo con la fórmula. Además se informa si los grupos que contienen
+  S1 y S2 cumplen la fórmula.
+- *Qué refuta H_ink:* si (a) o (b) falla, los totales no se explican por la fórmula y el candidato se mantiene.
+
+**X2 · ¿S1 y S2 son cuerdas suma?** Para los 50 candidatos de E4b:
+- (a) *suma directa:* S1 = suma(HA) o S2 = suma(HB), con tolerancia relativa 1 %;
+- (b) *suma de una corrida contigua:* S igual a la suma de una corrida contigua de ≥ 2 cuerdas de su mitad,
+  comparada con la tasa en 1000 barajadas de la ficha.
+
+En Huánuco (Rojas) los totales no son sumas (500 frente a 2000). *Qué refuta "son totales tipo Huánuco":* una
+proporción alta de (a), o una tasa de (b) significativamente mayor que la del nulo (p ≤ 0.05).
+
+**X1′ · Completitud de la transcripción y catalogador** (sobre las 398 evaluables).
+- *Variables:* prefijo del alias (catalogador), log(cuerdas), fracción de cuerdas con valor, y desde Large la
+  fracción de nudos con dirección U o vacía y la fracción de torsión vacía o U.
+- *Modelo:* regresión logística pasa_alguna_v2 ~ todas las variables, con razón de verosimilitud para el
+  bloque catalogador y para el bloque completitud. Se compara también la lista del embudo con el resto.
+- *Qué refuta el sesgo:* bloques no significativos (p > 0.05).
+
+**X9 · Dependencia de un sitio.** Conteo a nivel corpus de la v2 (nulo de cuerdas) y de E5 (nulo de grupos)
+**excluyendo un sitio a la vez**, para los sitios con ≥ 10 fichas evaluables. Mismas semillas por ficha, así
+que el resto de las fichas reproduce exactamente sus nulos.
+- *Qué refuta "el exceso de la v2 depende de un sitio":* p global ≤ 0.05 sin ese sitio.
+
+**X10 · Anclaje de valores.** Para las 89 fichas de la v2, la distancia relativa de (A, B) a (2000, 1880) de
+Rojas y a (2030, 1720) de Murra, y de A+B a 3880 y a 3938.
+- *Hipótesis nula de trabajo:* ninguno queda a menos de 5 % en las dos mitades (resultado descriptivo).
+
+**X11 · Color: seriación frente a bandas (Hyland 2016).**
+- *Banda:* corrida de ≥ 2 cuerdas consecutivas del mismo color dentro de un grupo.
+- *Seriación:* el patrón de colores de un grupo se repite (mismo orden) en otro grupo.
+- *Índices por ficha:* fracción de cuerdas en bandas y fracción de grupos (≥ 2 cuerdas) cuyo patrón se repite.
+- *Predicción:* el modelo de Huánuco (datos agregados) es seriado y no en bandas.
+- *Qué la refuta:* que el modelo no muestre seriación. En ese caso el criterio de color de Hyland no aplica a este modelo.
+
+**X6 · Reproducibilidad:** un script que regenere los números clave y los compare con `RESULTADOS.md`.
