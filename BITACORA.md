@@ -220,3 +220,19 @@ de 0-30 %) en 60 fichas reales. Pre-registro en 7743c42.
 candidatos con p ≤ 0.05 coinciden con el número de falsos positivos esperado (1.7 % × 398 ≈ 6.8). Esto respalda
 que son candidatos y no hallazgos.
 **Límite:** la inyección conserva la agrupación del modelo.
+
+## 2026-11-28 ~14:30 · Rama prueba-ab: A1-A5, B1, B2
+
+**Qué pasó:** se creó la rama `prueba-ab` y se corrieron los bloques pre-registrados (87be9af). Resumen en
+`RESULTADOS_AB.md`.
+**Hallazgos clave:**
+- Con 10 000 permutaciones, QU0244 entra al top 5 y QU0231 sale (A1).
+- Núcleo estable: QU0485, QU0392, QU0244, QU0431 (A2).
+- La prueba de potencia justa favorece al embudo sobre la v3 (A3).
+- El top 5 es sensible al umbral de paralelismo (A4).
+- **Límite principal medido (A5):** si las mitades están registradas en varios grupos, la recuperación cae a ~0-5 %.
+- QU0244 tiene resumen interno, confirmado de forma independiente (B1, citando a una propuesta pública).
+
+**Error de ejecución:** A4 con mínimo 3 falló (array vacío). La causa es una incompatibilidad lógica con F3, no
+un bug del embudo. Se eliminó esa configuración y se declaró.
+**Qué decidí:** proponer al equipo los cambios para `main` que están en `RESULTADOS_AB.md`. No se tocó `main`.

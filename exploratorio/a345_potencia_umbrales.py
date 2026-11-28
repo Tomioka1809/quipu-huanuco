@@ -159,7 +159,7 @@ def main():
     else:
         ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv")) if x["evaluable"] == "True"]
         res, filas = {}, []
-        for sim, mm in ((0.8, 4), (0.7, 4), (0.9, 4), (0.8, 3), (0.8, 5)):
+        for sim, mm in ((0.8, 4), (0.7, 4), (0.9, 4), (0.8, 5)):  # min 3 = min 4 por F3 (bloques >= 2)
             with ProcessPoolExecutor(8) as ex:
                 ps = list(ex.map(tarea_a4, [((x["quipu_id"], int(x["record_index"])), sim, mm) for x in ev]))
             orden = sorted([p for p in ps if p[1] <= 1.0], key=lambda t: (t[1], t[0]))

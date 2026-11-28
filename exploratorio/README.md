@@ -254,3 +254,9 @@ nuestro corpus Medium. Descriptivo; se cita la fuente.
 
 **B2 · Candidatos de otros en nuestro detector.** Para los top 5 públicos de otros (una propuesta pública, una propuesta pública, propuesta_publica) y de la v3: ¿son evaluables?, ¿pasan la v2?, ¿tienen mitades no paralelas?, ¿qué
 p tienen en el embudo (E5) y qué puesto en E6? Descriptivo; se cita cada equipo.
+
+### Resultados de la rama `prueba-ab`
+
+Ver `RESULTADOS_AB.md`. Desviación declarada: en A4, "mínimo 3 cuerdas por mitad" se eliminó porque es
+idéntico a "mínimo 4" (F3 exige bloques de ≥ 2 cuerdas, así que una mitad de 3 no tiene corte válido). El primer
+intento falló por eso (array vacío), y se volvió a correr sin esa configuración.
