@@ -74,7 +74,7 @@ def ficha_md(x: dict, meta: dict, puesto: int) -> str:
         f"- **Variante con mejor p:** {x['variante_min']} · nivel más estricto alcanzado: {x['nivel']}",
         f"- **p_ficha (nulo de cuerdas, corregido por la grilla):** {float(x['p_ficha']):.4f}"
         f" · q (BH): {float(x['q_ficha']):.4f}" if x.get("q_ficha") else None,
-        f"- **p_ficha con nulo de grupos (E1, exploratorio):** {float(p_g):.4f}" if p_g else None,
+        f"- **p con nulo de grupos (exploratorio{', ' + x['fuente_p_grupos'] if x.get('fuente_p_grupos') else ''}):** {float(p_g):.4f}" if p_g else None,
         f"- **Clase de mitades (E2):** {x['clase']} (razón de largo {x['razon_largo']}, similitud {x['similitud']})"
         if x.get("clase") else None,
         f"- **Sumas:** A = {x['det_A']} · B = {x['det_B']} · d = {float(x['det_d']):.3f}"

@@ -72,3 +72,32 @@ La v1 no tiene candidatos a reestudio.
 esperados; p = 0.86. No corrobora la firma. QU1001 es atípico en valores redondos (z = 3.5), lo que domina la distancia.
 **Nota:** el primer commit de `exploratorio/e1_resultados/` contenía la corrida de prueba con 200 permutaciones;
 la de 1000 se commitea aparte.
+
+## 2026-11-28 ~01:20 · E1 con 1000 permutaciones, E4 y E5
+
+**E1 (nulo de grupos), conteo a nivel corpus:** el exceso de la v2 sobrevive, reducido
+(N3@0.10: 50 frente a 32.3; N2@0.10: 31 frente a 23.6; p global 0.001).
+**E5 (mitades no paralelas, con la restricción dentro del nulo):**
+- nulo de cuerdas: N2@0.20, 32 frente a 21.2; p global 0.006;
+- **nulo de grupos: p global 0.19.** Ninguna variante es significativa; la mejor es N3@0.10, 22 frente a 16.4, p = 0.054.
+
+Por ficha, 6 de 50 tienen p ≤ 0.05, y con BH sobre 398 ninguna tiene q ≤ 0.10.
+**Conclusión:** cuando se conserva el contenido de los grupos y se exigen mitades no paralelas, **no hay exceso
+demostrable** de arreglos tipo Huánuco. El exceso de la v2 se explica por grupos paralelos (registro repetido)
+y por la composición de los grupos.
+
+## 2026-11-28 ~01:25 · BUG en E1 por ficha (redondeo); E4 invalidada
+
+**Qué pasó:** QU0244 daba p = 0.001 en E1 y p = 0.059 en E5. E5 es más restrictivo y debería dar un p igual o menor.
+**Causa raíz:** `e1_nulo_grupos.py` leía el puntaje observado desde `resultados_v2/fichas.csv`, redondeado a
+4 decimales. Si una permutación de grupos reproduce el mismo candidato, su puntaje exacto (0.886078) queda por
+debajo del redondeado (0.8861) y no se cuenta como ≥. Los p por ficha salen artificialmente bajos.
+**Cómo se identificó:** comparando dos análisis que deberían ser coherentes (desigualdad esperada violada).
+**Alcance:**
+- afecta los p por ficha de E1 (`exploratorio/e1_resultados/fichas.csv`) y la lista E4 (`exploratorio/e4_resultados/`);
+- NO afecta el conteo a nivel corpus de E1 (solo usa puntaje > 0);
+- NO afecta la v2, E5 ni la demo de la v2 (calculan el puntaje exacto en memoria).
+
+**Qué decidí:** no borrar los archivos con el bug. Se corrige el código, la nueva corrida va a
+`exploratorio/e1_resultados_corregido/`, y E4 se reemplaza por **E4b**, basada en E5 con nulo de grupos,
+que es el test correcto de la misma idea.

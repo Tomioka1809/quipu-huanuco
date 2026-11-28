@@ -10,7 +10,7 @@ declara su hipótesis y qué observación la refutaría.
 | E2 | ¿Los candidatos son mitades **paralelas** (perfiles casi iguales, posible registro repetido) o **distintas** como en Huánuco? | `e2_paralelismo.py` | ver `e2_resultados/` |
 | E3 | ¿La similitud por rasgos globales (independiente de la firma) coincide con los que pasan la v2? | `e3_similitud.py` | No: 5 frente a 6.9 esperados, p = 0.86 |
 | — | Procedencia de las 89 fichas que pasan la v2 frente a la tasa base | `procedencia_v2.json` | Incahuasi: 11 de 23 pasan (48 %, base 22 %) |
-| E4 | Lista "género Huánuco": candidatos de la v2 con mitades **no paralelas** (E2 ≠ paralelo) que además resisten el nulo de grupos (E1, p ≤ 0.05) | `e4_ranking_genero.py` | ver `e4_resultados/` |
+| E4 (**INVALIDADA por bug de redondeo en E1, ver BITACORA**) | Lista "género Huánuco": candidatos de la v2 con mitades **no paralelas** (E2 ≠ paralelo) que además resisten el nulo de grupos (E1, p ≤ 0.05) | `e4_ranking_genero.py` | ver `e4_resultados/` |
 
 **Definición de E4**, escrita antes de ver la corrida de E1 con 1000 permutaciones (solo se había visto la prueba con 200):
 se filtran las fichas que pasan alguna variante de la v2, cuya clase E2 sea "distinto" o "intermedio" y cuyo
@@ -21,3 +21,8 @@ Es exploratorio: los criterios se eligieron después de ver la v2.
 **Definición de E5** (antes de correrlo): no paralelo = NO (mismo largo Y similitud ≥ 0.8), con la misma similitud de E2.
 Un candidato cuenta solo si pasa la variante Y sus mitades no son paralelas. Hipótesis: si el exceso de la v2 se debe
 solo a registros repetidos, en E5 lo observado no superará al nulo. Qué la refuta: X_obs > nulo con p ≤ 0.05.
+
+| E4b | Reemplaza a E4: candidatos con mitades no paralelas, ordenados por p con nulo de grupos **de E5** (correcto, sin redondeo) | `e4b_lista_especifica.py` | ver `e4b_resultados/` |
+
+**Corrección:** los p por ficha de `e1_resultados/` están sesgados a la baja por un redondeo (ver BITACORA, 01:25).
+La corrida corregida está en `e1_resultados_corregido/`. El conteo a nivel corpus de E1 no cambia.

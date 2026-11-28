@@ -1,0 +1,162 @@
+[
+  {
+    "puesto": 1,
+    "ficha": "QU0485#1",
+    "procedencia": "Incahuasi",
+    "variante": "N2@0.10",
+    "p_grupos": 0.009,
+    "A": 195.0,
+    "B": 195.0,
+    "d": 0.0,
+    "totales": [
+      10.0,
+      10.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.762
+  },
+  {
+    "puesto": 2,
+    "ficha": "QU0392#1",
+    "procedencia": "Ica Valley, near Callango",
+    "variante": "N2@0.30",
+    "p_grupos": 0.042,
+    "A": 36.0,
+    "B": 26.0,
+    "d": 0.278,
+    "totales": [
+      4.0,
+      5.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.755
+  },
+  {
+    "puesto": 3,
+    "ficha": "QU0431#1",
+    "procedencia": "Pachacamac",
+    "variante": "N2@0.10",
+    "p_grupos": 0.043,
+    "A": 311.0,
+    "B": 319.0,
+    "d": 0.025,
+    "totales": [
+      20.0,
+      20.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.742
+  },
+  {
+    "puesto": 4,
+    "ficha": "QU0501#1",
+    "procedencia": "Incahuasi",
+    "variante": "N2@0.10",
+    "p_grupos": 0.049,
+    "A": 219.0,
+    "B": 219.0,
+    "d": 0.0,
+    "totales": [
+      20.0,
+      20.0
+    ],
+    "razon_largo": 1.375,
+    "similitud": 0.856
+  },
+  {
+    "puesto": 5,
+    "ficha": "QU0231#1",
+    "procedencia": "Leymebamba",
+    "variante": "N2@0.20",
+    "p_grupos": 0.049,
+    "A": 1718.0,
+    "B": 1812.0,
+    "d": 0.052,
+    "totales": [
+      12.0,
+      10.0
+    ],
+    "razon_largo": 5.5,
+    "similitud": 0.263
+  },
+  {
+    "puesto": 6,
+    "ficha": "QU0089#1",
+    "procedencia": "",
+    "variante": "N2@0.30",
+    "p_grupos": 0.05,
+    "A": 37.0,
+    "B": 26.0,
+    "d": 0.297,
+    "totales": [
+      1.0,
+      1.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.787
+  },
+  {
+    "puesto": 7,
+    "ficha": "QU0572#1",
+    "procedencia": "",
+    "variante": "N2@0.10",
+    "p_grupos": 0.0509,
+    "A": 57.0,
+    "B": 57.0,
+    "d": 0.0,
+    "totales": [
+      12.0,
+      12.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.689
+  },
+  {
+    "puesto": 8,
+    "ficha": "QU0445#1",
+    "procedencia": "Ica",
+    "variante": "N2@0.20",
+    "p_grupos": 0.0519,
+    "A": 23.0,
+    "B": 28.0,
+    "d": 0.179,
+    "totales": [
+      5.0,
+      5.0
+    ],
+    "razon_largo": 1.0,
+    "similitud": 0.683
+  },
+  {
+    "puesto": 9,
+    "ficha": "QU0105#1",
+    "procedencia": "Pachacamac",
+    "variante": "N2@0.20",
+    "p_grupos": 0.0549,
+    "A": 438.0,
+    "B": 494.0,
+    "d": 0.113,
+    "totales": [
+      20.0,
+      20.0
+    ],
+    "razon_largo": 2.05,
+    "similitud": 0.386
+  },
+  {
+    "puesto": 10,
+    "ficha": "QU0244#1",
+    "procedencia": "Leymebamba",
+    "variante": "N2@0.30",
+    "p_grupos": 0.0589,
+    "A": 2518.0,
+    "B": 3261.0,
+    "d": 0.228,
+    "totales": [
+      500.0,
+      500.0
+    ],
+    "razon_largo": 2.0,
+    "similitud": 0.842
+  }
+]

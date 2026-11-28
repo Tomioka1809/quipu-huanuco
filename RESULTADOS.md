@@ -8,20 +8,28 @@
 
 1. **La forma estricta de Huánuco no aparece en el corpus.** Firma v1: 0 de 398 fichas evaluables
    (esperado por azar 0.34). [CONGELADO · `resultados/corpus.json`]
-2. **El núcleo flexible sí aparece más de lo que el azar explica**: dos grupos consecutivos con sumas
-   parecidas y orden decreciente, con o sin totales finales. Firma v2: 89 fichas; p corregido por la búsqueda < 0.0001.
+2. **El núcleo flexible aparece más de lo que el azar de cuerdas explica**: dos grupos consecutivos con sumas
+   parecidas y orden decreciente, con o sin totales. Firma v2: 89 fichas; p corregido por la búsqueda < 0.0001.
    [CONGELADO · `resultados_v2/corpus.json`]
-3. **Pero la mayor parte de ese exceso son grupos paralelos** (registros repetidos o pareados, como los quipus
-   de doble control de Inkawasi): 52 de 89. [EXPLORATORIO E2]
-4. **Descontando el paralelismo, queda un exceso más chico pero significativo.**
-   - Mitades no paralelas, nulo de cuerdas: N2@0.20, 32 fichas frente a 21.2; p global 0.006. [EXPLORATORIO E5]
-   - Con el nulo de grupos: [E5-grupos].
-5. **Candidato más cercano al género:** **QU0244 (Leymebamba)**. Mitades de 4 y 8 cuerdas con valores en
-   centenas (2518 y 3261), cada una decreciente, seguidas de **dos totales de 500 y 500** y anclaje verso como el
-   modelo. p = 0.006 (nulo de cuerdas) y 0.001 (nulo de grupos). Su d = 0.23 lo deja fuera de las tolerancias
-   estrictas: es un parecido de forma, no una copia. Es **UR015/KH0251**, de la colección de la Laguna de los
-   Cóndores (Chachapoyas), donde otro quipu (UR6) fue interpretado por Urton como censo de tributarios.
-   [EXPLORATORIO E4 · FUENTES.md]
+3. **Ese exceso no es específico del género Huánuco.**
+   - La mayoría de los candidatos son grupos paralelos (52 de 89): registros repetidos o pareados, como los de
+     doble control de Inkawasi. [EXPLORATORIO E2]
+   - Con mitades no paralelas, el exceso sigue frente al nulo de cuerdas (p global 0.006), pero **desaparece
+     frente al nulo de grupos** (p global 0.19), que conserva el contenido de cada grupo. [EXPLORATORIO E5]
+4. **Respuesta a la pregunta 3:** en este corpus, las correspondencias con la forma de Huánuco que van más allá
+   de la composición de los grupos **no se distinguen del azar**. Lo que sí es regular, y no casual, es el
+   paralelismo entre grupos consecutivos.
+5. **Respuesta a la pregunta 2:** presentamos dos listas.
+   - (a) El top 5 de la firma congelada: significativo, pero dominado por grupos paralelos.
+   - (b) Los 5 mejores candidatos con mitades no paralelas (E4b): QU0485 (Incahuasi), QU0392 (Ica), QU0431
+     (Pachacamac), QU0501 (Incahuasi) y QU0231 (Leymebamba). p con nulo de grupos entre 0.009 y 0.049;
+     **ninguno sobrevive a la corrección por comparaciones múltiples**. Son candidatos para revisión
+     arqueológica, no hallazgos confirmados.
+6. **Dos candidatos de Leymebamba (Laguna de los Cóndores)** se parecen cualitativamente al modelo:
+   - **QU0231**: mitades muy desiguales en cuerdas (razón 5.5; Huánuco 2.5) y sumas parecidas (1718 contra 1812).
+   - **QU0244** (UR015): valores en centenas, **dos totales de 500 y 500** y anclaje verso como el modelo
+     (p con nulo de grupos 0.059).
+   En esa colección, otro quipu (UR6) fue interpretado por Urton como censo de tributarios. [EXPLORATORIO · FUENTES.md]
 
 ## 1. Firma v1 (estricta) [CONGELADO]
 
@@ -78,26 +86,30 @@ pone primero a QU0124.
 | E1 | ¿Sobrevive a un nulo que baraja grupos enteros? | **Sí, reducido.** N3@0.10: 50 frente a 32.3 (antes 17.9); N2@0.10: 31 frente a 23.6. p global 0.001 | `exploratorio/e1_resultados/` |
 | E2 | ¿Mitades paralelas o distintas? | 52 paralelas, 26 intermedias, 11 distintas (Rojas: distinto) | `exploratorio/e2_resultados/` |
 | E3 | ¿Lo corrobora la similitud de rasgos globales? | **No.** 5 frente a 6.9 esperados en el top 30; p = 0.86 | `exploratorio/e3_resultados/` |
-| E4 | Candidatos no paralelos que resisten el nulo de grupos | 16 fichas | `exploratorio/e4_resultados/` |
-| E5 | ¿Exceso de arreglos **no paralelos**, con la restricción dentro del nulo? | Nulo de cuerdas: N2@0.20, 32 frente a 21.2; p global 0.006. Nulo de grupos: [E5-grupos] | `exploratorio/e5_resultados/` |
+| E4 | Candidatos no paralelos que resisten el nulo de grupos | **INVALIDADA** por un bug de redondeo en los p por ficha de E1 (BITACORA 01:25) | `exploratorio/e4_resultados/` |
+| E4b | Igual que E4, con el p correcto de E5 (nulo de grupos) | ver §4 | `exploratorio/e4b_resultados/` |
+| E5 | ¿Exceso de arreglos **no paralelos**, con la restricción dentro del nulo? | Nulo de cuerdas: N2@0.20, 32 frente a 21.2; p global 0.006. Nulo de grupos: **p global 0.19** (mejor N3@0.10: 22 frente a 16.4, p = 0.054); por ficha, 0 con q ≤ 0.10 | `exploratorio/e5_resultados/` |
 | — | Procedencia | Incahuasi sobrerrepresentada: 11 de 23 pasan (48 %, base 22 %) | `exploratorio/procedencia_v2.json` |
 
-## 4. Lista exploratoria "género Huánuco" (E4)
+## 4. Lista exploratoria: mitades no paralelas (E4b)
 
-Fichas de la v2 con mitades no paralelas que además resisten el nulo de grupos, ordenadas por p con nulo de
-grupos y después por p de la v2. Evidencia completa en `exploratorio/e4_resultados/evidencia_top6.md`.
+Fichas con un candidato de mitades **no paralelas** (no "mismo largo y similitud ≥ 0.8"), ordenadas por p con
+nulo de grupos (E5, 1000 permutaciones). Evidencia en `exploratorio/e4b_resultados/evidencia_top6.md`.
+Ninguno tiene q ≤ 0.10 con BH sobre las 398 fichas evaluables.
 
-| # | Ficha | Procedencia | Variante | p (cuerdas) | p (grupos) | Mitades | Nota |
-|---|---|---|---|---|---|---|---|
-| 1 | **QU0244** | Leymebamba | N2@0.30 | 0.006 | 0.001 | distinto (4 contra 8) | **totales 500 / 500**, valores en centenas, anclaje V como el modelo |
-| 2 | QU0487 | Incahuasi | N3@0.10 | 0.006 | 0.001 | distinto | sin totales; 2875 contra 2953 |
-| 3 | QU0105 | Pachacamac | N2@0.20 | 0.008 | 0.001 | distinto (41 contra 20) | totales 20 / 20 |
-| 4 | QU0265 | desconocida | N3@0.10 | 0.010 | 0.001 | intermedio | patrón alterno W/MB: posible registro repetido |
-| 5 | QU0490 | Incahuasi | N3@0.10 | 0.019 | 0.001 | "distinto" por largo | primeras cuerdas 8149 / 8173: **casi pareado**, la métrica E2 no lo detecta |
-| 6.º | QU0276 | desconocida | N2@0.10 | 0.020 | 0.001 | intermedio | totales 7 / 7 |
+| # | Ficha | Procedencia | Variante | p (grupos) | A / B | Totales | Razón de largo | Similitud |
+|---|---|---|---|---|---|---|---|---|
+| 1 | QU0485 | Incahuasi | N2@0.10 | 0.009 | 195 / 195 | 10 / 10 | 1.0 | 0.76 |
+| 2 | QU0392 | valle de Ica, Callango | N2@0.30 | 0.042 | 36 / 26 | 4 / 5 | 1.0 | 0.76 |
+| 3 | QU0431 | Pachacamac | N2@0.10 | 0.043 | 311 / 319 | 20 / 20 | 1.0 | 0.74 |
+| 4 | QU0501 | Incahuasi | N2@0.10 | 0.049 | 219 / 219 | 20 / 20 | 1.375 | 0.86 |
+| 5 | **QU0231** | **Leymebamba** | N2@0.20 | 0.049 | 1718 / 1812 | 12 / 10 | **5.5** | 0.26 |
+| 6.º | QU0089 | desconocida | N2@0.30 | 0.050 | 37 / 26 | 1 / 1 | 1.0 | 0.79 |
+| 10.º | QU0244 | Leymebamba | N2@0.30 | 0.059 | 2518 / 3261 | **500 / 500** | 2.0 | 0.84 |
 
-El p con nulo de grupos tiene resolución 0.001 (1000 permutaciones): todos empatan en el mínimo, así que el orden
-dentro de esta lista lo decide el p de la v2.
+**5.º contra 6.º:** p de 0.049 contra 0.050, prácticamente empatados. Lo que separa a QU0231 es cualitativo:
+mitades de composición muy distinta (razón 5.5, similitud 0.26) y sumas en el orden de los miles, más cerca
+del perfil de Huánuco que QU0089 (sumas de 37 / 26 y totales de 1).
 
 ## 5. Límites
 
@@ -106,7 +118,8 @@ dentro de esta lista lo decide el p de la v2.
   Validamos con dos lecturas (Rojas y Murra), pero no con el original de 1549.
 - **La v2 y todos los exploratorios son posteriores al resultado de la v1.** Corrigen por búsqueda dentro de su
   grilla, pero no por la decisión de hacer una v2.
-- **E2 usa una métrica simple de paralelismo** que deja pasar casos casi pareados de distinto largo (QU0490).
+- **E2 y E5 usan una métrica simple de paralelismo** que deja pasar casos casi pareados de distinto largo (QU0490) o de perfil parecido pero no igual (QU0485, QU0501).
+- **Bug encontrado y corregido** en los p por ficha de E1 (redondeo); E4 quedó invalidada y la reemplaza E4b (BITACORA 01:25).
 - **El color no discrimina**: incluso en el modelo, su patrón aparece por azar (p_color = 0.39).
 - **Concentración**: Incahuasi y Pachacamac aportan buena parte de los candidatos.
 
@@ -114,5 +127,5 @@ dentro de esta lista lo decide el p de la v2.
 
 1. ¿Cómo agrupa Rojas físicamente las cuerdas 22-26? (decide si N2 es la lectura correcta del modelo)
 2. ¿Por qué el bloque 7-12 suma 800 si la traducción de Murra da 620? ¿Qué edición usó?
-3. QU0244 (Leymebamba): ¿se conoce su contexto? ¿Los totales 500 / 500 tienen paralelo en la literatura?
+3. QU0231 y QU0244 (Leymebamba, Laguna de los Cóndores): ¿se conoce su contexto? ¿Los totales 500 / 500 de QU0244 tienen paralelo en la literatura?
 4. ¿Los quipus pareados de Inkawasi (Urton y Chu) deben excluirse del "género" Huánuco, o son el mismo género?

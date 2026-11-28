@@ -21,7 +21,7 @@ from quipu_huanuco.cargar import cargar_ficha
 from quipu_huanuco.firma_v2 import VARIANTES, estructura, min_p_calibrado, p_variantes, puntajes_grilla
 
 RAIZ = Path(__file__).resolve().parents[1]
-SALIDA = RAIZ / "exploratorio" / "e1_resultados"
+SALIDA = RAIZ / "exploratorio" / "e1_resultados_corregido"
 ETQ = [f"{n}@{t:.2f}" for n, t in VARIANTES]
 
 
@@ -55,7 +55,10 @@ def main():
     salida = []
     for x in ev:
         f = cargar_ficha(x["quipu_id"], int(x["record_index"]))
-        obs = np.array([float(x[f"s_{e}"]) for e in ETQ])
+        # CORRECCIÓN 2026-11-28: antes se leía el observado redondeado desde el CSV (4 decimales), lo que
+        # subestimaba los p por ficha cuando una permutación reproducía el mismo candidato. Ahora es exacto.
+        est0 = estructura(f.group_sizes)
+        obs = puntajes_grilla(f.values[None, :], est0)[:, 0] if est0 else np.zeros(len(VARIANTES))
         rng = np.random.default_rng([20261128, 1, zlib.crc32(f.ficha_id.encode())])
         nulo = nulo_grupos(f, N, rng)
         X_obs += obs > 0

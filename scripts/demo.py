@@ -117,14 +117,21 @@ def main():
     v2 = json.loads((RAIZ / "resultados_v2" / "corpus.json").read_text())
     base = {x["ficha"]: x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv"))}
     top = list(csv.DictReader(open(RAIZ / "resultados_v2" / "top.csv")))
-    e1p = RAIZ / "exploratorio" / "e1_resultados"
+    # Preferir la corrida corregida de E1 (la original tiene p por ficha sesgados por redondeo).
+    e1p = RAIZ / "exploratorio" / "e1_resultados_corregido"
+    if not (e1p / "resumen.json").exists():
+        e1p = RAIZ / "exploratorio" / "e1_resultados"
     e1 = json.loads((e1p / "resumen.json").read_text()) if (e1p / "resumen.json").exists() else None
     e1f = {r["ficha"]: r for r in csv.DictReader(open(e1p / "fichas.csv"))} if e1 else {}
     e2 = list(csv.DictReader(open(RAIZ / "exploratorio" / "e2_resultados" / "candidatos.csv")))
     e2d = {r["ficha"]: r for r in e2}
-    distintos = [r for r in e2 if r["clase"] == "distinto"]
-    if e1f:
-        distintos.sort(key=lambda r: float(e1f.get(r["ficha"], {}).get("p_ficha_grupos", 1)))
+    # Lista exploratoria: E4b (mitades no paralelas, nulo de grupos de E5). E4 quedó invalidada por un bug.
+    e4b = list(csv.DictReader(open(RAIZ / "exploratorio" / "e4b_resultados" / "lista.csv")))
+    e5g = json.loads((RAIZ / "exploratorio" / "e5_resultados" / "resumen_grupos.json").read_text())
+    e5c = json.loads((RAIZ / "exploratorio" / "e5_resultados" / "resumen_cuerdas.json").read_text())
+    e1c = RAIZ / "exploratorio" / "e1_resultados_corregido" / "resumen.json"
+    if e1c.exists():
+        e1 = json.loads(e1c.read_text())
 
     rojas, murra = modelo_rojas(), modelo_murra()
     sec_modelo = (dibujar(rojas, {"A": (1, 6), "B": (7, 21), "S": [25, 26]}, titulo="QU1001 Rojas")
@@ -137,10 +144,14 @@ def main():
                 f" · mitades: {e2d.get(x['ficha'], {}).get('clase', '?')}"
                 + (f" · p (grupos) = {float(e1f[x['ficha']]['p_ficha_grupos']):.4f}" if x["ficha"] in e1f else ""))
         for x in top[:6])
-    dist_html = "".join(
-        tarjeta(dict(base[r["ficha"]]), f" · razón de largo {r['razon_largo']} · similitud {r['similitud']}"
-                + (f" · p (grupos) = {float(e1f[r['ficha']]['p_ficha_grupos']):.4f}" if r["ficha"] in e1f else ""))
-        for r in distintos[:6])
+    def tarjeta_e4b(r):
+        x = dict(base[r["ficha"]])
+        x.update({k: v for k, v in r.items() if v not in (None, "")})
+        return tarjeta(x, f" · razón de largo {r['razon_largo']} · similitud {r['similitud']}"
+                       f" · p (grupos, E5) = {float(r['p_ficha_grupos']):.4f}")
+    dist_html = "".join(tarjeta_e4b(r) for r in e4b[:6])
+    filas_e5 = [[k, e5c["por_variante"][k]["X"], e5c["por_variante"][k]["esperado"], e5c["por_variante"][k]["p"],
+                 e5g["por_variante"][k]["esperado"], e5g["por_variante"][k]["p"]] for k in e5c["por_variante"]]
 
     page = f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Quipus tipo Huánuco</title>
@@ -175,8 +186,13 @@ svg text{{fill:var(--fg)}} .val{{font-size:10px}} .num{{font-size:9px;fill:var(-
 <h2>4. Top 6 de la v2 congelada (por p)</h2>
 {top_html}
 
-<h2>5. Exploratorio: candidatos con mitades <i>distintas</i>, como en Huánuco</h2>
-<p class="nota">E2: en el modelo, las mitades tienen distinta cantidad de cuerdas (6 contra 15) y perfiles distintos. Estos candidatos cumplen la v2 y además tienen mitades distintas; están ordenados por p con el nulo de grupos (E1). Posterior al resultado: indicativo.</p>
+<h2>5. ¿Y si exigimos mitades no paralelas, como en Huánuco? (E5, exploratorio)</h2>
+<p>La restricción "mitades no paralelas" se aplica también dentro del nulo. Con el nulo de cuerdas el exceso sigue (p global = {e5c['p_global']:.4f}); <b>con el nulo de grupos desaparece (p global = {e5g['p_global']:.2f})</b>.</p>
+{tabla(filas_e5, ["Variante", "Pasan (no paralelas)", "Esperado (cuerdas)", "p (cuerdas)", "Esperado (grupos)", "p (grupos)"])}
+<p class="big">Conclusión: el arreglo tipo Huánuco, más allá de la composición de los grupos, no se distingue del azar en este corpus.</p>
+
+<h2>6. Mejores candidatos con mitades no paralelas (E4b, exploratorio)</h2>
+<p class="nota">Ordenados por p con nulo de grupos (E5). Ninguno es significativo tras corregir por comparaciones múltiples (BH). Son candidatos para revisión arqueológica, no hallazgos confirmados.</p>
 {dist_html}
 </body></html>"""
     SALIDA.write_text(page)
