@@ -378,3 +378,16 @@ con nuestro detector integrado (X23, 500 permutaciones):
   p ≤ 0.05.
 - *Fichas:* nuestro top 5, QU0054, QU0100 y QU0244; y sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) en
   nuestro detector, como contraste. Descriptivo: no cambia la lista.
+
+## Ronda 10 (28-nov ~19:00): precisión del orden del detector integrado
+
+**X27 · ¿El top 5 del detector integrado depende del ruido de las permutaciones?** (pre-registro, antes de correr)
+- *Motivo:* X23 usa 1000 permutaciones (error de Monte Carlo ≈ 0.005-0.007 alrededor de p = 0.03-0.05) y X26, con
+  500 y otra semilla, da otros p para las mismas fichas (QU0501: 0.025 en X23, 0.016 en X26; QU0100: 0.055 y 0.044).
+  El 5.º (QU0411, 0.030) y el 6.º (QU0054, 0.052) están cerca.
+- *Fichas:* las 13 con p ≤ 0.10 en `x23_resultados/corpus.csv`.
+- *Qué se corre:* el mismo `p_integrado` de X23, sin cambios, con **10 000 permutaciones** (semilla
+  [20261128, 27, crc32(ficha)]), y además 10 semillas × 1000 permutaciones (estabilidad, como A2).
+- *Regla:* es el mismo estimador con menos ruido, no un método nuevo. **El top 5 oficial pasa a ser los cinco de
+  menor p con 10 000 permutaciones** (desempate por la forma). Si coincide con X23, la lista no cambia. Se reporta
+  el error de Monte Carlo y cuántas veces entra cada ficha al top 5 en las 10 semillas.
