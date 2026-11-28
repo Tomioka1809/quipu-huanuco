@@ -28,3 +28,15 @@ fuentes coincidentes; [REPORTADO] = lo afirma una sola fuente secundaria.
 ## Datos
 - Open Quipu (MIT), basado en Open Khipu Repository 2.1.0: https://github.com/open-quipu/quipus (commit 00f56d7);
   OKR DOI 10.5281/zenodo.18025748.
+
+## Contexto del candidato QU0244 (UR015 / KH0251)
+- Khipu Field Guide, catálogo UR015/KH0251: Centro Mallqui, Leymebamba, número CMA-628/LC1-257F, región
+  Chachapoyas; 88 cuerdas (65 colgantes, 23 subsidiarias). [VERIFICADO]
+  https://www.khipufieldguide.com/catalog/UR015.html
+- Urton, G. (2007). *The Khipus from Laguna de los Cóndores*. Lima: Nuevas Imágenes. Obra sobre la colección
+  a la que pertenece UR015. [REPORTADO: bibliografía del catálogo]
+- Urton, G. (2001). "A Calendrical and Demographic Tomb Text from Northern Peru", *Latin American Antiquity*:
+  otro quipu de la misma colección (UR6), interpretado como calendario bienal y censo de tributarios de la región
+  chachapoya. **No es UR015**, pero da contexto censal y tributario a la colección. [VERIFICADO]
+  https://cambridge.org/core/journals/latin-american-antiquity/article/calendrical-and-demographic-tomb-text-from-northern-peru/CAE58065581C32CF78AA4D5F51FD7220
+- Notas del registro OKR (Large, `okr_khipu_main.NOTES`): "khipu 257"; valores corregidos por C. Brezine el 17-11-2004. [VERIFICADO]

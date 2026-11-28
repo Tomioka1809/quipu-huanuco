@@ -19,7 +19,9 @@
 5. **Candidato más cercano al género:** **QU0244 (Leymebamba)**. Mitades de 4 y 8 cuerdas con valores en
    centenas (2518 y 3261), cada una decreciente, seguidas de **dos totales de 500 y 500** y anclaje verso como el
    modelo. p = 0.006 (nulo de cuerdas) y 0.001 (nulo de grupos). Su d = 0.23 lo deja fuera de las tolerancias
-   estrictas: es un parecido de forma, no una copia. [EXPLORATORIO E4]
+   estrictas: es un parecido de forma, no una copia. Es **UR015/KH0251**, de la colección de la Laguna de los
+   Cóndores (Chachapoyas), donde otro quipu (UR6) fue interpretado por Urton como censo de tributarios.
+   [EXPLORATORIO E4 · FUENTES.md]
 
 ## 1. Firma v1 (estricta) [CONGELADO]
 
