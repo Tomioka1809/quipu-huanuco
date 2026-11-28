@@ -73,17 +73,20 @@ Lo aplicamos en dos pasos:
 
 ## 5. Cómo leemos a los cinco candidatos
 
+Los cinco son los que el detector integrado distingue del azar (`RESPUESTA.md`). Su lectura etnohistórica:
+
 | Ficha | Contexto | Lectura etnohistórica |
 |---|---|---|
-| **QU0054** | Museo Nacional, Lima; sin procedencia | El parecido más firme: calza con el modelo real mejor que con 179 reordenamientos falsos de sus sumas. Valores pequeños (22 / 18 / 18 / 14 / 10 / 10): sería una unidad mucho menor que una waranqa, o otra escala de registro |
-| **QU0100** | Colección Gaffron; "Perú" | Sumas del orden del modelo (cientos a miles). El catálogo advierte que sus nudos admiten otra lectura |
-| **QU0501** | Inkawasi (Cañete), centro administrativo inca | El único que eligen también el embudo y otro equipo (una propuesta pública). Tiene cuerdas rotas: sus sumas son mínimos |
-| QU0271 | Museo Larco, Lima | Parecido débil: calza igual con reordenamientos falsos |
-| QU0411 | Musée du quai Branly, París | Parecido débil: calza igual con reordenamientos falsos |
+| **QU0501** | Inkawasi (Cañete), centro administrativo inca | El candidato más sólido: lo eligen las dos lentes y otro equipo (una propuesta pública), y su reparto calza con el orden real de Huánuco mejor que con cualquier reordenamiento. Un centro administrativo es el tipo de lugar donde se esperaría un registro de tributo. Tiene cuerdas rotas: sus sumas son mínimos |
+| QU0485 | Inkawasi (Cañete) | Dos mitades que suman igual (195 y 195) con totales de 10, un número fijo típico de los quipus de almacén de Inkawasi (Urton y Chu). Puede ser una cuenta de almacén más que un reparto de tributo; además, la mitad de esas cuerdas están rotas y el registro une dos quipus atados |
+| QU0271 | Museo Larco, Lima; sin procedencia | Reparto parecido, pero calza igual con otros órdenes de las mismas sumas: compatible, no específico |
+| QU0155 | Ethnologisches Museum, Berlín; Ica | Ídem; valores en miles |
+| QU0411 | Musée du quai Branly, París; sin procedencia | Ídem; valores en decenas de miles |
 
-**QU0244 (Leymebamba)** merece mención aparte. No calza con las proporciones (puesto 143 de 180), pero tiene
-totales 500 / 500 y **cuerdas resumen que suman grupos anteriores** (G6 = 2018 = cuerda 57), como notaron una propuesta pública y confirmamos en nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó como censo de
-tributarios (Urton 2001).
+**Menciones.** QU0054 (Museo Nacional, Lima) y QU0100 (colección Gaffron) quedan 6.º y 7.º, con el parecido más
+específico de todos. **QU0244 (Leymebamba)** no calza con el reparto (puesto 143 de 180), pero tiene totales 500 / 500
+y **cuerdas resumen que suman grupos anteriores** (G6 = 2018 = cuerda 57), como notaron una propuesta pública y confirmamos en
+nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó como censo de tributarios (Urton 2001).
 
 ## 6. Límites
 
