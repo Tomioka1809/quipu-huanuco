@@ -42,7 +42,7 @@ queda 1.7 puntos debajo en uno. El escenario del reparto alterado es la prueba A
 | # | Quipu | Museo · procedencia | Lente | p | Qué se parece a Huánuco | A favor | En contra |
 |---|---|---|---|---|---|---|---|
 | 1 | **QU0271** | Museo Larco, Lima · sin procedencia | Seis categorías | 0.010 | 459 / 312 / 247 / 197 / 331 / 256 (forma 0.88) | El p más bajo del corpus; ninguna cuerda rota | Calza igual con otros órdenes de las mismas sumas (77.º de 180): parecido poco específico |
-| 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.011 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el 10 es un número fijo típico de Inkawasi (X8); mitades parecidas (0.76) |
+| 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.011 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el registro une dos quipus atados (UR264, incompleto, y UR265); el 10 es un número fijo típico de Inkawasi (X8) |
 | 3 | **QU0155** | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.012 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | p bajo | Poco específico (101.º de 180) |
 | 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.025 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otro equipo (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos |
 | 5 | **QU0411** | Musée du quai Branly, París · sin procedencia | Seis categorías | 0.030 | 21914 / 6777 / 29188 / 10504 / 23284 / 24072 (forma 0.80) | Ninguna cuerda rota | Poco específico (103.º de 180) |
@@ -58,7 +58,7 @@ y en la demo.
 - **QU0501** es el candidato que más señales independientes reúne. Viene de Inkawasi, un centro administrativo
   inca, el tipo de lugar donde se esperaría un registro de tributo.
 - **QU0485** representa la forma de "dos mitades que suman igual", pero la mitad de sus cuerdas en ese tramo están
-  rotas: su igualdad podría ser incompleta.
+  rotas y el registro une dos quipus atados: su igualdad podría ser incompleta.
 - **QU0271, QU0155 y QU0411** tienen el reparto de seis categorías, pero también calzan con otros órdenes de las
   mismas sumas. Son candidatos numéricos, no específicos.
 - **Ninguno sobrevive a la corrección por comparaciones múltiples** (q mínimo 0.45). Son candidatos para revisión
