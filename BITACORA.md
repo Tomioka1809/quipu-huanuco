@@ -177,3 +177,13 @@ desde el JSON.
 **Qué decidí:** corregir el texto. Los cálculos no cambian (el esperado 8.11 = 30 × 43 / 159 ya usaba 159).
 **Además:** la demo incluye ahora el embudo, QU0231, la ronda 2, el diagrama de flujo (`diagramas/flujo.html`,
 generado con archify) y la conclusión.
+
+## 2026-11-28 ~10:00 · X12: por qué se eligieron los 5 (Shapley)
+
+**Qué pasó:** el usuario pidió SHAP. Como la selección es una regla y no un modelo entrenado, se calcularon
+valores de Shapley exactos sobre la regla real (4 criterios, 16 coaliciones; nulo de grupos, 2000 permutaciones).
+Pre-registro en el commit dba3855.
+**Resultado:** el balance de sumas entre mitades es el criterio principal en 4 de 5 candidatos; en QU0392 lo es
+el orden decreciente. "Mitades distintas" casi no aporta evidencia. Control: el p con los 4 criterios reproduce
+de cerca el p del embudo.
+**Qué decidí:** agregarlo a la demo (sección 7b) y a RESULTADOS §7. La lista no cambia.

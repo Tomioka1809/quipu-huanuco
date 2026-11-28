@@ -181,6 +181,26 @@ def main():
         ["Vecinos globales (E3b)", f"puesto {pos231} de {e3b['fichas']} entre los más parecidos a QU1001"],
         ["Composición", f"razón de largo de mitades {q231['razon_largo']} (Huánuco 2.5), similitud {q231['similitud']}"],
     ]
+
+    x12 = rj("x12_resultados/resumen.json")
+    COL = {"D": "#c9a64a", "T": "#4a78b5", "O": "#b5463c", "P": "#6a9a5b"}
+    NOM = {"D": "sumas parecidas", "T": "totales parecidos", "O": "orden decreciente", "P": "mitades distintas"}
+    escala = max(sum(max(0, v) for v in r["shapley"].values()) for k, r in x12.items() if not k.startswith("_"))
+    def barra_shap(fid):
+        r = x12[fid]
+        seg = "".join(f'<span title="{NOM[j]}: {v:.2f}" style="display:inline-block;height:1.3rem;'
+                      f'width:{100 * max(0, v) / escala:.1f}%;background:{COL[j]}"></span>'
+                      for j, v in r["shapley"].items())
+        return (f'<div class="paso"><b style="min-width:7rem">{fid.split("#")[0]}</b>'
+                f'<div style="flex:1;background:var(--line);border-radius:4px;overflow:hidden">{seg}</div>'
+                f'<span style="width:19rem;flex:none">p = {r["p_todos"]} · principal: {r["criterio_principal"]}</span></div>')
+    shap_html = ("<div class='embudo'>" + "".join(barra_shap(f) for f in
+                 ["QU0485#1", "QU0392#1", "QU0431#1", "QU0501#1", "QU0231#1"]) +
+                 "<p class='nota'>Contraste (no están en el top 5):</p>" +
+                 "".join(barra_shap(f) for f in ["QU0089#1", "QU0244#1"]) + "</div>" +
+                 "<p>" + " ".join(f'<span style="display:inline-block;width:.9rem;height:.9rem;background:{COL[j]};'
+                                  f'vertical-align:middle"></span> {NOM[j]}' for j in COL) + "</p>")
+    filas_shap = [[NOM[j], x12["_media_top5"][NOM[j]]] for j in COL]
     ss = x9["sin_sitio"]
     filas_r2 = [
         ["X8", "¿Fórmula de almacén de Inkawasi?",
@@ -204,6 +224,8 @@ def main():
         ["E3b", "¿Vecinos de QU1001 coinciden con la firma?",
          f"vecindario real p = {e3b['a_vecindario']['p']}; coincidencia top 30 p = {e3b['b_coincidencia_top30']['e4b']['p']}",
          "No corrobora; excepción QU0231"],
+        ["X12", "¿Por qué los 5? (Shapley)", "principal: sumas parecidas en 4 de 5; orden en QU0392",
+         "Los elige el balance de sumas"],
         ["X6", "¿Se reproduce todo?", x6, "Reproducible"],
     ]
 
@@ -262,6 +284,15 @@ Ninguno sobrevive a la corrección por comparaciones múltiples (BH): son candid
 <h2>7. QU0231 (Leymebamba): el candidato más sólido</h2>
 <p>Es el único con tres señales independientes.</p>
 {tabla(filas_231, ["Señal", "Valor"])}
+
+<h2>7b. ¿Por qué se eligieron estos 5? (valores de Shapley sobre la regla)</h2>
+<p>SHAP explica modelos entrenados; nuestra selección es una <b>regla</b>, así que aplicamos su matemática (valores de Shapley exactos)
+directamente sobre la regla, sin modelo sustituto. Cada barra reparte la evidencia contra el azar (−log10 p) entre los 4 criterios:
+cuanto más larga una franja, más ese criterio hace improbable por azar a ese quipu.</p>
+{shap_html}
+{tabla(filas_shap, ["Criterio", "Shapley medio en el top 5"])}
+<p class="big">Los 5 fueron elegidos sobre todo porque sus dos mitades suman casi lo mismo, algo que el azar rara vez produce
+con sus mismos grupos. "Mitades distintas" casi no aporta evidencia: es el filtro que define el género (excluye copias).</p>
 
 <h2>8. Pruebas de robustez (ronda 2, pre-registradas)</h2>
 {tabla(filas_r2, ["ID", "Pregunta", "Resultado", "Veredicto"])}

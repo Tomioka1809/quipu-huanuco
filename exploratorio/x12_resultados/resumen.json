@@ -1,0 +1,169 @@
+{
+  "QU0485#1": {
+    "procedencia": "Incahuasi",
+    "variante": "N2@0.10",
+    "d_obs": 0.0,
+    "e_obs": 0.0,
+    "p_base": 0.919,
+    "p_todos": 0.0075,
+    "evidencia_total": 2.088,
+    "p_embudo": 0.009,
+    "shapley": {
+      "D": 1.303,
+      "T": 0.449,
+      "O": 0.336,
+      "P": 0.001
+    },
+    "criterio_principal": "sumas parecidas",
+    "p_solo": {
+      "sumas parecidas": 0.0305,
+      "totales parecidos": 0.2459,
+      "orden decreciente": 0.3668,
+      "mitades distintas": 0.916
+    }
+  },
+  "QU0392#1": {
+    "procedencia": "Ica Valley, near Callango",
+    "variante": "N2@0.30",
+    "d_obs": 0.278,
+    "e_obs": 0.2,
+    "p_base": 1.0,
+    "p_todos": 0.0555,
+    "evidencia_total": 1.256,
+    "p_embudo": 0.042,
+    "shapley": {
+      "D": 0.363,
+      "T": 0.143,
+      "O": 0.482,
+      "P": 0.268
+    },
+    "criterio_principal": "orden decreciente",
+    "p_solo": {
+      "sumas parecidas": 1.0,
+      "totales parecidos": 1.0,
+      "orden decreciente": 0.8231,
+      "mitades distintas": 1.0
+    }
+  },
+  "QU0431#1": {
+    "procedencia": "Pachacamac",
+    "variante": "N2@0.10",
+    "d_obs": 0.025,
+    "e_obs": 0.0,
+    "p_base": 0.9415,
+    "p_todos": 0.0475,
+    "evidencia_total": 1.297,
+    "p_embudo": 0.043,
+    "shapley": {
+      "D": 0.863,
+      "T": 0.331,
+      "O": 0.065,
+      "P": 0.039
+    },
+    "criterio_principal": "sumas parecidas",
+    "p_solo": {
+      "sumas parecidas": 0.2834,
+      "totales parecidos": 0.6132,
+      "orden decreciente": 0.9265,
+      "mitades distintas": 0.8866
+    }
+  },
+  "QU0501#1": {
+    "procedencia": "Incahuasi",
+    "variante": "N2@0.10",
+    "d_obs": 0.0,
+    "e_obs": 0.0,
+    "p_base": 1.0,
+    "p_todos": 0.06,
+    "evidencia_total": 1.222,
+    "p_embudo": 0.049,
+    "shapley": {
+      "D": 1.02,
+      "T": 0.19,
+      "O": 0.007,
+      "P": 0.005
+    },
+    "criterio_principal": "sumas parecidas",
+    "p_solo": {
+      "sumas parecidas": 0.1469,
+      "totales parecidos": 0.952,
+      "orden decreciente": 0.9995,
+      "mitades distintas": 1.0
+    }
+  },
+  "QU0231#1": {
+    "procedencia": "Leymebamba",
+    "variante": "N2@0.20",
+    "d_obs": 0.052,
+    "e_obs": 0.167,
+    "p_base": 0.916,
+    "p_todos": 0.0575,
+    "evidencia_total": 1.202,
+    "p_embudo": 0.049,
+    "shapley": {
+      "D": 0.656,
+      "T": 0.216,
+      "O": 0.33,
+      "P": 0.0
+    },
+    "criterio_principal": "sumas parecidas",
+    "p_solo": {
+      "sumas parecidas": 0.3348,
+      "totales parecidos": 0.7716,
+      "orden decreciente": 0.6082,
+      "mitades distintas": 0.916
+    }
+  },
+  "QU0089#1": {
+    "procedencia": "",
+    "variante": "N2@0.30",
+    "d_obs": 0.297,
+    "e_obs": 0.0,
+    "p_base": 0.1089,
+    "p_todos": 0.0655,
+    "evidencia_total": 0.221,
+    "p_embudo": 0.05,
+    "shapley": {
+      "D": 0.0,
+      "T": 0.221,
+      "O": 0.0,
+      "P": 0.0
+    },
+    "criterio_principal": "totales parecidos",
+    "p_solo": {
+      "sumas parecidas": 0.1089,
+      "totales parecidos": 0.0655,
+      "orden decreciente": 0.1089,
+      "mitades distintas": 0.1089
+    }
+  },
+  "QU0244#1": {
+    "procedencia": "Leymebamba",
+    "variante": "N2@0.30",
+    "d_obs": 0.228,
+    "e_obs": 0.0,
+    "p_base": 0.6952,
+    "p_todos": 0.0465,
+    "evidencia_total": 1.175,
+    "p_embudo": 0.0589,
+    "shapley": {
+      "D": 0.352,
+      "T": 0.639,
+      "O": 0.184,
+      "P": 0.0
+    },
+    "criterio_principal": "totales parecidos",
+    "p_solo": {
+      "sumas parecidas": 0.1974,
+      "totales parecidos": 0.1319,
+      "orden decreciente": 0.4273,
+      "mitades distintas": 0.6952
+    }
+  },
+  "_media_top5": {
+    "sumas parecidas": 0.841,
+    "totales parecidos": 0.266,
+    "orden decreciente": 0.244,
+    "mitades distintas": 0.063
+  }
+}

@@ -7,60 +7,298 @@
     "quality_profile": "showcase",
     "legend": {
       "entries": {
-        "frontend": { "label": "Candidatos" },
-        "backend": { "label": "Análisis exploratorio" },
-        "security": { "label": "Firma o prueba con criterio fijo" },
-        "messagebus": { "label": "Selección (embudo)" },
-        "database": { "label": "Datos y verificación" },
-        "cloud": { "label": "Conclusión" },
-        "external": { "label": "Modelo etnohistórico" }
+        "frontend": {
+          "label": "Candidatos"
+        },
+        "backend": {
+          "label": "Análisis exploratorio"
+        },
+        "security": {
+          "label": "Firma o prueba con criterio fijo"
+        },
+        "messagebus": {
+          "label": "Selección (embudo)"
+        },
+        "database": {
+          "label": "Datos y verificación"
+        },
+        "cloud": {
+          "label": "Conclusión"
+        },
+        "external": {
+          "label": "Modelo etnohistórico"
+        }
       }
     },
     "output": ".archify/workflow-quipu-flujo-20261128-093414/flujo.html"
   },
   "lanes": [
-    { "id": "datos", "label": "Datos y modelo" },
-    { "id": "firmas", "label": "Firmas congeladas" },
-    { "id": "diagnostico", "label": "Diagnóstico", "variant": "exception" },
-    { "id": "respuesta", "label": "Respuesta P2" },
-    { "id": "robustez", "label": "Robustez (ronda 2)" }
+    {
+      "id": "datos",
+      "label": "Datos y modelo"
+    },
+    {
+      "id": "firmas",
+      "label": "Firmas congeladas"
+    },
+    {
+      "id": "diagnostico",
+      "label": "Diagnóstico",
+      "variant": "exception"
+    },
+    {
+      "id": "respuesta",
+      "label": "Respuesta P2"
+    },
+    {
+      "id": "robustez",
+      "label": "Robustez (ronda 2)"
+    }
   ],
   "phases": [
-    { "id": "entrada", "label": "Entrada", "fromCol": 0, "toCol": 0 },
-    { "id": "firma", "label": "Definir y congelar", "fromCol": 1, "toCol": 2, "variant": "emphasis" },
-    { "id": "diag", "label": "Diagnosticar", "fromCol": 3, "toCol": 3, "variant": "dashed" },
-    { "id": "probar", "label": "Seleccionar y probar", "fromCol": 4, "toCol": 5 }
+    {
+      "id": "entrada",
+      "label": "Entrada",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "firma",
+      "label": "Definir y congelar",
+      "fromCol": 1,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "diag",
+      "label": "Diagnosticar",
+      "fromCol": 3,
+      "toCol": 3,
+      "variant": "dashed"
+    },
+    {
+      "id": "probar",
+      "label": "Seleccionar y probar",
+      "fromCol": 4,
+      "toCol": 5
+    }
   ],
-  "mainPath": ["modelo", "v1", "v2", "e2", "e5", "embudo", "top5", "conclusion"],
+  "mainPath": [
+    "modelo",
+    "v1",
+    "v2",
+    "e2",
+    "e5",
+    "embudo",
+    "top5",
+    "conclusion"
+  ],
   "nodes": [
-    { "id": "corpus", "lane": "datos", "col": 0, "type": "database", "label": "Corpus OKR", "sublabel": "587 fichas · 398 evaluables" },
-    { "id": "modelo", "lane": "firmas", "col": 0, "type": "external", "label": "Modelo QU1001", "sublabel": "Rojas 2000 / 1880", "tag": "Murra 2030 / 1720" },
-    { "id": "v1", "lane": "firmas", "col": 1, "type": "security", "label": "Firma v1 estricta", "sublabel": "0 de 398 (esp. 0.34)", "tag": "tag firma-v1" },
-    { "id": "v2", "lane": "firmas", "col": 2, "type": "security", "label": "Firma v2 · 9 variantes", "sublabel": "89 fichas · p < 0.0001", "tag": "tag firma-v2" },
-    { "id": "e1", "lane": "datos", "col": 3, "type": "backend", "label": "E1 nulo de grupos", "sublabel": "exceso reducido · p 0.001" },
-    { "id": "e2", "lane": "diagnostico", "col": 3, "type": "backend", "label": "E2 paralelismo", "sublabel": "52 de 89 son copias", "tag": "E3: similitud no corrobora" },
-    { "id": "e5", "lane": "respuesta", "col": 3, "type": "backend", "label": "E5 mitades distintas", "sublabel": "nulo de grupos · p 0.19" },
-    { "id": "embudo", "lane": "respuesta", "col": 4, "type": "messagebus", "label": "Embudo", "sublabel": "398 → 89 → 50 → 5", "tag": "orden por p" },
-    { "id": "top5", "lane": "respuesta", "col": 5, "type": "frontend", "label": "Top 5 candidatos", "sublabel": "p 0.009 – 0.049", "tag": "ninguno pasa BH" },
-    { "id": "pruebas", "lane": "robustez", "col": 4, "type": "security", "label": "X8 · X2 · X1′ · X9", "sublabel": "los 5 resisten", "tag": "no Inkawasi · no sumas" },
-    { "id": "qu0231", "lane": "robustez", "col": 5, "type": "frontend", "label": "QU0231 Leymebamba", "sublabel": "3 señales", "tag": "X10 · E3b puesto 9" },
-    { "id": "x6", "lane": "datos", "col": 4, "type": "database", "label": "X6 reproducible", "sublabel": "verificar.py 29 / 29" },
-    { "id": "conclusion", "lane": "datos", "col": 5, "type": "cloud", "label": "Conclusión", "sublabel": "forma estricta ausente", "tag": "candidatos, no hallazgos" }
+    {
+      "id": "corpus",
+      "lane": "datos",
+      "col": 0,
+      "type": "database",
+      "label": "Corpus OKR",
+      "sublabel": "587 fichas · 398 evaluables"
+    },
+    {
+      "id": "modelo",
+      "lane": "firmas",
+      "col": 0,
+      "type": "external",
+      "label": "Modelo QU1001",
+      "sublabel": "Rojas 2000 / 1880",
+      "tag": "Murra 2030 / 1720"
+    },
+    {
+      "id": "v1",
+      "lane": "firmas",
+      "col": 1,
+      "type": "security",
+      "label": "Firma v1 estricta",
+      "sublabel": "0 de 398 (esp. 0.34)",
+      "tag": "tag firma-v1"
+    },
+    {
+      "id": "v2",
+      "lane": "firmas",
+      "col": 2,
+      "type": "security",
+      "label": "Firma v2 · 9 variantes",
+      "sublabel": "89 fichas · p < 0.0001",
+      "tag": "tag firma-v2"
+    },
+    {
+      "id": "e1",
+      "lane": "datos",
+      "col": 3,
+      "type": "backend",
+      "label": "E1 nulo de grupos",
+      "sublabel": "exceso reducido · p 0.001"
+    },
+    {
+      "id": "e2",
+      "lane": "diagnostico",
+      "col": 3,
+      "type": "backend",
+      "label": "E2 paralelismo",
+      "sublabel": "52 de 89 son copias",
+      "tag": "E3: similitud no corrobora"
+    },
+    {
+      "id": "e5",
+      "lane": "respuesta",
+      "col": 3,
+      "type": "backend",
+      "label": "E5 mitades distintas",
+      "sublabel": "nulo de grupos · p 0.19"
+    },
+    {
+      "id": "embudo",
+      "lane": "respuesta",
+      "col": 4,
+      "type": "messagebus",
+      "label": "Embudo",
+      "sublabel": "398 → 89 → 50 → 5",
+      "tag": "orden por p"
+    },
+    {
+      "id": "top5",
+      "lane": "respuesta",
+      "col": 5,
+      "type": "frontend",
+      "label": "Top 5 candidatos",
+      "sublabel": "p 0.009 – 0.049",
+      "tag": "ninguno pasa BH"
+    },
+    {
+      "id": "pruebas",
+      "lane": "robustez",
+      "col": 4,
+      "type": "security",
+      "label": "X8 · X2 · X1′ · X9",
+      "sublabel": "los 5 resisten",
+      "tag": "no Inkawasi · no sumas"
+    },
+    {
+      "id": "qu0231",
+      "lane": "robustez",
+      "col": 5,
+      "type": "frontend",
+      "label": "QU0231 Leymebamba",
+      "sublabel": "3 señales",
+      "tag": "X10 · E3b puesto 9"
+    },
+    {
+      "id": "x6",
+      "lane": "datos",
+      "col": 4,
+      "type": "database",
+      "label": "X6 reproducible",
+      "sublabel": "verificar.py 29 / 29"
+    },
+    {
+      "id": "conclusion",
+      "lane": "datos",
+      "col": 5,
+      "type": "cloud",
+      "label": "Conclusión",
+      "sublabel": "forma estricta ausente",
+      "tag": "candidatos, no hallazgos"
+    }
   ],
   "edges": [
-    { "id": "corpus-v1", "from": "corpus", "to": "v1", "label": "398 fichas" },
-    { "id": "modelo-v1", "from": "modelo", "to": "v1", "label": "valida", "variant": "emphasis" },
-    { "id": "v1-v2", "from": "v1", "to": "v2", "label": "flexibiliza", "variant": "emphasis" },
-    { "id": "v2-e1", "from": "v2", "to": "e1", "label": "otro nulo", "variant": "dashed", "role": "branch" },
-    { "id": "v2-e2", "from": "v2", "to": "e2", "label": "89", "variant": "emphasis" },
-    { "id": "e2-e5", "from": "e2", "to": "e5", "label": "no paralelas", "variant": "emphasis" },
-    { "id": "e5-embudo", "from": "e5", "to": "embudo", "label": "p por ficha", "variant": "emphasis" },
-    { "id": "embudo-top5", "from": "embudo", "to": "top5", "variant": "emphasis" },
-    { "id": "embudo-pruebas", "from": "embudo", "to": "pruebas", "label": "pre-registro", "variant": "dashed", "role": "branch" },
-    { "id": "pruebas-qu0231", "from": "pruebas", "to": "qu0231", "label": "X10 · E3b" },
-    { "id": "qu0231-top5", "from": "qu0231", "to": "top5", "label": "destaca", "variant": "dashed", "role": "return" },
-    { "id": "top5-conclusion", "from": "top5", "to": "conclusion", "variant": "emphasis" },
-    { "id": "x6-conclusion", "from": "x6", "to": "conclusion", "label": "29 / 29", "variant": "dashed" }
+    {
+      "id": "corpus-v1",
+      "from": "corpus",
+      "to": "v1",
+      "label": "398 fichas"
+    },
+    {
+      "id": "modelo-v1",
+      "from": "modelo",
+      "to": "v1",
+      "label": "valida",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v1-v2",
+      "from": "v1",
+      "to": "v2",
+      "label": "flexibiliza",
+      "variant": "emphasis"
+    },
+    {
+      "id": "v2-e1",
+      "from": "v2",
+      "to": "e1",
+      "label": "otro nulo",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "v2-e2",
+      "from": "v2",
+      "to": "e2",
+      "label": "89",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2-e5",
+      "from": "e2",
+      "to": "e5",
+      "label": "no paralelas",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5-embudo",
+      "from": "e5",
+      "to": "embudo",
+      "label": "p por ficha",
+      "variant": "emphasis"
+    },
+    {
+      "id": "embudo-top5",
+      "from": "embudo",
+      "to": "top5",
+      "variant": "emphasis"
+    },
+    {
+      "id": "embudo-pruebas",
+      "from": "embudo",
+      "to": "pruebas",
+      "label": "pre-registro",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "pruebas-qu0231",
+      "from": "pruebas",
+      "to": "qu0231",
+      "label": "X10 · E3b"
+    },
+    {
+      "id": "qu0231-top5",
+      "from": "qu0231",
+      "to": "top5",
+      "label": "destaca",
+      "variant": "dashed",
+      "role": "return"
+    },
+    {
+      "id": "top5-conclusion",
+      "from": "top5",
+      "to": "conclusion",
+      "variant": "emphasis"
+    },
+    {
+      "id": "x6-conclusion",
+      "from": "x6",
+      "to": "conclusion",
+      "label": "29 / 29",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {
@@ -113,7 +351,8 @@
         "X8: fórmula de Inkawasi 29 % frente a 1 %; los candidatos no la tienen",
         "X2: totales = suma 0 de 33 · X1′: catalogador p = 0.18",
         "X9: sin cada sitio, v2 p = 0.0001 · X11: sin seriación",
-        "E3b: vecindario real p = 0.001, no coincide; QU0231 9.º de 159"
+        "E3b: vecindario real p = 0.001, no coincide; QU0231 9.º de 159",
+        "X12 (Shapley sobre la regla): sumas parecidas pesa más en 4 de 5"
       ]
     },
     {
