@@ -112,6 +112,23 @@ cuerdas resumen) y QU0231 (p = 0.095); QU0250 tiene la forma más alta del sitio
 candidatos son de la costa o sin procedencia: según esta lectura, serían registros de ejecución con una estructura
 compatible, y **QU0244 es el mejor candidato a "plan" del corpus**, aunque no llegue a p ≤ 0.05.
 
+### Lo que dijo el especialista en la mentoría (28-nov, ~18:30)
+
+En la sesión de mentoría (grabación del equipo, transcrita) se dieron **tres criterios, en este orden**:
+
+1. **El orden:** "la secuencia de seis". Si se cumple, es una "asociación primaria", y no importa si está segmentada.
+2. **Los valores:** las relaciones de proporción, "en la medida que haya datos".
+3. **El color:** como refuerzo que corrobora. Sugiere comparar familias de tonos (por ejemplo, verdes oscuros frente a verdes claros) entre el modelo y los candidatos.
+
+Es el mismo orden de nuestro método: la estructura y el reparto de las seis categorías deciden, y el color relativo
+(X22) solo corrobora. Sobre el modelo, aclaró que las subsidiarias de 10 y 20 son "redundantes" y que lo simplificó al
+valor constante 40, el más repetido en la mitad local.
+
+**Segundo documento.** La organización compartió fotos de *Textos andinos* (Pärssinen y Kiviharju, tomo II,
+documento 36): la visita de 1549 al repartimiento de Nicolás de Ribera en Canta y el valle de Huaura, con conteos de
+casas por principal (por ejemplo, 25 + 20 + 15 + 10 = 70 y 60 + 20 + 10 + 12 = 102). Buscamos esas secuencias en el
+corpus, que tiene 8 quipus de Huacho: no aparecen, ni exactas ni con ±1.
+
 ## 5. Cómo leemos a los cinco candidatos
 
 Los cinco son los que el detector integrado distingue del azar (`RESPUESTA.md`). Su lectura etnohistórica:
