@@ -1,0 +1,130 @@
+{
+  "inyeccion": {
+    "huespedes": 60,
+    "falsos_positivos": 0.0,
+    "alfa_calibrado": 0.16865671641791047,
+    "valido": true,
+    "recuperacion": {
+      "agrupado/rojas@0.00": {
+        "x21": 0.867,
+        "x21_calibrado": 1.0,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.10": {
+        "x21": 0.783,
+        "x21_calibrado": 0.95,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.20": {
+        "x21": 0.483,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.30": {
+        "x21": 0.417,
+        "x21_calibrado": 0.7,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.00": {
+        "x21": 0.55,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.10": {
+        "x21": 0.533,
+        "x21_calibrado": 0.85,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.20": {
+        "x21": 0.367,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.30": {
+        "x21": 0.383,
+        "x21_calibrado": 0.717,
+        "v3_forma": null
+      },
+      "sin_grupos/rojas@0.00": {
+        "x21": 0.883,
+        "x21_calibrado": 1.0,
+        "v3_forma": 0.017
+      },
+      "sin_grupos/rojas@0.10": {
+        "x21": 0.667,
+        "x21_calibrado": 0.933,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/rojas@0.20": {
+        "x21": 0.5,
+        "x21_calibrado": 0.833,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/rojas@0.30": {
+        "x21": 0.367,
+        "x21_calibrado": 0.75,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.00": {
+        "x21": 0.6,
+        "x21_calibrado": 0.95,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.10": {
+        "x21": 0.533,
+        "x21_calibrado": 0.867,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.20": {
+        "x21": 0.367,
+        "x21_calibrado": 0.783,
+        "v3_forma": 0.05
+      },
+      "sin_grupos/murra@0.30": {
+        "x21": 0.317,
+        "x21_calibrado": 0.783,
+        "v3_forma": 0.017
+      }
+    },
+    "aporte": true
+  },
+  "corpus": {
+    "fichas_hechas": 496,
+    "con_candidato": 361,
+    "p_le_005": 2,
+    "esperado": 18.1,
+    "p_binomial": 0.9999998183432497,
+    "candidatos": [
+      {
+        "ficha": "QU0098#1",
+        "n": "87",
+        "grupos": "25",
+        "forma": "0.9887",
+        "p": "0.011976047904191617",
+        "seg": "25.1",
+        "A": "12-20",
+        "B": "21-31",
+        "C": "32-40",
+        "D": "41-48",
+        "E": "52",
+        "F": "53",
+        "sumas": "41 / 35 / 41 / 30 / 24 / 27"
+      },
+      {
+        "ficha": "QU0244#1",
+        "n": "65",
+        "grupos": "11",
+        "forma": "0.97524",
+        "p": "0.0499001996007984",
+        "seg": "10.4",
+        "A": "35-43",
+        "B": "44-51",
+        "C": "52-55",
+        "D": "56-57",
+        "E": "62",
+        "F": "63",
+        "sumas": "3128 / 2761 / 3285 / 2518 / 1782 / 1796"
+      }
+    ]
+  }
+}

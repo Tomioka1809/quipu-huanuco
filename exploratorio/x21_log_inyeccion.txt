@@ -1,0 +1,152 @@
+inyeccion: 60 pendientes de 60
+inyeccion 1/60 QU0214
+inyeccion 2/60 QU0083
+inyeccion 3/60 QU0460
+inyeccion 4/60 QU0255
+inyeccion 5/60 QU0338
+inyeccion 6/60 QU0407
+inyeccion 7/60 QU0325
+inyeccion 8/60 QU0049
+inyeccion 9/60 QU0566
+inyeccion 10/60 QU0536
+inyeccion 11/60 QU0055
+inyeccion 12/60 QU0543
+inyeccion 13/60 QU0574
+inyeccion 14/60 QU0467
+inyeccion 15/60 QU0422
+inyeccion 16/60 QU0450
+inyeccion 17/60 QU0037
+inyeccion 18/60 QU0520
+inyeccion 19/60 QU0369
+inyeccion 20/60 QU0448
+inyeccion 21/60 QU0487
+inyeccion 22/60 QU0544
+inyeccion 23/60 QU0469
+inyeccion 24/60 QU0537
+inyeccion 25/60 QU0455
+inyeccion 26/60 QU0320
+inyeccion 27/60 QU0276
+inyeccion 28/60 QU0231
+inyeccion 29/60 QU0426
+inyeccion 30/60 QU0350
+inyeccion 31/60 QU0027
+inyeccion 32/60 QU0461
+inyeccion 33/60 QU0287
+inyeccion 34/60 QU0346
+inyeccion 35/60 QU0077
+inyeccion 36/60 QU0172
+inyeccion 37/60 QU0031
+inyeccion 38/60 QU0489
+inyeccion 39/60 QU0560
+inyeccion 40/60 QU0347
+inyeccion 41/60 QU0515
+inyeccion 42/60 QU0234
+inyeccion 43/60 QU0271
+inyeccion 44/60 QU0013
+inyeccion 45/60 QU0045
+inyeccion 46/60 QU0299
+inyeccion 47/60 QU0567
+inyeccion 48/60 QU0491
+inyeccion 49/60 QU0216
+inyeccion 50/60 QU0076
+inyeccion 51/60 QU0395
+inyeccion 52/60 QU0483
+inyeccion 53/60 QU0582
+inyeccion 54/60 QU0193
+inyeccion 55/60 QU0006
+inyeccion 56/60 QU0021
+inyeccion 57/60 QU0140
+inyeccion 58/60 QU0161
+inyeccion 59/60 QU0262
+inyeccion 60/60 QU0463
+{
+  "inyeccion": {
+    "huespedes": 60,
+    "falsos_positivos": 0.0,
+    "alfa_calibrado": 0.16865671641791047,
+    "valido": true,
+    "recuperacion": {
+      "agrupado/rojas@0.00": {
+        "x21": 0.867,
+        "x21_calibrado": 1.0,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.10": {
+        "x21": 0.783,
+        "x21_calibrado": 0.95,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.20": {
+        "x21": 0.483,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/rojas@0.30": {
+        "x21": 0.417,
+        "x21_calibrado": 0.7,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.00": {
+        "x21": 0.55,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.10": {
+        "x21": 0.533,
+        "x21_calibrado": 0.85,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.20": {
+        "x21": 0.367,
+        "x21_calibrado": 0.867,
+        "v3_forma": null
+      },
+      "agrupado/murra@0.30": {
+        "x21": 0.383,
+        "x21_calibrado": 0.717,
+        "v3_forma": null
+      },
+      "sin_grupos/rojas@0.00": {
+        "x21": 0.883,
+        "x21_calibrado": 1.0,
+        "v3_forma": 0.017
+      },
+      "sin_grupos/rojas@0.10": {
+        "x21": 0.667,
+        "x21_calibrado": 0.933,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/rojas@0.20": {
+        "x21": 0.5,
+        "x21_calibrado": 0.833,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/rojas@0.30": {
+        "x21": 0.367,
+        "x21_calibrado": 0.75,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.00": {
+        "x21": 0.6,
+        "x21_calibrado": 0.95,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.10": {
+        "x21": 0.533,
+        "x21_calibrado": 0.867,
+        "v3_forma": 0.033
+      },
+      "sin_grupos/murra@0.20": {
+        "x21": 0.367,
+        "x21_calibrado": 0.783,
+        "v3_forma": 0.05
+      },
+      "sin_grupos/murra@0.30": {
+        "x21": 0.317,
+        "x21_calibrado": 0.783,
+        "v3_forma": 0.017
+      }
+    },
+    "aporte": true
+  }
+}
