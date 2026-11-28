@@ -81,7 +81,7 @@ Sean x = (A, B, C, D, S1, S2) las seis sumas, T = Σx, p = x / T y t = (800, 700
 
 ## Registro de cambios
 - 2026-11-28 · pre-registro inicial.
-- 2026-11-28 ~12:40 · **después de correr el corpus y X14**: con el peso oficial (0.7 forma + 0.3 redondez) la
+- 2026-11-28 ~11:20 · **después de correr el corpus y X14**: con el peso oficial (0.7 forma + 0.3 redondez) la
   recuperación de X14 es solo 77 % con σ = 0 (veredicto "potencia parcial"), porque la escala al azar de la
   inyección rompe la redondez decimal. Con **forma pura (W = 1.0)** la recuperación es 95-100 % (Rojas) y
   88-97 % (Murra), con los mismos falsos positivos (1.7 %): mejor que el embudo con σ ≥ 0.20 y con Murra.

@@ -95,6 +95,33 @@ def main():
         p, _ = min_p_calibrado(obs, nu)
         chequeo(f"embudo {r['ficha']} p", round(float(r["p_ficha_grupos"]), 6), round(float(p), 6))
 
+    # 4. firma v3 y detector integrado (X23)
+    from quipu_huanuco.cargar import modelo_murra, modelo_rojas
+    from quipu_huanuco.firma_v3 import nulo_grupos, p_valor, puntaje
+    sys.path.insert(0, str(RAIZ / "exploratorio"))
+    from x23_integrado import p_integrado
+
+    r, m = modelo_rojas(), modelo_murra()
+    chequeo("v3 control Rojas (forma)", 1.0, round(float(puntaje(r.values, r.group_sizes, W=[1.0])[0]), 4))
+    chequeo("v3 control Murra (forma)", 0.9591, round(float(puntaje(m.values, m.group_sizes, W=[1.0])[0]), 4))
+    v3 = json.load(open(RAIZ / "resultados_v3" / "resumen.json", encoding="utf-8"))
+    con = sum(puntaje(f.values, f.group_sizes, W=[1.0])[0] > 0 for f in ev)
+    chequeo("v3 fichas con candidato", v3["con_candidato"], int(con))
+    for x in v3["v3_forma"]["top5"]:
+        q, ri = x["ficha"].split("#")
+        f = cargar_ficha(q, int(ri))
+        obs = puntaje(f.values, f.group_sizes)
+        pv = p_valor(obs, nulo_grupos(f, 1000))[3]                 # índice 3 = W 1.0 (forma pura)
+        chequeo(f"v3-forma {x['ficha']} p", round(x["p"], 6), round(float(pv), 6))
+    ruta23 = RAIZ / "exploratorio" / "x23_resultados" / "corpus.csv"
+    if ruta23.exists():
+        top23 = list(csv.DictReader(open(ruta23, encoding="utf-8")))[:5]
+        for x in top23:
+            q, ri = x["ficha"].split("#")
+            f = cargar_ficha(q, int(ri))
+            pv, _, _ = p_integrado(f, 1000, np.random.default_rng([20261128, 23, zlib.crc32(f.ficha_id.encode())]))
+            chequeo(f"integrado {x['ficha']} p", round(float(x["p"]), 6), round(float(pv), 6))
+
     ancho = max(len(f[0]) for f in filas)
     for n, e, o, s in filas:
         print(f"{n:<{ancho}}  esperado={e!s:<12} obtenido={o!s:<12} {s}")

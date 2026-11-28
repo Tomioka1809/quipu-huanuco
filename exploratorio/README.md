@@ -190,7 +190,7 @@ sensibilidad.
   - entre 50 y 80 % → potencia parcial.
 | X13 | Recuperación del **embudo** (p ≤ 0.05) con la lectura Rojas: σ 0 → **100 %**, 0.10 → **100 %**, 0.20 → 92 %, 0.30 → 70 %. Con Murra: 97 / 85 / 70 / 48 %. Falsos positivos (huéspedes sin inyección): **1.7 %** (1/60). E6: recuperación 95-98 % con Rojas y 70-75 % con Murra, pero **20 % de falsos positivos** | **Veredicto pre-registrado: informativo.** Si hubiera quipus tipo Huánuco que difieran hasta ~20 % del modelo y se registraran con sus grupos, el embudo los detectaría casi siempre. Además, los 6 que encontramos con p ≤ 0.05 son lo que se espera de los falsos positivos (1.7 % × 398 ≈ 6.8). E6 detecta bien, pero su nulo de cuerdas da muchos falsos positivos (coherente con E6b). Límite: la inyección conserva la agrupación del modelo; si un quipu del género estuviera registrado con otros grupos, la recuperación sería menor | `x13_resultados/` |
 
-## Ronda 3 (28-nov ~12:00): firma integrada y consenso
+## Ronda 3 (28-nov ~11:10): firma integrada y consenso
 
 **v3 · Firma integrada** (`firma_v3.md`, pre-registro en el commit 8dbc050): perfil de seis categorías y
 redondez (de la firma de invariantes del repo `pregunta2`) con la estructura N2, mitades no paralelas y nulo de
@@ -198,7 +198,7 @@ grupos (del embudo). Resultados en `resultados_v3/`.
 
 **X14 · Inyección y recuperación de la v3**: mismo diseño, huéspedes y bloques que X13 (`firma_v3.md` §6.1).
 
-**X15 · Consenso de cinco líneas de evidencia** (pre-registro, 28-nov ~12:00, antes de calcularlo)
+**X15 · Consenso de cinco líneas de evidencia** (pre-registro, 28-nov ~11:15, antes de calcularlo)
 - *Motivo:* ningún método aislado sobrevive a la corrección por comparaciones múltiples (embudo, v3, E6b). Un quipu
   que aparece arriba en varias líneas que miden cosas distintas es un candidato más robusto que el primero de una sola.
 - *Líneas* (sobre las 398 evaluables):
@@ -216,7 +216,7 @@ grupos (del embudo). Resultados en `resultados_v3/`.
 - *Límite declarado:* las líneas no son independientes (comparten datos y, L1 y L2, la estructura N2), así que
   la calibración es optimista. Es exploratorio y no reemplaza a la v3.
 
-## Ronda 4 (28-nov ~13:00): ideas tomadas de los repos de otros
+## Ronda 4 (28-nov ~12:40): ideas tomadas de los repos de otros
 
 Pre-registro escrito antes de correr. Candidatos evaluados: el top 5 de la v3-forma (QU0100, QU0054, QU0501,
 QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
@@ -247,7 +247,7 @@ QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
 - *Tabla:* en cuántas de las 8 configuraciones aparece cada ficha.
 - *5.º contra 6.º:* QU0411 frente a QU0155 en forma, p, consenso (X15), X16, X17 y X18.
 
-## Ronda 5 (28-nov ~13:10): mejoras probadas
+## Ronda 5 (28-nov ~13:00): mejoras probadas
 
 Regla de la ronda: una variante solo reemplaza a la v3-forma si, en la misma inyección que X14 (mismos huéspedes y
 bloques), **no baja la recuperación en más de 5 puntos en ninguna condición y no sube los falsos positivos por
@@ -271,7 +271,7 @@ encima de 5 %**. Si no la cumple, se informa como sensibilidad.
 - *Corrida:* v3-forma completa (1000 permutaciones) con los datos limpios; se informa el top 5 y cuántos del
   top 5 original se mantienen. Es sensibilidad de los datos, no un detector nuevo.
 
-## Ronda 6 (28-nov ~13:40): color relativo ("tu blanco es mi marrón")
+## Ronda 6 (28-nov ~13:20): color relativo ("tu blanco es mi marrón")
 
 **X22 · Color relativo** (pre-registro, antes de correr). Motivo: en la charla del 28-nov se explicó que, cuando dos
 khipukamayuq se encontraban, traducían sus convenciones de color ("tu blanco es mi marrón"). Si el color es una
@@ -288,7 +288,7 @@ contrastan**. La guía del modelo también pide "no asumir color = servicio".
   del modelo no es distintiva y no se interpreta el resto.
 - *Fichas:* top 5 de la v3-forma, el 6.º (QU0155) y QU0244. Descriptivo: no cambia la lista.
 
-## Ronda 7 (28-nov ~14:15): detector integrado (dos lentes)
+## Ronda 7 (28-nov ~13:30): detector integrado (dos lentes)
 
 **Contexto.** A3 (rama `prueba-ab`, script `a345_potencia_umbrales.py`; reproducido aquí con sus mismas semillas,
 resultados copiados en `a345_resultados/`) muestra que, con bloques del mismo género pero con el reparto alterado
