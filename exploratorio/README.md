@@ -77,3 +77,39 @@ Rojas y a (2030, 1720) de Murra, y de A+B a 3880 y a 3938.
 - *Qué la refuta:* que el modelo no muestre seriación. En ese caso el criterio de color de Hyland no aplica a este modelo.
 
 **X6 · Reproducibilidad:** un script que regenere los números clave y los compare con `RESULTADOS.md`.
+
+### Resultados de la Ronda 2
+
+| ID | Resultado | Veredicto según el criterio pre-registrado | Salida |
+|---|---|---|---|
+| X8 | La fórmula de Inkawasi aparece en el **29 %** de los grupos completos de ≥ 3 cuerdas de Incahuasi (71/243) frente al **1.1 %** del resto (16/1409): la operacionalización reproduce a Urton y Chu. Números fijos de Incahuasi (≥ 5 veces): **F = {10, 15, 47}**. QU0485: totales 10/10 ∈ F, pero **0 grupos con la fórmula** en la ficha. QU0501: 20/20 ∉ F y 0 grupos con la fórmula | **H_ink refutada** para los dos candidatos de Incahuasi: se mantienen. Matiz: el 10 de QU0485 es un valor fijo típico de Incahuasi (cumple a, falla b) | `x8_resultados/` |
+| X2 | Hay 33 candidatos de E4b con totales (los otros 17 son N3, sin totales). Suma directa: **0/33**. Totales iguales a la suma de una corrida contigua de su mitad: 11 de 66 frente a 8.87 esperados, **p = 0.27**. Top 5: 0 | **Los totales no son cuerdas suma**, como en Huánuco | `x2_resultados/` |
+| X1′ | Catalogador: LR = 4.95, gl = 3, **p = 0.18**. Completitud: LR = 110, **p < 1e-6** (sobre todo la fracción de cuerdas con valor). Tamaño: LR = 59, p < 1e-6. El top 5 es de UR (Urton), con 0 % de nudos U; UR es el 67 % de las evaluables, así que P(5 de UR) ≈ 0.13 | **Sin sesgo de catalogador. Sí hay sesgo de completitud y tamaño**, esperable porque la firma exige mitades con valor y los quipus grandes tienen más particiones. No sesga los p (el nulo es por ficha y conserva los valores y faltantes de cada ficha), pero sí **limita qué quipus pueden ser candidatos**: un quipu tipo Huánuco mal transcrito no se puede encontrar | `x1_resultados/` |
+| X10 | Ninguno a ≤ 5 % de los valores del modelo en las dos mitades. A ≤ 15 %: QU0502 (Incahuasi, E4b; 1888/2105), QU0094 (2190/1730; total 3920, a 1 % de 3880) y **QU0231** (1718/1812, a ~10 %) | Descriptivo: **QU0231, del top 5, tiene sumas del mismo orden que el modelo** (~10 %) | `x10_resultados/` |
+| X11 | Modelo de Rojas: bandas 0.73, **seriación 0** (con solo 3-4 grupos de ≥ 2 cuerdas). Corpus: bandas 0.50 y seriación 0.33; las que pasan la v2: 0.58 y 0.47 | **Predicción refutada**: el modelo no es seriado, así que el criterio de Hyland no aplica a este modelo (o el modelo tiene muy pocos grupos para medirlo) | `x11_resultados/` |
+| X6 | `scripts/verificar.py --rapido`: **18/18 OK** (pytest, evaluables, v1, los 9 X de la v2 y los p del embudo, recalculados en memoria) | Reproducible. Modo completo (SHA256 y nulo de la v2) en curso | `scripts/verificar.py` |
+
+**E3b · Vecinos de QU1001 con rasgos de la lógica del modelo** (pre-registro, 28-nov ~05:00; corrige los
+problemas de E3).
+- *Población:* fichas evaluables con ≥ 80 % de cuerdas con valor (control de completitud, X1′).
+- *Rasgos, todos sin escala ni tamaño:*
+  1. fracción de grupos de 1 cuerda;
+  2. CV del tamaño de grupo;
+  3. orden decreciente: fracción de pares consecutivos con v[i] ≥ v[i+1] dentro de grupos de ≥ 2 cuerdas completos;
+  4. balance de sumas: mediana de |sA − sB| / max(sA, sB) entre grupos consecutivos de ≥ 2 cuerdas;
+  5. magnitud relativa de las cuerdas sueltas: mediana del valor de los grupos de 1 cuerda / mediana de la suma de los grupos de ≥ 2 (0 si no hay);
+  6. pares de sueltas iguales: fracción de pares consecutivos de grupos de 1 cuerda con el mismo valor;
+  7. contraste de color en la frontera: fracción de fronteras entre grupos donde cambia el color.
+
+  Sin "valores redondos" ni log(tamaño).
+- *Escala:* z robusta (mediana / IQR), recortada a |z| ≤ 3 para que ningún rasgo domine.
+- *Referencias:* QU1001-Rojas (7 rasgos) y QU1001-Murra (sin color, 6 rasgos). Ranking por distancia euclídea;
+  el ranking final es el promedio de los rangos de las dos referencias.
+- *Pruebas:*
+  - (a) **vecindario real:** la distancia media a los 10 vecinos más cercanos frente a 1000 permutaciones
+    independientes de cada rasgo entre fichas;
+  - (b) **coincidencia con la firma:** cuántas de las 30 más cercanas están en la lista E4b (hipergeométrica)
+    y en las 89 de la v2;
+  - (c) **embudo:** percentil medio de los 5 del embudo en el ranking, frente a 10 000 quíntuplas al azar.
+- *Criterio de corroboración:* (b) con E4b, p ≤ 0.05, **o** (c), p ≤ 0.05.
+- *Qué lo refuta:* ninguno de los dos.
