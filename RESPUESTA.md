@@ -84,8 +84,11 @@ y en la demo.
   los que se esperan como falsos positivos.
 - **El negativo es informativo, con un límite medido.** El detector encuentra casi todos los quipus tipo Huánuco
   que plantamos, así que, si el género fuera común en el corpus **y estuviera registrado con una agrupación como la
-  del modelo**, lo habríamos visto. Si el catalogador agrupó las cuerdas de otra forma, la recuperación cae (A5);
-  la búsqueda sin grupos (X21, rama `experimento/busqueda-libre`) ataca ese límite.
+  del modelo**, lo habríamos visto. Si el catalogador agrupó las cuerdas de otra forma, la recuperación de los
+  detectores con grupos cae (A5). Para ese caso corrimos una **búsqueda sin grupos** (X21, rama
+  `experimento/busqueda-libre`): detecta el 67 % de esos plantados (ruido 10 %) sin falsas alarmas, y en el corpus
+  tampoco encuentra exceso (2 con p ≤ 0.05 frente a 18 esperados). Sus dos candidatos tienen otra explicación:
+  QU0098 repite el patrón 10, 2, 1, 2 en 12 grupos, y en QU0244 el tramo usa sus cuerdas resumen.
 - **Coherente con la etnohistoria:** cada quipu registraba un evento. El género de Huánuco (el reparto del tributo
   de una unidad decimal) se espera en pocos quipus, y gran parte del corpus son cuentas de almacén y contextos
   funerarios (`ETNOHISTORIA.md`).

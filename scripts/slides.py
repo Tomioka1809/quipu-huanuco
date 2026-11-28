@@ -420,7 +420,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <div>
       <p class="big">Ningún método encuentra más quipus tipo Huánuco que el azar.</p>
       <p class="big" style="margin-top:16px">Pero el método detecta casi todos los que plantamos: <b>si el género fuera común aquí, lo habríamos visto.</b></p>
-      <p class="mut" style="margin-top:10px">Límite medido: vale para quipus registrados con una agrupación como la del modelo. Una búsqueda sin grupos (rama experimental) ataca ese caso.</p>
+      <p class="mut" style="margin-top:10px">Si el catalogador agrupó distinto, una búsqueda sin grupos (rama experimental) detecta el 67 % de esos casos sin falsas alarmas, y tampoco encuentra exceso.</p>
       <p class="mut" style="margin-top:16px">Coherente con la etnohistoria: cada quipu registraba un evento, y gran parte del corpus son cuentas de almacén y contextos funerarios.</p>
     </div>
   </div>
