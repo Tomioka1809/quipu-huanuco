@@ -92,6 +92,26 @@ Lo aplicamos en dos pasos:
    (control: p = 0.0005). Pero **ninguno de nuestros candidatos la reproduce** (p entre 0.25 y 1.0): su parecido
    con Huánuco es numérico, no cromático.
 
+### Respuestas de los especialistas (Discord, 28-nov, 17:19-17:23)
+
+La organización publicó respuestas de Alejo Rojas a preguntas de otros (Coinage y una propuesta pública). Las que tocan
+nuestro método:
+
+| Respuesta | Qué implica para nosotros |
+|---|---|
+| "Colores no, es relativo a cada localidad. Orden sí, eso es estándar. Notación de nudos sí. Servicios sí, es estándar" | Confirma no puntuar el color absoluto (y probar el relativo) y comparar el reparto de servicios |
+| "El orden mayor es más determinante" (sobre qué nulo usar) | Confirma el **nulo de grupos**: barajar el orden de los grupos, no las cuerdas sueltas |
+| "La comparación es por categorías y por macro categorías" | Nuestros bloques A-F son las macro categorías; el nivel fino queda como siguiente paso |
+| "500 = 500 es resultado de una división de un quipu de planificación estatal" | Los totales iguales son propios de un plan |
+| "La gran mayoría de quipus se esperan de ejecución. Los bloques iguales o desiguales no determinan la función; lo que la determina es el orden" | Coherente con que el corpus no muestre exceso del género |
+| "400 + 400 es típico de un plan inca de la sierra. El dataset sería de quipus de ejecución de la costa, excepto los de Leymebamba y Arica" | Los planes, como Huánuco, se esperarían en **Leymebamba y Arica** |
+
+**Qué vimos en esos dos sitios.** En Arica (6 fichas evaluables) ningún quipu tiene candidato. En Leymebamba (21),
+los mejores del detector integrado quedan al borde: QU0238 (p = 0.060), **QU0244** (p = 0.067, totales 500 / 500 y
+cuerdas resumen) y QU0231 (p = 0.095); QU0250 tiene la forma más alta del sitio (0.94, p = 0.13). Nuestros cinco
+candidatos son de la costa o sin procedencia: según esta lectura, serían registros de ejecución con una estructura
+compatible, y **QU0244 es el mejor candidato a "plan" del corpus**, aunque no llegue a p ≤ 0.05.
+
 ## 5. Cómo leemos a los cinco candidatos
 
 Los cinco son los que el detector integrado distingue del azar (`RESPUESTA.md`). Su lectura etnohistórica:

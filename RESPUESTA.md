@@ -77,6 +77,13 @@ misma ventana dentro del nulo:
 - QU0155 y QU0411 quedan fuera (sus totales son de decenas de miles) y QU0054 también (total 92).
 - A nivel corpus no cambia nada: 4 de 67 con p ≤ 0.05 frente a 3.4 esperados.
 
+### Lo que dijeron los especialistas (28-nov)
+
+Según respuestas de Alejo Rojas publicadas en Discord: el color es relativo a cada localidad, el orden y los
+servicios son estándar, "el orden mayor es más determinante" (el nulo de grupos que usamos) y los planes como Huánuco
+se esperarían en **Leymebamba y Arica**, no en la costa. Ahí, el mejor candidato es **QU0244** (p = 0.067, totales
+500 / 500), al borde. Detalle en `ETNOHISTORIA.md`.
+
 ## Pregunta 1: quipus compatibles
 
 113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
