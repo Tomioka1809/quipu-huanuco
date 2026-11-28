@@ -270,3 +270,20 @@ encima de 5 %**. Si no la cumple, se informa como sensibilidad.
   Un candidato con alguna de ellas deja de ser completo.
 - *Corrida:* v3-forma completa (1000 permutaciones) con los datos limpios; se informa el top 5 y cuántos del
   top 5 original se mantienen. Es sensibilidad de los datos, no un detector nuevo.
+
+## Ronda 6 (28-nov ~13:40): color relativo ("tu blanco es mi marrón")
+
+**X22 · Color relativo** (pre-registro, antes de correr). Motivo: en la charla del 28-nov se explicó que, cuando dos
+khipukamayuq se encontraban, traducían sus convenciones de color ("tu blanco es mi marrón"). Si el color es una
+convención local, lo comparable entre quipus no es el color absoluto sino **qué bloques comparten color y cuáles
+contrastan**. La guía del modelo también pide "no asumir color = servicio".
+- *Bloques:* A, B, C, D, E y F del mejor candidato v3-forma (W = 1.0) de cada ficha; en QU1001-Rojas, sus bloques reales.
+- *Firma relativa de color:* para cada par de bloques (15 pares), el solapamiento de sus distribuciones de color
+  O = Σ_c min(p_i(c), p_j(c)). Es invariante a renombrar los colores (una biyección de colores no la cambia).
+- *Similitud con Huánuco:* 1 − media |O_candidato − O_modelo| sobre los 15 pares. Cuerdas sin color se excluyen
+  del bloque; un bloque sin ninguna cuerda con color invalida la ficha.
+- *p:* 2000 permutaciones de los colores entre las cuerdas de nivel 1 de la ficha (valores y bloques fijos).
+  Semilla [20261128, 22, crc32].
+- *Control (compuerta):* QU1001-Rojas contra sí mismo debe dar p ≤ 0.05. Si falla, la estructura relativa de color
+  del modelo no es distintiva y no se interpreta el resto.
+- *Fichas:* top 5 de la v3-forma, el 6.º (QU0155) y QU0244. Descriptivo: no cambia la lista.
