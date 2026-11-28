@@ -1,0 +1,100 @@
+{
+  "fichas": 398,
+  "exceso": {
+    "rojas": {
+      "p_le_005": 15,
+      "esperado": 19.9,
+      "p": 0.8972
+    },
+    "murra": {
+      "p_le_005": 12,
+      "esperado": 19.9,
+      "p": 0.98
+    }
+  },
+  "top30_e4b": {
+    "k": 8,
+    "K": 50,
+    "esperado": 3.77,
+    "p": 0.0232
+  },
+  "puestos_embudo": {
+    "QU0485#1": 154,
+    "QU0392#1": 2,
+    "QU0431#1": 95,
+    "QU0501#1": 252,
+    "QU0231#1": 30
+  },
+  "top10": [
+    {
+      "ficha": "QU0257#1",
+      "procedencia": "Atarco",
+      "p_rojas": 0.001998001998001998,
+      "p_murra": 0.17782217782217782,
+      "pasa_v2": true
+    },
+    {
+      "ficha": "QU0392#1",
+      "procedencia": "Ica Valley, near Callango",
+      "p_rojas": 0.002997002997002997,
+      "p_murra": 0.003996003996003996,
+      "pasa_v2": true
+    },
+    {
+      "ficha": "QU0148#1",
+      "procedencia": "Nazca",
+      "p_rojas": 0.005994005994005994,
+      "p_murra": 0.37162837162837165,
+      "pasa_v2": true
+    },
+    {
+      "ficha": "QU0100#1",
+      "procedencia": "Peru",
+      "p_rojas": 0.006993006993006993,
+      "p_murra": 0.5324675324675324,
+      "pasa_v2": true
+    },
+    {
+      "ficha": "QU0169#1",
+      "procedencia": "",
+      "p_rojas": 0.008991008991008992,
+      "p_murra": 0.46553446553446554,
+      "pasa_v2": false
+    },
+    {
+      "ficha": "QU0124#1",
+      "procedencia": "Between Ica and Pisco",
+      "p_rojas": 0.011988011988011988,
+      "p_murra": 0.5764235764235764,
+      "pasa_v2": true
+    },
+    {
+      "ficha": "QU0143#1",
+      "procedencia": "Pachacamac",
+      "p_rojas": 0.011988011988011988,
+      "p_murra": 0.5944055944055944,
+      "pasa_v2": false
+    },
+    {
+      "ficha": "QU0088#1",
+      "procedencia": "Hacienda Copara, Nazca",
+      "p_rojas": 0.025974025974025976,
+      "p_murra": 0.8361638361638362,
+      "pasa_v2": false
+    },
+    {
+      "ficha": "QU0568#1",
+      "procedencia": "",
+      "p_rojas": 0.025974025974025976,
+      "p_murra": 0.21178821178821178,
+      "pasa_v2": false
+    },
+    {
+      "ficha": "QU0145#1",
+      "procedencia": "Marquez",
+      "p_rojas": 0.027972027972027972,
+      "p_murra": 0.008991008991008992,
+      "pasa_v2": false
+    }
+  ]
+}

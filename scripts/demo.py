@@ -159,6 +159,7 @@ def main():
     x8, x2, x1, x9 = rj("x8_resultados/resumen.json"), rj("x2_resultados/resumen.json"), \
         rj("x1_resultados/resumen.json"), rj("x9_resultados/resumen.json")
     x11, e3b = rj("x11_resultados/resumen.json"), rj("e3b_resultados/resumen.json")
+    e6, e6b = rj("e6_resultados/resumen.json"), rj("e6b_resultados/resumen.json")
     x10 = {r["ficha"]: r for r in csv.DictReader(open(ex / "x10_resultados" / "distancias.csv")) if r["fuente"] == "E4b"}
     x6 = (ex / "x6_verificar_completo.txt").read_text().strip().splitlines()[-1]
     e4b.sort(key=lambda r: float(r["p_ficha_grupos"]))
@@ -179,6 +180,8 @@ def main():
         ["Valores (X10)", f"A / B = {d231['A']} / {d231['B']} frente a Rojas 2000 / 1880 (distancia {d231['d_Rojas']}) "
                           f"y Murra 2030 / 1720 ({d231['d_Murra']})"],
         ["Vecinos globales (E3b)", f"puesto {pos231} de {e3b['fichas']} entre los más parecidos a QU1001"],
+        ["Alineamiento de secuencias (E6)", f"puesto {e6['c_embudo']['puestos']['QU0231#1']} de {e6['fichas']} "
+                                            "(Smith-Waterman con valor, posición y color)"],
         ["Composición", f"razón de largo de mitades {q231['razon_largo']} (Huánuco 2.5), similitud {q231['similitud']}"],
     ]
 
@@ -224,6 +227,14 @@ def main():
         ["E3b", "¿Vecinos de QU1001 coinciden con la firma?",
          f"vecindario real p = {e3b['a_vecindario']['p']}; coincidencia top 30 p = {e3b['b_coincidencia_top30']['e4b']['p']}",
          "No corrobora; excepción QU0231"],
+        ["E6", "¿Un alineamiento de secuencias (bioinformática) elige los mismos?",
+         f"top 30: {e6['b_top30']['e4b']['k']} del embudo frente a {e6['b_top30']['e4b']['esperado']} "
+         f"(p = {e6['b_top30']['e4b']['p']}); control QU1001 p = {e6['control_rojas_como_ficha']['p']:.3f}",
+         "Corrobora: método independiente coincide"],
+        ["E6b", "¿Exceso global del alineamiento con nulo de grupos?",
+         f"{e6b['exceso']['rojas']['p_le_005']} frente a {e6b['exceso']['rojas']['esperado']} "
+         f"(p = {e6b['exceso']['rojas']['p']}); coincidencia p = {e6b['top30_e4b']['p']}",
+         "Sin exceso global; la coincidencia se mantiene"],
         ["X12", "¿Por qué los 5? (Shapley)", "principal: sumas parecidas en 4 de 5; orden en QU0392",
          "Los elige el balance de sumas"],
         ["X6", "¿Se reproduce todo?", x6, "Reproducible"],
@@ -282,7 +293,7 @@ Ninguno sobrevive a la corrección por comparaciones múltiples (BH): son candid
 <details><summary>6.º, fuera por una permutación de diferencia</summary>{sexto_html}</details>
 
 <h2>7. QU0231 (Leymebamba): el candidato más sólido</h2>
-<p>Es el único con tres señales independientes.</p>
+<p>Es el único con cuatro señales independientes.</p>
 {tabla(filas_231, ["Señal", "Valor"])}
 
 <h2>7b. ¿Por qué se eligieron estos 5? (valores de Shapley sobre la regla)</h2>
@@ -306,7 +317,8 @@ con sus mismos grupos. "Mitades distintas" casi no aporta evidencia: es el filtr
 <li>La forma estricta de Huánuco <b>no aparece</b> en el corpus (0 de 398).</li>
 <li>La forma flexible aparece más que por azar, pero el exceso se explica por <b>grupos paralelos</b> (copias, doble control).</li>
 <li>Con mitades distintas y un nulo que conserva los grupos, el exceso desaparece (p global {e5g['p_global']:.2f}).</li>
-<li>Los 5 del embudo son los mejores candidatos con evidencia; <b>QU0231</b> es el más sólido.</li>
+<li>Un segundo método independiente (alineamiento de secuencias, E6) coincide con el embudo más que por azar.</li>
+<li>Los 5 del embudo son los mejores candidatos con evidencia; <b>QU0231</b> es el más sólido (cuatro señales).</li>
 </ul>
 </body></html>"""
     SALIDA.write_text(page)

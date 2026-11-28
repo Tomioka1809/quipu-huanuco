@@ -177,7 +177,7 @@
       "lane": "robustez",
       "col": 4,
       "type": "security",
-      "label": "X8 · X2 · X1′ · X9",
+      "label": "X8 · X2 · X1′ · X9 · E6",
       "sublabel": "los 5 resisten",
       "tag": "no Inkawasi · no sumas"
     },
@@ -187,8 +187,8 @@
       "col": 5,
       "type": "frontend",
       "label": "QU0231 Leymebamba",
-      "sublabel": "3 señales",
-      "tag": "X10 · E3b puesto 9"
+      "sublabel": "4 señales",
+      "tag": "X10 · E3b · E6"
     },
     {
       "id": "x6",
@@ -352,7 +352,8 @@
         "X2: totales = suma 0 de 33 · X1′: catalogador p = 0.18",
         "X9: sin cada sitio, v2 p = 0.0001 · X11: sin seriación",
         "E3b: vecindario real p = 0.001, no coincide; QU0231 9.º de 159",
-        "X12 (Shapley sobre la regla): sumas parecidas pesa más en 4 de 5"
+        "X12 (Shapley sobre la regla): sumas parecidas pesa más en 4 de 5",
+        "E6 alineamiento Smith-Waterman: coincide con el embudo (p = 0.023); QU0231 14.º"
       ]
     },
     {
@@ -361,7 +362,7 @@
       "items": [
         "La forma estricta de Huánuco no aparece en el corpus",
         "El exceso flexible se explica por grupos paralelos (copias)",
-        "5 candidatos con evidencia para un arqueólogo; QU0231 el más sólido"
+        "5 candidatos con evidencia para un arqueólogo; QU0231 el más sólido (4 señales)"
       ]
     }
   ]

@@ -187,3 +187,20 @@ Pre-registro en el commit dba3855.
 el orden decreciente. "Mitades distintas" casi no aporta evidencia. Control: el p con los 4 criterios reproduce
 de cerca el p del embudo.
 **Qué decidí:** agregarlo a la demo (sección 7b) y a RESULTADOS §7. La lista no cambia.
+
+## 2026-11-28 ~10:45 · E6 y E6b: alineamiento de secuencias (bioinformática)
+
+**Qué pasó:** el equipo propuso Needleman-Wunsch con valor, posición y color (variables recomendadas por Rojas).
+Se implementó Smith-Waterman (local, porque QU1001 sería un tramo de quipus más largos), con valor en rango
+percentil (sin escala), frontera de grupo como símbolo y p por ficha como en BLAST. Pre-registro en 091b6b5.
+**Resultado:**
+- El control pasa (QU1001, p = 0.001).
+- **Corrobora** según el criterio pre-registrado: 8 de la lista del embudo en el top 30, frente a 3.8 esperados (p = 0.023).
+- QU0231 queda 14.º de 398.
+- El exceso global con el nulo de cuerdas (75 frente a 19.9) desaparece con el nulo de grupos (E6b, declarado después de ver E6): 15 frente a 19.9, p = 0.90. La coincidencia con el embudo se mantiene.
+
+**Qué decidí:**
+- QU0231 pasa a tener cuatro señales.
+- El alineamiento se presenta como segundo método independiente que coincide con el embudo.
+- La conclusión global (no hay exceso más allá de la composición de los grupos) se refuerza.
+- No se usó k-means: E3 y E3b ya cubren "vecinos" y la literatura advierte contra el clustering en este corpus.

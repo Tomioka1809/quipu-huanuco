@@ -1,0 +1,249 @@
+{
+  "control_rojas_como_ficha": {
+    "score": 43.0,
+    "p": 0.000999000999000999,
+    "pasa": true
+  },
+  "autopuntaje": {
+    "rojas": 43.0,
+    "murra": 30.0
+  },
+  "fichas": 398,
+  "a_exceso": {
+    "rojas": {
+      "p_le_005": 75,
+      "esperado": 19.9,
+      "p_binomial": 0.0
+    },
+    "murra": {
+      "p_le_005": 45,
+      "esperado": 19.9,
+      "p_binomial": 0.0
+    }
+  },
+  "b_top30": {
+    "e4b": {
+      "k": 8,
+      "K": 50,
+      "esperado": 3.77,
+      "p": 0.0232
+    },
+    "v2": {
+      "k": 11,
+      "K": 89,
+      "esperado": 6.71,
+      "p": 0.0469
+    }
+  },
+  "c_embudo": {
+    "puestos": {
+      "QU0485#1": 195,
+      "QU0392#1": 64,
+      "QU0431#1": 107,
+      "QU0501#1": 245,
+      "QU0231#1": 14
+    },
+    "percentil_medio": 0.313,
+    "p": 0.0706
+  },
+  "q_min": 0.0663,
+  "spearman_rojas_murra": 0.422,
+  "corrobora": true,
+  "top15": [
+    {
+      "ficha": "QU0100#1",
+      "procedencia": "Peru",
+      "n_cuerdas": 56,
+      "score_rojas": 13.491,
+      "pct_rojas": 31.4,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 4.313,
+      "pct_murra": 14.4,
+      "p_murra": 0.8901098901098901,
+      "pasa_v2": true,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0257#1",
+      "procedencia": "Atarco",
+      "n_cuerdas": 35,
+      "score_rojas": 11.63,
+      "pct_rojas": 27.0,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 5.813,
+      "pct_murra": 19.4,
+      "p_murra": 0.1028971028971029,
+      "pasa_v2": true,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0148#1",
+      "procedencia": "Nazca",
+      "n_cuerdas": 181,
+      "score_rojas": 11.238,
+      "pct_rojas": 26.1,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 6.819,
+      "pct_murra": 22.7,
+      "p_murra": 0.2777222777222777,
+      "pasa_v2": true,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0140#1",
+      "procedencia": "Nazca",
+      "n_cuerdas": 269,
+      "score_rojas": 8.586,
+      "pct_rojas": 20.0,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 5.946,
+      "pct_murra": 19.8,
+      "p_murra": 0.07392607392607392,
+      "pasa_v2": false,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0575#1",
+      "procedencia": "",
+      "n_cuerdas": 85,
+      "score_rojas": 5.878,
+      "pct_rojas": 13.7,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 7.014,
+      "pct_murra": 23.4,
+      "p_murra": 0.013986013986013986,
+      "pasa_v2": false,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0453#1",
+      "procedencia": "Ica/Pisco",
+      "n_cuerdas": 864,
+      "score_rojas": 4.844,
+      "pct_rojas": 11.3,
+      "p_rojas": 0.000999000999000999,
+      "score_murra": 6.133,
+      "pct_murra": 20.4,
+      "p_murra": 0.017982017982017984,
+      "pasa_v2": false,
+      "q_rojas": 0.0663
+    },
+    {
+      "ficha": "QU0124#1",
+      "procedencia": "Between Ica and Pisco",
+      "n_cuerdas": 163,
+      "score_rojas": 11.755,
+      "pct_rojas": 27.3,
+      "p_rojas": 0.001998001998001998,
+      "score_murra": 7.604,
+      "pct_murra": 25.3,
+      "p_murra": 0.04095904095904096,
+      "pasa_v2": true,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0178#1",
+      "procedencia": "Ica",
+      "n_cuerdas": 222,
+      "score_rojas": 6.419,
+      "pct_rojas": 14.9,
+      "p_rojas": 0.001998001998001998,
+      "score_murra": 4.919,
+      "pct_murra": 16.4,
+      "p_murra": 0.12987012987012986,
+      "pasa_v2": false,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0211#1",
+      "procedencia": "",
+      "n_cuerdas": 73,
+      "score_rojas": 7.365,
+      "pct_rojas": 17.1,
+      "p_rojas": 0.002997002997002997,
+      "score_murra": 6.258,
+      "pct_murra": 20.9,
+      "p_murra": 0.18281718281718282,
+      "pasa_v2": true,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0125#1",
+      "procedencia": "Between Ica and Pisco",
+      "n_cuerdas": 339,
+      "score_rojas": 5.268,
+      "pct_rojas": 12.3,
+      "p_rojas": 0.002997002997002997,
+      "score_murra": 6.215,
+      "pct_murra": 20.7,
+      "p_murra": 0.01898101898101898,
+      "pasa_v2": false,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0416#1",
+      "procedencia": "Peru, Fundort: Pachacmac",
+      "n_cuerdas": 99,
+      "score_rojas": 9.928,
+      "pct_rojas": 23.1,
+      "p_rojas": 0.003996003996003996,
+      "score_murra": 5.188,
+      "pct_murra": 17.3,
+      "p_murra": 0.8281718281718282,
+      "pasa_v2": false,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0115#1",
+      "procedencia": "Pachacamac",
+      "n_cuerdas": 21,
+      "score_rojas": 9.47,
+      "pct_rojas": 22.0,
+      "p_rojas": 0.003996003996003996,
+      "score_murra": 4.24,
+      "pct_murra": 14.1,
+      "p_murra": 0.3726273726273726,
+      "pasa_v2": true,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0333#1",
+      "procedencia": "Nazca",
+      "n_cuerdas": 332,
+      "score_rojas": 9.462,
+      "pct_rojas": 22.0,
+      "p_rojas": 0.003996003996003996,
+      "score_murra": 6.373,
+      "pct_murra": 21.2,
+      "p_murra": 0.6593406593406593,
+      "pasa_v2": false,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0231#1",
+      "procedencia": "Leymebamba",
+      "n_cuerdas": 72,
+      "score_rojas": 7.667,
+      "pct_rojas": 17.8,
+      "p_rojas": 0.003996003996003996,
+      "score_murra": 6.658,
+      "pct_murra": 22.2,
+      "p_murra": 0.17382617382617382,
+      "pasa_v2": true,
+      "q_rojas": 0.0904
+    },
+    {
+      "ficha": "QU0271#1",
+      "procedencia": "",
+      "n_cuerdas": 238,
+      "score_rojas": 7.283,
+      "pct_rojas": 16.9,
+      "p_rojas": 0.003996003996003996,
+      "score_murra": 6.238,
+      "pct_murra": 20.8,
+      "p_murra": 0.15484515484515485,
+      "pasa_v2": false,
+      "q_rojas": 0.0904
+    }
+  ]
+}
