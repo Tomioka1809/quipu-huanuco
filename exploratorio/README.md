@@ -366,3 +366,15 @@ equipo una propuesta pública reporta que "la coincidencia solo existe sin magni
   frente al 5 % esperado, y qué pasa con cada uno de los cinco de la respuesta.
 - *Lectura:* es sensibilidad, no cambia la lista. Si los candidatos con magnitud del modelo siguen con p ≤ 0.05, el
   parecido no depende de ignorar la escala.
+
+## Ronda 9 (28-nov ~18:15): ataques de una propuesta pública
+
+**X26 · ¿Nuestros candidatos resisten los ataques de una propuesta pública?** (pre-registro; idea y definiciones de su repo
+`propuesta_publica`, `results/matriz_robustez.md`, citado). De sus 8 ataques ya tenemos 5 (mezcla por
+grupos, BH, p_esp con 179 permutaciones, pesos, y el color no entra a nuestro puntaje). Corremos los dos que faltan,
+con nuestro detector integrado (X23, 500 permutaciones):
+- **Al revés:** el registro leído en el otro sentido (cuerdas y grupos invertidos). Pasa si p ≤ 0.05.
+- **Corridas:** nulo que mueve juntas las cuerdas contiguas de igual valor (con los límites de grupo fijos). Pasa si
+  p ≤ 0.05.
+- *Fichas:* nuestro top 5, QU0054, QU0100 y QU0244; y sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) en
+  nuestro detector, como contraste. Descriptivo: no cambia la lista.
