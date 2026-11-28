@@ -4,7 +4,7 @@
 representan el género del modelo etnohistórico y qué evidencias sustentan su selección?
 Secundarias: nivel 1 (quipus compatibles) y nivel 3 (no es coincidencia).
 
-> Estado: en desarrollo. Firma v1 escrita, controles en curso. **El corpus todavía no se ha evaluado.**
+> Estado: firma v1 **congelada** (tag `firma-v1`). El corpus se evalúa después del tag.
 
 ## Idea
 

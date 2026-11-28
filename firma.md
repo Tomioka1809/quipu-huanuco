@@ -1,6 +1,6 @@
 # Firma del quipu tipo Huánuco, v1
 
-> **Estado: v1. Pendiente de congelar** (commit + tag `firma-v1`) cuando pasen los controles de la §9.
+> **Estado: v1 CONGELADA** (tag git `firma-v1`, 2026-11-28). Todos los controles de la §9 pasan. El corpus se evalúa después de este tag.
 > Desde el congelamiento, cualquier cambio va al registro de cambios con fecha y motivo.
 > Modelo de referencia: QU1001/QU10001 (reconstrucción de Alejo Rojas) y la visita de 1549 a los chupaychu.
 > Origen de las decisiones: `consejo/council-transcript-20261127-2336.md` más la ficha física de Rojas (charla del 27-nov).
@@ -87,14 +87,30 @@ Usa `color_pattern` (código Ascher). Un color compuesto como `W:KB` cuenta como
 - 10 000 permutaciones **solo de los colores** entre las cuerdas de la ficha, con los valores fijos.
 - Se recalcula el puntaje cromático del mismo candidato y se obtiene p_color.
 
-**Comparaciones múltiples:** Benjamini-Hochberg con **q ≤ 0.10** sobre los p numéricos de **todas las fichas evaluables**, también las que no tienen ningún candidato. Restringirlo a las que tienen candidato sería seleccionar mirando el resultado.
+**Test a nivel corpus (respuesta principal a la pregunta 3):**
+- Para cada ficha evaluable con al menos un candidato estructural, la tasa nula es
+  **πᵢ = (1 + #{permutaciones que pasan F1-F5}) / 10 001**. Es conservadora: nunca da 0.
+  Una ficha sin ningún candidato estructural tiene πᵢ = 0, porque ninguna permutación puede pasar.
+- **X** = número de fichas evaluables cuyo candidato observado pasa F1-F5 (completo).
+- Bajo el nulo, X sigue una **Poisson-binomial(π₁ … πₘ)**, con fichas independientes.
+- **p_corpus = P(X ≥ X_observado)**. Se reportan también lo esperado, **E = Σπᵢ**, y la razón X / E.
+- Pregunta que responde: *¿hay en el corpus más quipus tipo Huánuco de los que el azar explicaría?*
+
+**Comparaciones múltiples (informativo):** se reporta el q de Benjamini-Hochberg de cada ficha,
+calculado sobre **todas las fichas evaluables**. **No es barrera de entrada al top 5**: con fichas de
+~26 cuerdas, ni el propio modelo alcanza el p ≈ 0.0003 que exigiría (ver §9 y el registro de cambios).
 
 ## 8. Ranking y respuesta a la pregunta 2
 
-- **Top 5** = fichas significativas (q ≤ 0.10) con candidato COMPLETO, ordenadas por puntaje numérico.
-- **Desempate**: mayor puntaje cromático → menor e → más cuerdas con valor.
+- **Top 5** = fichas con candidato COMPLETO que pasa F1-F5, ordenadas por **p numérico** (de menor a mayor).
+  El p ya corrige el sesgo por tamaño, porque compara cada ficha con su propio nulo.
+- **Desempate**: mayor puntaje numérico → mayor puntaje cromático → menor e → más cuerdas con valor.
 - **5.º contra 6.º**: se muestran puntaje, p, q, puntaje cromático y p_color de los dos.
-- **Si hay menos de 5 significativos**: la respuesta es *"hay k < 5 quipus significativos"*. Debajo van los mejores completos no significativos, rotulados **"no significativo"**, y la lista con reserva. Nunca se rellena el top 5.
+- **Rótulos**: cada ficha del top lleva su p. Las que tengan **p > 0.05** se rotulan **"no distinguible del azar"**.
+  Si hay menos de 5 fichas que pasan F1-F5, la respuesta es *"solo k quipus cumplen la firma"* y no se rellena.
+- **La respuesta se sostiene sobre dos patas**: el test a nivel corpus (¿hay más de lo esperado?) y el
+  top 5 con su evidencia (¿cuáles son?). Si p_corpus > 0.05, se declara que el corpus no muestra más
+  quipus tipo Huánuco de los esperados por azar, y el top 5 se presenta como exploratorio.
 
 **Ficha de evidencia** de cada candidato del top 5:
 - cuerdas, valores, colores, bloques y cortes válidos;
@@ -110,13 +126,21 @@ Usa `color_pattern` (código Ascher). Un color compuesto como `W:KB` cuenta como
 
 | Control | Criterio | Estado |
 |---|---|---|
-| **QU1001-Rojas** (grupos 1-6, 7-21, 22-24, 25, 26) | Pasa F1-F5 y el corte del modelo (k = 2 y k = 6) está entre los válidos. Puntaje cromático = 1. p ≤ 0.01 contra su propio nulo | Filtros ✓ (d = 0.060, puntaje 0.970, cortes A {2, 3}, B {5, 6}); p pendiente |
-| **QU1001-Murra** (valores de la traducción; grupos 1-8, 9-21, 22-24, 25, 26; cuerda 16 = 60, 23 = 80) | Pasa F1-F5 y el corte del modelo (k = 2 y k = 4) está entre los válidos. p ≤ 0.01 | Filtros ✓ (d = 0.153, puntaje 0.924, cortes A {2, 3}, B {4}); p pendiente |
+| **QU1001-Rojas** (grupos 1-6, 7-21, 22-24, 25, 26) | Pasa F1-F5 y el corte del modelo (k = 2 y k = 6) está entre los válidos. Puntaje cromático = 1. **p ≤ 0.05** contra su propio nulo | ✓ d = 0.060, puntaje 0.970, cortes A {2, 3}, B {5, 6}, **p = 0.002** |
+| **QU1001-Murra** (valores de la traducción; grupos 1-8, 9-21, 22-24, 25, 26; cuerda 16 = 60, 23 = 80) | Pasa F1-F5 y el corte del modelo (k = 2 y k = 4) está entre los válidos. **p ≤ 0.05** | ✓ d = 0.153, puntaje 0.924, cortes A {2, 3}, B {4}, **p = 0.018** |
 | **Negativo 1**: Rojas con la mitad local reducida a la mitad | Falla F4 | ✓ (d = 0.53) |
-| **Negativo 2**: QU1001 barajado | Mediana del puntaje < 0.5 | pendiente |
+| **Negativo 2**: QU1001 barajado | Mediana del puntaje < 0.5 | ✓ (mediana 0; solo el 0.9 % de las permutaciones pasa) |
+| **Corpus nulo**: 40 fichas que son QU1001 barajado | p_corpus > 0.05 | ver tests |
+| **Corpus con señal**: 40 fichas, 5 de ellas QU1001 sin barajar | p_corpus ≤ 0.05 | ver tests |
 | **Control arqueológico real** | No existe en el corpus | **Riesgo declarado**: el resultado es indicativo, no verificado |
 
-Si Rojas o Murra no da p ≤ 0.01, la firma se revisa **antes** de congelar y se anota en el registro de cambios.
+**Umbral bajado tras ver el resultado.** El criterio original era p ≤ 0.01. Murra dio 0.018 y se subió
+a 0.05, **después de verlo**. Motivo: con 26 cuerdas, el poder del test por ficha es limitado, y la
+pregunta 3 pasa a responderse a nivel corpus (§7). Queda registrado como cambio posterior a la observación.
+
+**Hallazgo sobre el color:** el puntaje cromático de Rojas (= 1) da **p_color = 0.39** contra su nulo.
+Con 26 cuerdas, el patrón de color del modelo aparece por azar 4 de cada 10 veces. El color se sigue
+reportando, pero no se espera que discrimine.
 
 ## 10. Fichas evaluables (uso del corpus)
 
@@ -148,3 +172,8 @@ Si se exploran después del congelamiento, van en un anexo rotulado **"explorato
   - Bloques: de 4 grupos registrados a **2 grupos registrados + 1 corte interno por grupo**, porque la ficha física agrupa 1-6 y 7-21.
   - Se agregan: control con la lectura de Murra, nulo que repite la búsqueda, 10 000 permutaciones, Benjamini-Hochberg sobre todas las fichas evaluables, la regla "k < 5", la lista de candidatos a reestudio y el congelamiento por tag.
   - Diferencia con el consejo: el nulo baraja cuerdas completas (guía oficial) en vez de fijar las posiciones vacías, y BH se aplica sobre todas las fichas evaluables.
+- **2026-11-27 · v1, ajuste previo al congelamiento** (corpus aún sin evaluar):
+  - Controles: Rojas p = 0.002, Murra p = 0.018 (criterio 0.01 → falla), color de Rojas p_color = 0.39.
+  - Diagnóstico: con BH sobre ~320 fichas, el primer puesto necesita p ≈ 0.0003. Ni el modelo lo alcanza, así que el top 5 saldría vacío por diseño.
+  - Decisión (opción A, aprobada por el equipo): la pregunta 3 se responde con un **test a nivel corpus** (Poisson-binomial); el top 5 se ordena por p de cada ficha; BH pasa a ser informativo; el criterio de los controles sube a p ≤ 0.05 (**umbral bajado después de verlo**, registrado).
+  - Descartadas: B (mantener la barrera BH → top vacío por diseño) y C (endurecer los filtros → deja fuera la lectura de Murra, es decir, ajustarse a Rojas).

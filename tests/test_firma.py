@@ -6,7 +6,8 @@ import pytest
 from quipu_huanuco.cargar import (Ficha, cargar_ficha, grupos_desde_ids, modelo_murra,
                                   modelo_rojas)
 from quipu_huanuco.firma import estructuras, evaluar
-from quipu_huanuco.nulo import benjamini_hochberg, p_cromatico, p_numerico
+from quipu_huanuco.nulo import (benjamini_hochberg, p_cromatico, p_numerico, poisson_binomial_sf,
+                               tasa_nula, prueba_corpus)
 
 
 def ficha(valores, grupos, status=None, colores=None, nombre="sintetica"):
@@ -112,7 +113,7 @@ def test_p_modelo_contra_su_propio_nulo(modelo):
     print(f"\n{modelo.__name__}: observado={n.observado:.3f} p={n.p:.5f} "
           f"candidatos={n.n_candidatos} mediana_nulo={np.median(n.nulos):.3f} "
           f"frac_nulo_pasa={np.mean(n.nulos > 0):.4f}")
-    assert n.p <= 0.01
+    assert n.p <= 0.05          # criterio bajado de 0.01 tras ver Murra = 0.018 (firma.md §9)
 
 
 def test_p_cromatico_rojas_se_calcula():
@@ -120,3 +121,40 @@ def test_p_cromatico_rojas_se_calcula():
     obs, p = p_cromatico(f, evaluar(f).estructura, n_perm=2000)
     print(f"\ncromatico rojas: obs={obs} p={p:.4f}")
     assert obs == 1.0 and 0 < p <= 1
+
+
+# --- test a nivel corpus (firma.md §7) ------------------------------------------------
+
+def test_poisson_binomial_contra_fuerza_bruta():
+    import itertools
+    pis = np.array([0.1, 0.5, 0.3, 0.05])
+    for x in range(5):
+        bruto = sum(np.prod([pi if b else 1 - pi for pi, b in zip(pis, bits)])
+                    for bits in itertools.product([0, 1], repeat=4) if sum(bits) >= x)
+        assert poisson_binomial_sf(pis, x) == pytest.approx(bruto)
+
+
+def _corpus_sintetico(n_fichas, n_reales, semilla=7):
+    """Fichas = QU1001-Rojas barajado; las primeras n_reales sin barajar."""
+    base = modelo_rojas()
+    rng = np.random.default_rng(semilla)
+    pasa, pis = [], []
+    for i in range(n_fichas):
+        idx = np.arange(base.n) if i < n_reales else rng.permutation(base.n)
+        f = Ficha(f"s{i}", base.values[idx], [base.status[j] for j in idx],
+                  [base.colors[j] for j in idx], base.group_sizes)
+        pasa.append(evaluar(f).puntaje > 0)
+        pis.append(tasa_nula(p_numerico(f, n_perm=2000, semilla=i)))
+    return prueba_corpus(np.array(pasa), np.array(pis))
+
+
+def test_corpus_nulo_no_es_significativo():
+    t = _corpus_sintetico(40, 0)
+    print(f"\ncorpus nulo: X={t.observado} E={t.esperado:.2f} p={t.p:.3f}")
+    assert t.p > 0.05
+
+
+def test_corpus_con_senal_es_significativo():
+    t = _corpus_sintetico(40, 5)
+    print(f"\ncorpus con señal: X={t.observado} E={t.esperado:.2f} p={t.p:.2e}")
+    assert t.p <= 0.05

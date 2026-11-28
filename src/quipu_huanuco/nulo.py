@@ -56,6 +56,37 @@ def p_cromatico(f: Ficha, est: Estructura, n_perm: int = N_PERM,
     return obs, (1 + ge) / (n_perm + 1)
 
 
+def tasa_nula(n: Nulo) -> float:
+    """πᵢ (§7): fracción conservadora de permutaciones que pasan F1-F5. 0 si no hay candidatos."""
+    if n.n_candidatos == 0:
+        return 0.0
+    return (1 + int(np.sum(n.nulos > 0))) / (len(n.nulos) + 1)
+
+
+def poisson_binomial_sf(pis: np.ndarray, x: int) -> float:
+    """P(X ≥ x) para X = suma de Bernoulli(πᵢ) independientes (programación dinámica exacta)."""
+    dist = np.zeros(len(pis) + 1)
+    dist[0] = 1.0
+    for k, pi in enumerate(pis, start=1):
+        dist[1:k + 1] = dist[1:k + 1] * (1 - pi) + dist[0:k] * pi
+        dist[0] *= 1 - pi
+    return float(dist[x:].sum())
+
+
+@dataclass
+class PruebaCorpus:
+    m: int              # fichas evaluables
+    observado: int      # X: fichas que pasan
+    esperado: float     # E = Σπᵢ
+    p: float            # P(X ≥ observado)
+
+
+def prueba_corpus(pasa: np.ndarray, pis: np.ndarray) -> PruebaCorpus:
+    """Test a nivel corpus (§7): ¿pasan más fichas de las que el azar explicaría?"""
+    x = int(np.sum(pasa))
+    return PruebaCorpus(len(pis), x, float(np.sum(pis)), poisson_binomial_sf(np.asarray(pis), x))
+
+
 def benjamini_hochberg(p: np.ndarray) -> np.ndarray:
     """Valores q de Benjamini-Hochberg."""
     p = np.asarray(p, dtype=float)
