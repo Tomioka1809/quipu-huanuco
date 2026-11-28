@@ -387,3 +387,18 @@ vacíos. Se repite el detector integrado (X23, 1000 permutaciones, mismas semill
 vacíos de verdad (sin estado `available` ni `no_knots`) siguen siendo faltantes. Se informa el exceso a nivel corpus,
 el nuevo top 5 con la regla de X23 y qué pasa con el top 5 actual. Es sensibilidad: la respuesta solo cambiaría si el
 equipo lo decide, porque las bases dicen "vacío ≠ 0".
+
+## Ronda 11 (28-nov ~19:00): "sin nudos = 0" como lectura oficial
+
+**Decisión del equipo** (no de un resultado): el especialista confirmó que una cuerda sin nudos vale 0 y las bases
+dicen que no hay datos faltantes. Desde aquí la lectura oficial es la de X27: `no_knots` = 0. Las 96 cuerdas con
+`invalid_contribution` u `omitted_knots` siguen como faltantes (sus nudos no permiten leer el valor). Lo declaramos
+porque la decisión se tomó después de ver X27.
+
+**X28 · Validación y evidencia con esa lectura** (pre-registro, antes de correr). Se repite la validación de X23 con la
+misma regla, los mismos 60 huéspedes y las mismas semillas, ahora con `no_knots` = 0 (huéspedes y modelos). La lista
+oficial es el top 5 de X27 por la regla de X23 (p, desempate por forma). Para cada uno de los 6 primeros y para los
+cinco de la lista anterior se informa: lente, p, q de Benjamini-Hochberg, especificidad (puesto del orden real entre
+los 180 reordenamientos de las seis sumas), color relativo (X22), cuerdas rotas del candidato (Large) y cuántas veces
+aparece en el quipu la secuencia de tamaños de grupo del candidato (regla de una propuesta pública: "aparece una sola vez"). La lista
+no cambia por estos resultados: son la evidencia a favor y en contra.
