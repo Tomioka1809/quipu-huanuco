@@ -68,7 +68,7 @@ def main():
         controles[nombre] = round(float(puntaje(f.values, f.group_sizes)[0]), 4)
     print("controles", controles)
 
-    meta = {x["ficha"]: x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv"))}
+    meta = {x["ficha"]: x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv", encoding="utf-8"))}
     ev = [x for x in meta.values() if x["evaluable"] == "True"]
     t0 = time.time()
     with ProcessPoolExecutor(a.procesos) as ex:
