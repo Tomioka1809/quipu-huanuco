@@ -140,3 +140,13 @@ No hacía falta desempate cualitativo, como se había dicho antes.
 - el precedente directo es Medrano y Urton 2018 (documento ↔ quipu);
 - un reanálisis de 2026 (arXiv 2610.38580) muestra que el tamaño y el catalogador generan estructura aparente que desaparece frente a un nulo.
 **Qué decidí:** proponer X1 (sesgo de catalogador) y X2 (totales = cuerdas suma) como los experimentos más útiles antes de la entrega. No se ejecutaron todavía.
+
+## 2026-11-28 ~03:30 · Descarga y lectura de antecedentes
+
+**Qué pasó:** se descargaron a `lecturas/antecedentes/` (fuera de git) 6 artículos y el repo `undeciphered`
+(3 estudios críticos sobre quipus). Resúmenes y patrones en `ANTECEDENTES.md`.
+**Hallazgos clave:**
+- Medrano y Urton usan un nulo uniforme sobre conteos (p = 0.045); con un nulo binomial da 0.24 [calculado]. El nulo decide el resultado.
+- El estudio 01 de `undeciphered` muestra que los clusters de Contreras son regímenes de transcripción. Riesgo análogo para nosotros: P5 (completitud) y P7 (dependencia de un sitio).
+- Urton y Chu: la fórmula de Inkawasi (número fijo) podría explicar los totales 10/10 y 20/20 de QU0485 y QU0501 (P15, X8).
+**Qué decidí:** priorizar X8, X2, X1′ y X9. No se ejecutó ninguno todavía.
