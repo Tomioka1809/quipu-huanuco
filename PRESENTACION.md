@@ -1,64 +1,74 @@
-# Guion del pitch (5 min) y de las láminas
+# Guion del pitch (5 min) y respuestas para las preguntas
 
-> Borrador generado durante el trabajo autónomo del 28-nov. Los números salen de `resultados/`,
-> `resultados_v2/` y `exploratorio/`. Revisar y adaptar con el equipo.
+> Láminas: [`slides/index.html`](slides/index.html) (flechas para avanzar) o [`slides/pitch.pdf`](slides/pitch.pdf).
+> Demo en vivo: `python scripts/demo_v3.py` y abrir `demo/v3.html`. Respuesta completa: [`RESPUESTA.md`](RESPUESTA.md).
+> Unos 30 segundos por lámina. Las frases en cursiva son para decir casi textuales.
 
-## Lámina 1 · Pregunta (20 s)
-- Pregunta 2: ¿qué 5 quipus del corpus representan mejor el género del modelo de Huánuco, y con qué evidencia?
-- Secundarias: 1 (compatibles) y 3 (no es coincidencia).
+## 1 · Portada (15 s)
+*"Nuestra pregunta es la 2: qué quipus del corpus se parecen más al de Huánuco, y con qué evidencia. Antes de buscar,
+construimos un método y lo probamos con quipus plantados."*
 
-## Lámina 2 · El modelo y qué tomamos de él (40 s)
-- Dibujo de QU1001 (demo, sección 1): dos mitades de tres categorías, estatal 2000 / local 1880, totales 500 / 500.
-- **Leímos la fuente:** la traducción de Murra del documento de 1549 da 620, no 800 → la reconstrucción es una interpretación.
-- Por eso la firma usa **forma, no valores**, y la validamos contra **dos lecturas** (Rojas y Murra).
-- Frase: *"Un quipu tipo Huánuco tiene dos grupos consecutivos, registrados por el arqueólogo, seguidos de dos cuerdas
-  sueltas casi iguales. Forman dos mitades de tres categorías, con sumas parecidas, y cada mitad decrece."*
+## 2 · La respuesta en una lámina (35 s)
+- Cinco candidatos: QU0271, QU0485, QU0155, **QU0501** y QU0411.
+- El detector encuentra el 93-100 % de los quipus tipo Huánuco que plantamos, con 1.7 % de falsas alarmas.
+- *"Y una respuesta honesta a la pregunta 3: en el corpus hay tantos candidatos como esperaríamos por azar. El género
+  de Huánuco es raro aquí, y como el método casi no se los pierde, ese negativo dice algo."*
 
-## Lámina 3 · Método: congelar antes de mirar (40 s)
-- Firma escrita y **congelada con un tag de git antes de abrir el corpus** (v1: `firma-v1`; v2: `firma-v2`).
-- Validación: modelo de Rojas p = 0.002, lectura de Murra p = 0.018, controles negativos que fallan como deben.
-- Test de permutaciones que **repite toda la búsqueda** (corrige el sesgo por tamaño y por haber buscado).
+## 3 · El modelo (30 s)
+- Un khipukamayuq chupaychu leyó este quipu en 1549: 4.000 casas, 26 cuerdas de servicios al Inka.
+- Rojas lo reconstruye en dos mitades de tres categorías: estatal 800 + 700 (total 500) y local 800 + 580 (total 500).
+- *"Rojas nos dijo: si encuentran el patrón de las seis categorías, tienen medio problema resuelto. Eso medimos."*
 
-## Lámina 4 · Resultado 1: la forma estricta no aparece (30 s)
-- **v1: 0 de 398 fichas evaluables.** Esperado por azar: 0.34.
-- Causa: solo 85 fichas tienen siquiera dos grupos sueltos de una cuerda contiguos (los "totales").
-- Las 2 fichas con una cuerda sin nudos no pasarían con ningún valor → sin candidatos a reestudio.
+## 4 · De la etnohistoria al método (40 s)
+- Medimos el **reparto**, no los números: el tributo se organizaba por unidades decimales de casas.
+- Descartamos mitades que son copia (en Inkawasi hay quipus pareados de doble control; en Huánuco las mitades son
+  distintas).
+- *"Ayer nos contaron que cada quipu registraba un evento, y que dos khipukamayuq se explicaban sus quipus diciendo
+  'tu blanco es mi marrón'. Por eso no comparamos colores absolutos: probamos el color relativo."*
 
-## Lámina 5 · Resultado 2: la forma flexible aparece, pero no es Huánuco (60 s)
-- v2 (grilla de 9 variantes, congelada después de ver la v1, búsqueda corregida): 89 fichas.
-  N2@0.10: 31 frente a 11.9 esperadas (p < 0.0001).
-- **Autocrítica 1:** 52 de 89 son grupos **paralelos**, como los quipus pareados de doble control de Inkawasi
-  (Urton y Chu). Incahuasi está sobrerrepresentada (48 % de sus fichas pasan; base 22 %).
-- **Autocrítica 2:** si exigimos mitades no paralelas (como en Huánuco) y usamos un nulo que conserva los grupos,
-  **el exceso desaparece** (p global 0.19).
-- Una segunda opinión independiente (similitud de rasgos) tampoco corrobora la firma (p = 0.86).
+## 5 · Método (30 s)
+- Dos lentes: el reparto de seis categorías y la forma de dos mitades que suman igual.
+- Desordenamos los grupos del propio quipu 1000 veces: p = qué tan seguido el azar produce algo igual o más parecido.
+- *"Cada regla está guardada en git antes de mirar el corpus. Si cambiamos algo después, lo declaramos."*
 
-## Lámina 6 · Respuesta a la pregunta 3 (30 s)
-- Lo que es **regular y no casual**: grupos consecutivos paralelos (registros repetidos o pareados).
-- Lo que **no** pudimos distinguir del azar: el arreglo específico de Huánuco más allá de la composición de los grupos.
-- "No forzamos los datos": definimos, congelamos, corrimos y reportamos aunque el resultado no nos favorezca.
+## 6 · ¿Funciona? (40 s)
+- Plantamos quipus tipo Huánuco en 60 quipus reales: perfil de Rojas, lectura de Murra y reparto alterado.
+- Cada lente ve mejor una cosa; el detector integrado mira con las dos y no pierde contra ninguna: 93-100 %.
+- Falsas alarmas: 1.7 %, una de cada 60.
+- *"La prueba del reparto alterado la diseñamos para criticar nuestro propio método de seis categorías. Por eso
+  integramos las dos lentes."*
 
-## Lámina 7 · Los 5 candidatos: el embudo (60 s)
-- Embudo dibujado: **398** fichas → **89** tienen la forma → **50** con mitades que no son copias → ordenadas por p
-  → **5**.
-- p, en una frase: *"de 1000 veces que desordenamos los grupos del propio quipu, cuántas quedan igual de
-  parecidas a Huánuco. Mientras más bajo, menos probable es que sea casualidad."*
-- Resultado: QU0485 Incahuasi (0.009), QU0392 Ica (0.042), QU0431 Pachacamac (0.043), QU0501 Incahuasi (0.049),
-  **QU0231 Leymebamba** (0.049). 6.º: QU0089 (0.050), por una permutación de diferencia.
-- Decirlo en voz alta: el filtro "mitades que no son copias" lo agregamos **después** de ver que la firma recuperaba
-  grupos paralelos.
-- Frase: *"Elegimos los 5 quipus que tienen la forma de Huánuco, cuyas mitades no son copias, y cuya forma es la
-  menos explicable por el azar."*
-- Robustez, en una línea:
-  - no son la fórmula de almacén de Inkawasi;
-  - sus totales no son cuerdas suma;
-  - el resultado no depende de un sitio ni de un catalogador;
-  - **QU0231 aparece también por valores y por vecinos globales.**
-- Destacado cualitativo: **QU0244 Leymebamba (UR015)**, con totales **500 / 500**, valores en centenas y anclaje
-  verso. La colección de la Laguna de los Cóndores incluye un censo de tributarios (UR6, Urton 2001).
-- Ninguno sobrevive a BH: son **candidatos para un arqueólogo**, con su ficha de evidencia, no hallazgos confirmados.
+## 7 · Los cinco candidatos (40 s)
+- Señalar la tabla: lente, p, lo que se parece, específico y cuerdas rotas.
+- *"No todos valen lo mismo. Tres tienen un reparto parecido, pero calzan igual con otros órdenes de las mismas sumas.
+  QU0485 tiene mitades iguales, pero la mitad de esas cuerdas están rotas."*
+- *"Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo, no hallazgos."*
 
-## Lámina 8 · Transparencia (20 s)
-- Repo con tags `firma-v1` y `firma-v2`, bitácora (incluido un bug que encontramos y corregimos),
-  consejo de 5 agentes, exploratorios rotulados y declaración de IA.
-- Preguntas abiertas para Rojas: agrupación física de 22-26; edición del documento (620 contra 800).
+## 8 · QU0501 de cerca (35 s)
+- Lo eligen las dos lentes; calza con el orden real de Huánuco mejor que con sus 179 reordenamientos; otro equipo
+  (una propuesta pública) lo pone 2.º con otro método; viene de Inkawasi, un centro administrativo inca.
+- Límite: 6 de sus 23 cuerdas están rotas.
+
+## 9 · Pregunta 3 (30 s)
+- Cuatro métodos, ninguno con más candidatos que el azar.
+- *"Si el género fuera común aquí, y registrado con grupos como los del modelo, lo habríamos visto."*
+- Color relativo: el modelo es distintivo; ningún candidato lo reproduce.
+
+## 10 · Cierre (20 s)
+- *"Un candidato fuerte, QU0501, para revisar con un arqueólogo. Y un método que cualquiera puede repetir con otro
+  modelo documental, por ejemplo con las transcripciones de Textos andinos."*
+
+---
+
+## Preguntas probables
+
+| Pregunta | Respuesta corta |
+|---|---|
+| ¿Por qué cambiaron de lista durante el día? | Cada lista salió de una regla escrita antes. El detector integrado se adoptó porque cumplió una regla de adopción pre-registrada (no perder contra la mejor lente, falsas alarmas ≤ 5 %). Está en `BITACORA.md` y en los commits. |
+| Si ninguno sobrevive a la corrección, ¿qué valor tienen? | Son los cinco cuyo parecido es menos explicable por azar con un método probado. Damos su evidencia a favor y en contra para que un arqueólogo decida. |
+| ¿Qué significa "específico"? | Probamos las 180 formas de reordenar las seis sumas de Huánuco. Si el quipu calza mejor con el orden real que con los otros, su parecido es de Huánuco y no una regularidad cualquiera. |
+| ¿Y el color? | El khipukamayuq usaba convenciones locales ("tu blanco es mi marrón"). No puntuamos colores absolutos; probamos qué bloques comparten color. El modelo es distintivo en eso (p = 0.0005), pero ningún candidato lo reproduce. |
+| ¿Y si el quipu se registró con otros grupos? | Es nuestro límite principal, medido por el compañero (A5): la recuperación cae. Tenemos una búsqueda sin grupos en una rama experimental para ese caso. |
+| ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
+| ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
+| ¿Por qué la lectura de Murra? | Porque la reconstrucción es una interpretación: validamos contra dos lecturas del documento de 1549. |
