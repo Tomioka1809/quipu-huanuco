@@ -169,3 +169,22 @@ enteros conservando su orden interno (las fronteras se mueven con ellos). 1000 p
 sensibilidad.
 | E6 | Control: QU1001 como ficha, **p = 0.001** (pasa). (a) Nulo de cuerdas: 75 fichas con p ≤ 0.05 frente a 19.9 (Murra: 45). (b) Top 30: **8 en E4b frente a 3.8 esperados, p = 0.023**; v2 11 frente a 6.7, p = 0.047. (c) Embudo: percentil medio 0.31, p = 0.07; **QU0231 14.º de 398**; QU0392 64.º. BH: q mínimo 0.066. Rojas frente a Murra: Spearman 0.42 | **Corrobora** según el criterio pre-registrado (b): el alineamiento con valor, posición y color tiende a elegir los mismos quipus que el embudo. El exceso global (a) es sospechoso, porque el nulo de cuerdas destruye el orden interno (ver E6b) | `e6_resultados/` |
 | E6b | Nulo de grupos: exceso global **15 frente a 19.9 (p = 0.90)**; Murra 12 frente a 19.9. Top 30: **8 en E4b frente a 3.8, p = 0.023** (igual que E6). Embudo: QU0392 **2.º**, QU0231 30.º | **El exceso global de E6 desaparece con el nulo de grupos**, igual que en E5. La coincidencia con la lista del embudo se mantiene | `e6b_resultados/` |
+
+**X13 · Inyección y recuperación (potencia del método)** (pre-registro, 28-nov ~11:00)
+- *Pregunta:* si hubiera quipus del género Huánuco en el corpus, ¿nuestro método los encontraría?
+- *Huéspedes:* 60 fichas evaluables elegidas al azar (semilla 20261128).
+- *Inyección:* se inserta, en una frontera de grupo al azar del huésped, un bloque sintético con la estructura del
+  modelo:
+  - lectura **Rojas**: grupos [6, 15, 3, 1, 1], con colores; o lectura **Murra**: [8, 13, 3, 1, 1], sin color;
+  - valores = valores de la lectura × escala k (log-uniforme en [0.05, 2]) × (1 + ε), con ε ~ U(−σ, σ) por
+    cuerda, redondeados a entero ≥ 0;
+  - σ ∈ {0, 0.10, 0.20, 0.30}.
+- *Detector 1 (embudo):* pasa alguna variante con mitades no paralelas y p con nulo de grupos ≤ 0.05
+  (puntajes de E5, min-p, 500 permutaciones).
+- *Detector 2 (E6):* p del alineamiento con referencia Rojas ≤ 0.05 (nulo de cuerdas, 500 permutaciones).
+- *Falsos positivos:* el mismo detector sobre los huéspedes sin inyección.
+- *Criterio de lectura (fijado antes):*
+  - con σ = 0.10 en la lectura Rojas, recuperación del embudo ≥ 80 % → el resultado negativo del corpus es
+    **informativo** ("si existieran, los veríamos");
+  - < 50 % → el resultado negativo es **no concluyente**;
+  - entre 50 y 80 % → potencia parcial.
