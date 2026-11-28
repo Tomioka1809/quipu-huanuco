@@ -1,0 +1,87 @@
+{
+  "con_candidato": 281,
+  "p_le_005": 12,
+  "esperado": 14.1,
+  "p_binomial": 0.7506906263882818,
+  "top6": [
+    {
+      "ficha": "QU0049#1",
+      "p": 0.006993006993006993,
+      "variante": "v3-forma",
+      "forma": 0.8866,
+      "procedencia": ""
+    },
+    {
+      "ficha": "QU0485#1",
+      "p": 0.007992007992007992,
+      "variante": "N2@0.10",
+      "forma": 0.89044,
+      "procedencia": "Incahuasi"
+    },
+    {
+      "ficha": "QU0491#1",
+      "p": 0.01098901098901099,
+      "variante": "N2@0.10",
+      "forma": 0.79973,
+      "procedencia": "Incahuasi"
+    },
+    {
+      "ficha": "QU0155#1",
+      "p": 0.011988011988011988,
+      "variante": "v3-forma",
+      "forma": 0.79955,
+      "procedencia": "Ica"
+    },
+    {
+      "ficha": "QU0118#1",
+      "p": 0.012987012987012988,
+      "variante": "v3-forma",
+      "forma": 0.80815,
+      "procedencia": "Marquez"
+    },
+    {
+      "ficha": "QU0435#1",
+      "p": 0.025974025974025976,
+      "variante": "N2@0.10",
+      "forma": 0.8786,
+      "procedencia": "Pachacamac"
+    }
+  ],
+  "actual": {
+    "QU0271#1": {
+      "ficha": "QU0271#1",
+      "p": 0.24675324675324675,
+      "variante": "N2@0.20",
+      "forma": 0.88345,
+      "procedencia": ""
+    },
+    "QU0485#1": {
+      "ficha": "QU0485#1",
+      "p": 0.007992007992007992,
+      "variante": "N2@0.10",
+      "forma": 0.89044,
+      "procedencia": "Incahuasi"
+    },
+    "QU0155#1": {
+      "ficha": "QU0155#1",
+      "p": 0.011988011988011988,
+      "variante": "v3-forma",
+      "forma": 0.79955,
+      "procedencia": "Ica"
+    },
+    "QU0501#1": {
+      "ficha": "QU0501#1",
+      "p": 0.1048951048951049,
+      "variante": "N2@0.10",
+      "forma": 0.92564,
+      "procedencia": "Incahuasi"
+    },
+    "QU0411#1": {
+      "ficha": "QU0411#1",
+      "p": 0.04695304695304695,
+      "variante": "N2@0.20",
+      "forma": 0.80257,
+      "procedencia": ""
+    }
+  }
+}

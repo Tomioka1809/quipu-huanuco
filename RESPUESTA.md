@@ -103,6 +103,17 @@ Leer al revés pide que el parecido aparezca también en el sentido contrario; s
 QU0271, QU0485 y QU0501. Sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) no se distinguen del azar en nuestro
 detector (p de 0.18 a 1.0).
 
+### ¿Y si las cuerdas sin nudos valen 0? (X27)
+
+Rojas respondió que una cuerda sin nudos vale 0; el LEEME de Open Quipu y las bases piden no tratar un valor ausente
+como cero. Repetimos el detector integrado con las 12 628 cuerdas sin nudos como 0:
+
+- **A nivel corpus no cambia la conclusión:** 12 de 281 fichas con p ≤ 0.05, frente a 14.1 esperadas.
+- **Siguen con p ≤ 0.05:** QU0485 (0.008), QU0155 (0.012) y QU0411 (0.047). **Bajan:** QU0501 (0.105) y QU0271 (0.25).
+- El top 5 con esta lectura sería QU0049, QU0485, QU0491, QU0155 y QU0118.
+
+La lista depende de cómo se lean las cuerdas sin nudos; la respuesta a la pregunta 3 no.
+
 ## Pregunta 1: quipus compatibles
 
 113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
