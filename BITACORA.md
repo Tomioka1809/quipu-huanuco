@@ -101,3 +101,23 @@ debajo del redondeado (0.8861) y no se cuenta como ≥. Los p por ficha salen ar
 **Qué decidí:** no borrar los archivos con el bug. Se corrige el código, la nueva corrida va a
 `exploratorio/e1_resultados_corregido/`, y E4 se reemplaza por **E4b**, basada en E5 con nulo de grupos,
 que es el test correcto de la misma idea.
+
+## 2026-11-28 ~01:55 · E1 corregido y cierre de las 6 h
+
+**E1 corregido** (`exploratorio/e1_resultados_corregido/`):
+- el conteo a nivel corpus es idéntico al de la corrida con el bug (confirma que solo afectaba a los p por ficha);
+- por ficha, 9 de 89 tienen p ≤ 0.05 (antes casi todas empataban en 0.001);
+- QU0244: 0.066 (antes 0.001), coherente con E5 (0.059).
+
+**Estado final:**
+- v1: 0/398. [CONGELADO]
+- v2: 89 fichas, exceso significativo frente al nulo de cuerdas. [CONGELADO]
+- El exceso es paralelismo y composición de grupos: E5 con nulo de grupos, p global 0.19. [EXPLORATORIO]
+- Lista E4b para la pregunta 2: QU0485, QU0392, QU0431, QU0501, QU0231 (6.º QU0089); ninguno sobrevive a BH.
+- Destacados cualitativos de Leymebamba: QU0231 y QU0244.
+
+**Pendiente para el equipo:**
+- revisar la narrativa (`RESULTADOS.md`, `PRESENTACION.md`);
+- preguntar a Rojas por la agrupación 22-26 y por 620 contra 800;
+- hacer público el repo antes de la entrega;
+- grabar el video si van remotos.

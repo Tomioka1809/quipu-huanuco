@@ -6,8 +6,8 @@ declara su hipótesis y qué observación la refutaría.
 
 | ID | Pregunta | Script | Resultado |
 |---|---|---|---|
-| E1 | ¿El exceso de la v2 sobrevive a un nulo que baraja **grupos enteros** (conserva el contenido de cada grupo y rompe su orden)? | `e1_nulo_grupos.py` | ver `e1_resultados/` |
-| E2 | ¿Los candidatos son mitades **paralelas** (perfiles casi iguales, posible registro repetido) o **distintas** como en Huánuco? | `e2_paralelismo.py` | ver `e2_resultados/` |
+| E1 | ¿El exceso de la v2 sobrevive a un nulo que baraja **grupos enteros** (conserva el contenido de cada grupo y rompe su orden)? | `e1_nulo_grupos.py` | Sí, reducido: N3@0.10, 50 frente a 32.3; p global 0.001. Usar `e1_resultados_corregido/` para los p por ficha |
+| E2 | ¿Los candidatos son mitades **paralelas** (perfiles casi iguales, posible registro repetido) o **distintas** como en Huánuco? | `e2_paralelismo.py` | 52 paralelas, 26 intermedias, 11 distintas |
 | E3 | ¿La similitud por rasgos globales (independiente de la firma) coincide con los que pasan la v2? | `e3_similitud.py` | No: 5 frente a 6.9 esperados, p = 0.86 |
 | — | Procedencia de las 89 fichas que pasan la v2 frente a la tasa base | `procedencia_v2.json` | Incahuasi: 11 de 23 pasan (48 %, base 22 %) |
 | E4 (**INVALIDADA por bug de redondeo en E1, ver BITACORA**) | Lista "género Huánuco": candidatos de la v2 con mitades **no paralelas** (E2 ≠ paralelo) que además resisten el nulo de grupos (E1, p ≤ 0.05) | `e4_ranking_genero.py` | ver `e4_resultados/` |
