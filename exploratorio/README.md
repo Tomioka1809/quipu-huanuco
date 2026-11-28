@@ -287,3 +287,24 @@ contrastan**. La guía del modelo también pide "no asumir color = servicio".
 - *Control (compuerta):* QU1001-Rojas contra sí mismo debe dar p ≤ 0.05. Si falla, la estructura relativa de color
   del modelo no es distintiva y no se interpreta el resto.
 - *Fichas:* top 5 de la v3-forma, el 6.º (QU0155) y QU0244. Descriptivo: no cambia la lista.
+
+## Ronda 7 (28-nov ~14:15): detector integrado (dos lentes)
+
+**Contexto.** A3 (rama `prueba-ab`, script `a345_potencia_umbrales.py`; reproducido aquí con sus mismas semillas,
+resultados copiados en `a345_resultados/`) muestra que, con bloques del mismo género pero con el reparto alterado
+(×0.6 a ×1.4 por categoría), el **embudo** recupera más que la **v3-forma** (90 % frente a 77 % con σ = 0.10). X14
+muestra lo contrario con el perfil exacto de Huánuco y con la lectura de Murra. Cada lente ve mejor un tipo de
+parecido.
+
+**X23 · Detector integrado** (pre-registro, antes de correr)
+- *Estadísticos:* las 9 variantes del embudo (puntajes de E5: mitades no paralelas) y la forma de la v3 (W = 1.0),
+  calculados sobre **la misma** permutación de grupos.
+- *p integrado:* min-p de Westfall-Young sobre las 10 estadísticas (`min_p_calibrado`), con un solo nulo de grupos
+  conjunto. Corrige por haber mirado con dos lentes. Corpus: 1000 permutaciones, semilla [20261128, 23, crc32].
+- *Validación (mismos 60 huéspedes):* plantados exactos de Rojas y Murra (bloques idénticos a X13, σ 0-0.30),
+  plantados con reparto alterado (bloques idénticos a A3, σ 0-0.20) y huéspedes sin plantar (falsos positivos).
+  500 permutaciones.
+- *Regla de adopción:* X23 pasa a ser el detector de la respuesta si (1) sus falsos positivos son ≤ 5 % y (2) en
+  cada condición recupera al menos el máximo de las dos lentes menos 5 puntos (no pierde contra la mejor). Si no la
+  cumple, la respuesta sigue siendo la v3-forma y X23 se informa como sensibilidad.
+- *Top 5 si se adopta:* menor p integrado; desempate por mayor forma v3. Se muestra el 6.º.

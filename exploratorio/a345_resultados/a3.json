@@ -1,0 +1,21 @@
+{
+  "falsos_positivos": {
+    "embudo": 0.0,
+    "v3": 0.017
+  },
+  "recuperacion": {
+    "0.00": {
+      "embudo": 0.933,
+      "v3": 0.833
+    },
+    "0.10": {
+      "embudo": 0.9,
+      "v3": 0.767
+    },
+    "0.20": {
+      "embudo": 0.883,
+      "v3": 0.817
+    }
+  },
+  "lectura_preregistrada": "embudo igual o más general"
+}
