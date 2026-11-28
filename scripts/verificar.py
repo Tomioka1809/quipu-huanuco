@@ -39,7 +39,9 @@ def main():
     a = ap.parse_args()
 
     # 0. tests
-    t = subprocess.run(["uv", "run", "pytest", "-q"], cwd=RAIZ, capture_output=True, text=True)
+    import shutil
+    cmd = ["uv", "run", "pytest", "-q"] if shutil.which("uv") else [sys.executable, "-m", "pytest", "-q"]
+    t = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True)
     chequeo("pytest", "0 fallos", t.stdout.strip().splitlines()[-1], ok=t.returncode == 0)
 
     # 1. datos
