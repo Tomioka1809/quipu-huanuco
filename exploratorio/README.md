@@ -215,3 +215,34 @@ grupos (del embudo). Resultados en `resultados_v3/`.
   alcance el k máximo observado y p del número de fichas con k ≥ 3.
 - *Límite declarado:* las líneas no son independientes (comparten datos y, L1 y L2, la estructura N2), así que
   la calibración es optimista. Es exploratorio y no reemplaza a la v3.
+
+## Ronda 4 (28-nov ~13:00): ideas tomadas de los repos de otros
+
+Pre-registro escrito antes de correr. Candidatos evaluados: el top 5 de la v3-forma (QU0100, QU0054, QU0501,
+QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
+
+**X16 · Especificidad con modelos falsos** (idea de una propuesta pública)
+- *Modelos falsos:* las 179 permutaciones distintas de (800, 700, 800, 580, 500, 500) diferentes de la real
+  (6! / (2!·2!) = 180 en total). Mismas sumas, otro orden.
+- *Para cada ficha con candidato v3:* forma máxima (W = 1.0, misma búsqueda y restricciones) contra cada uno de los
+  180 objetivos; **rango del modelo real** entre los 180 (1 = el real es el que mejor calza).
+- *Criterio por candidato:* **específico** si el real queda en el 5 % superior (rango ≤ 9).
+- *Línea base:* la distribución del rango en las 112 fichas con candidato. Si los 5 tienen rangos mejores que la
+  línea base (Mann-Whitney unilateral, p ≤ 0.05), su parecido es específico de Huánuco y no una regularidad general.
+
+**X17 · Auditoría física en la edición Large** (idea de una propuesta pública)
+- *Cuerdas auditadas:* las de los bloques A, B, C, D, E y F del mejor candidato de cada ficha
+  (`okr_cord` por `cord_id`).
+- *Banderas:*
+  - **rota o cortada** (TERMINATION B o C): faltan nudos y el valor es una cota inferior;
+  - **nudo de dirección incierta** (DIRECTION U o vacía en `okr_knot`);
+  - **nota de cuerda** (CORD_NOTES no vacía), que se lee a mano;
+  - notas del quipu (`okr_khipu_main.NOTES`, CONDITIONOFKHIPU), que se leen a mano.
+- *Línea base:* la tasa de cada bandera en todas las cuerdas de nivel 1 de las 398 evaluables.
+- *Criterio:* un candidato queda **en duda** si ≥ 1 cuerda de sus bloques está rota o cortada, o si las notas
+  del quipu cuestionan la lectura de los valores. No se saca del top 5: se informa junto a él.
+
+**X18 · Sensibilidad por candidato y 5.º contra 6.º** (idea de una propuesta pública, una propuesta pública y Nivel 3)
+- *Configuraciones:* W ∈ {0.6, 0.7, 0.8, 1.0} × umbral de p ∈ {0.05, 0.10} = 8 tops 5.
+- *Tabla:* en cuántas de las 8 configuraciones aparece cada ficha.
+- *5.º contra 6.º:* QU0411 frente a QU0155 en forma, p, consenso (X15), X16, X17 y X18.

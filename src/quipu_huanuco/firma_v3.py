@@ -17,7 +17,7 @@ from .cargar import Ficha
 from .firma_v2 import MIN_BLOQUE, estructura
 
 OBJETIVO = np.array([800, 700, 800, 580, 500, 500], dtype=float)   # A, B, C, D, S1 (E), S2 (F)
-T_OBJ = OBJETIVO / OBJETIVO.sum()
+T_OBJ = T_GLOBAL = OBJETIVO / OBJETIVO.sum()
 W_FORMA = 0.7                       # S = W·forma + (1 − W)·redondez
 W_ROBUSTEZ = (0.7, 0.6, 0.8, 1.0)   # el primero es el oficial
 N_PERM, SEMILLA = 1000, 20261128
@@ -55,10 +55,11 @@ class Mejor:
 
 
 def puntaje(values: np.ndarray, group_sizes: list[int], W=W_ROBUSTEZ, detalle: bool = False,
-            est=None):
+            est=None, objetivo=None):
     """Mejor S de la ficha para cada peso de W (array). Con detalle=True devuelve también el Mejor del W[0]."""
     W = np.atleast_1d(np.asarray(W, float))
     est = estructura(list(group_sizes)) if est is None else est
+    T_OBJ = T_GLOBAL if objetivo is None else np.asarray(objetivo, float) / np.sum(objetivo)
     best = np.zeros(len(W))
     arg = None
     for par, tots in est:
