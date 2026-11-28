@@ -246,3 +246,27 @@ QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
 - *Configuraciones:* W ∈ {0.6, 0.7, 0.8, 1.0} × umbral de p ∈ {0.05, 0.10} = 8 tops 5.
 - *Tabla:* en cuántas de las 8 configuraciones aparece cada ficha.
 - *5.º contra 6.º:* QU0411 frente a QU0155 en forma, p, consenso (X15), X16, X17 y X18.
+
+## Ronda 5 (28-nov ~13:10): mejoras probadas
+
+Regla de la ronda: una variante solo reemplaza a la v3-forma si, en la misma inyección que X14 (mismos huéspedes y
+bloques), **no baja la recuperación en más de 5 puntos en ninguna condición y no sube los falsos positivos por
+encima de 5 %**. Si no la cumple, se informa como sensibilidad.
+
+**X19 · p de parecido específico**
+- *Estadístico:* Δ = forma con el modelo real − máxima forma con los 179 modelos falsos (X16), cada uno con su propia
+  búsqueda completa (W = 1.0, N2, mitades no paralelas, completos). Δ > 0 = calza mejor con Huánuco que con
+  cualquier reordenamiento de sus sumas.
+- *p_esp:* nulo de grupos, 500 permutaciones, Δ recalculado en cada una. Semilla [20261128, 19, crc32].
+- *Población:* las 112 fichas con candidato v3. BH sobre ellas.
+- *Lectura:* candidatos con p_esp ≤ 0.05 y p_v3 ≤ 0.05 = "parecido específico y no casual". Exceso a nivel corpus:
+  número con p_esp ≤ 0.05 frente al 5 % (binomial).
+- *Potencia:* inyección X14 con el detector "p_esp ≤ 0.05".
+
+**X20 · Limpieza de datos**
+- *Cuerdas superiores:* se excluyen las cuerdas de nivel 1 con `okr_classification` = 'T' (116 en Medium); los grupos
+  se recalculan sin ellas.
+- *Cuerdas rotas o cortadas* (TERMINATION B o C en Large): su valor pasa a "sin valor" (cota inferior, no exacta).
+  Un candidato con alguna de ellas deja de ser completo.
+- *Corrida:* v3-forma completa (1000 permutaciones) con los datos limpios; se informa el top 5 y cuántos del
+  top 5 original se mantienen. Es sensibilidad de los datos, no un detector nuevo.
