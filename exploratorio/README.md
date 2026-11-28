@@ -189,3 +189,29 @@ sensibilidad.
   - < 50 % → el resultado negativo es **no concluyente**;
   - entre 50 y 80 % → potencia parcial.
 | X13 | Recuperación del **embudo** (p ≤ 0.05) con la lectura Rojas: σ 0 → **100 %**, 0.10 → **100 %**, 0.20 → 92 %, 0.30 → 70 %. Con Murra: 97 / 85 / 70 / 48 %. Falsos positivos (huéspedes sin inyección): **1.7 %** (1/60). E6: recuperación 95-98 % con Rojas y 70-75 % con Murra, pero **20 % de falsos positivos** | **Veredicto pre-registrado: informativo.** Si hubiera quipus tipo Huánuco que difieran hasta ~20 % del modelo y se registraran con sus grupos, el embudo los detectaría casi siempre. Además, los 6 que encontramos con p ≤ 0.05 son lo que se espera de los falsos positivos (1.7 % × 398 ≈ 6.8). E6 detecta bien, pero su nulo de cuerdas da muchos falsos positivos (coherente con E6b). Límite: la inyección conserva la agrupación del modelo; si un quipu del género estuviera registrado con otros grupos, la recuperación sería menor | `x13_resultados/` |
+
+## Ronda 3 (28-nov ~12:00): firma integrada y consenso
+
+**v3 · Firma integrada** (`firma_v3.md`, pre-registro en el commit 8dbc050): perfil de seis categorías y
+redondez (de la firma de invariantes del repo `pregunta2`) con la estructura N2, mitades no paralelas y nulo de
+grupos (del embudo). Resultados en `resultados_v3/`.
+
+**X14 · Inyección y recuperación de la v3**: mismo diseño, huéspedes y bloques que X13 (`firma_v3.md` §6.1).
+
+**X15 · Consenso de cinco líneas de evidencia** (pre-registro, 28-nov ~12:00, antes de calcularlo)
+- *Motivo:* ningún método aislado sobrevive a la corrección por comparaciones múltiples (embudo, v3, E6b). Un quipu
+  que aparece arriba en varias líneas que miden cosas distintas es un candidato más robusto que el primero de una sola.
+- *Líneas* (sobre las 398 evaluables):
+  - L1 **embudo**: p con nulo de grupos de E5 (`e5_resultados/fichas_grupos.csv`; sin candidato → p = 1);
+  - L2 **v3**: p con nulo de grupos (`resultados_v3/fichas.csv`);
+  - L3 **alineamiento E6b**: p_rojas con nulo de grupos (`e6b_resultados/ranking.csv`);
+  - L4 **vecinos E3b**: puesto por rasgos globales (`e3b_resultados/ranking.csv`; solo 159 fichas con ≥ 80 % de valores);
+  - L5 **firma de invariantes** (repo `pregunta2`): puntaje (`x15_entradas/invariantes_ranking.csv`; por quipu, se asigna a la ficha #1).
+- *Señal en una línea:* estar en el 10 % superior de esa línea (los 40 primeros de 398). Orden: p ascendente
+  (desempate por puntaje) en L1-L3, puesto en L4, puntaje descendente en L5. Fuera de la línea → sin señal.
+- *Consenso k* = número de líneas con señal. **Top 5 = mayor k**; desempate por el percentil medio en las cinco
+  líneas (fuera de una línea = percentil 1, el peor).
+- *Calibración:* 10 000 permutaciones independientes de cada línea entre las 398 fichas: p de que alguna ficha
+  alcance el k máximo observado y p del número de fichas con k ≥ 3.
+- *Límite declarado:* las líneas no son independientes (comparten datos y, L1 y L2, la estructura N2), así que
+  la calibración es optimista. Es exploratorio y no reemplaza a la v3.

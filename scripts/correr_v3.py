@@ -93,7 +93,7 @@ def main():
         robust[w] = dict(top5=[x["ficha"] for x in t[:5]], coinciden=len(base & {x["ficha"] for x in t[:5]}))
 
     # exceso a nivel corpus (binomial unilateral, 5 % esperado)
-    n, k = len(filas), sum(x["p"] <= 0.05 for x in filas)
+    n, k = len(con), sum(x["p"] <= 0.05 for x in con)   # solo fichas con algún candidato pueden dar p ≤ 0.05
     p_bin = sum(comb(n, i) * 0.05 ** i * 0.95 ** (n - i) for i in range(k, n + 1))
 
     # segundo método: top 30 de la v3 frente al top 30 de E6b (alineamiento, nulo de grupos)
