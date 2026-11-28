@@ -1,0 +1,252 @@
+[
+  {
+    "ficha": "QU0271#1",
+    "puesto": 1,
+    "procedencia": "",
+    "p_integrado": 0.00999000999000999,
+    "lente": "v3-forma",
+    "forma_v3": 0.8835,
+    "p_v3": 0.017982017982017984,
+    "sumas_v3": [
+      459,
+      312,
+      247,
+      197,
+      331,
+      256
+    ],
+    "rango_modelo_real": 77,
+    "color_relativo_p": 0.995,
+    "auditoria": {
+      "rotas": 0,
+      "cuerdas": 14,
+      "nota": "1.) Pendant cord thickness ranges from 0.10 to 0.18."
+    },
+    "consenso_k": null,
+    "alineamiento_puesto": 345
+  },
+  {
+    "ficha": "QU0485#1",
+    "puesto": 2,
+    "procedencia": "Incahuasi",
+    "p_integrado": 0.01098901098901099,
+    "lente": "N2@0.10",
+    "forma_v3": 0.771,
+    "p_v3": 0.5984015984015985,
+    "sumas_v3": [
+      80,
+      195,
+      136,
+      180,
+      19,
+      61
+    ],
+    "rango_modelo_real": 71,
+    "color_relativo_p": 0.8386,
+    "p_embudo": 0.008991008991008992,
+    "mitades": "156-159 | 160-163",
+    "sumas_embudo": "195 / 195",
+    "totales_embudo": "10.0 / 10.0",
+    "similitud_mitades": 0.762,
+    "p_embudo_10000": 0.0074,
+    "top5_de_10_semillas": 10,
+    "auditoria": {
+      "rotas": 5,
+      "cuerdas": 10,
+      "nota": "UR264 + UR265: One long incomplete khipu tied to a short complete khipu by a single cord. They were collected and classified together as 127-03-2014\nThe cord that links both khipus UR264 and UR265, is a pendant cord between both khipus. \nAs explained at the bginning, there are various fragments from"
+    },
+    "consenso_k": null,
+    "alineamiento_puesto": 154
+  },
+  {
+    "ficha": "QU0155#1",
+    "puesto": 3,
+    "procedencia": "Ica",
+    "p_integrado": 0.011988011988011988,
+    "lente": "v3-forma",
+    "forma_v3": 0.7995,
+    "p_v3": 0.01898101898101898,
+    "sumas_v3": [
+      6426,
+      13367,
+      13250,
+      27812,
+      9528,
+      9094
+    ],
+    "rango_modelo_real": 101,
+    "color_relativo_p": 0.6817,
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 10,
+      "nota": "See AS100 for full listing of Ica khipus."
+    },
+    "consenso_k": null,
+    "alineamiento_puesto": 160
+  },
+  {
+    "ficha": "QU0501#1",
+    "puesto": 4,
+    "procedencia": "Incahuasi",
+    "p_integrado": 0.024975024975024976,
+    "lente": "v3-forma",
+    "forma_v3": 0.9256,
+    "p_v3": 0.016983016983016984,
+    "sumas_v3": [
+      101,
+      98,
+      116,
+      73,
+      63,
+      26
+    ],
+    "rango_modelo_real": 1,
+    "color_relativo_p": 0.2589,
+    "p_embudo": 0.04895104895104895,
+    "mitades": "16-23 | 24-34",
+    "sumas_embudo": "219 / 219",
+    "totales_embudo": "20.0 / 20.0",
+    "similitud_mitades": 0.856,
+    "p_embudo_10000": 0.0514,
+    "top5_de_10_semillas": 1,
+    "auditoria": {
+      "rotas": 6,
+      "cuerdas": 23,
+      "nota": "Sector A, Subsector 1, U.A. 4, Unidad 20N, UE 17"
+    },
+    "consenso_k": 3,
+    "alineamiento_puesto": 252
+  },
+  {
+    "ficha": "QU0411#1",
+    "puesto": 5,
+    "procedencia": "",
+    "p_integrado": 0.029970029970029972,
+    "lente": "v3-forma",
+    "forma_v3": 0.8026,
+    "p_v3": 0.03396603396603397,
+    "sumas_v3": [
+      21914,
+      6777,
+      29188,
+      10504,
+      23284,
+      24072
+    ],
+    "rango_modelo_real": 103,
+    "color_relativo_p": 0.2484,
+    "p_embudo": 0.11788211788211789,
+    "mitades": "43-48 | 49-52",
+    "sumas_embudo": "28691 / 39692",
+    "totales_embudo": "",
+    "similitud_mitades": 0.755,
+    "p_embudo_10000": 0.1303,
+    "top5_de_10_semillas": 0,
+    "auditoria": {
+      "rotas": 0,
+      "cuerdas": 12,
+      "nota": "Needlework bundle at beginning of main cord"
+    },
+    "consenso_k": 2,
+    "alineamiento_puesto": 74
+  },
+  {
+    "ficha": "QU0054#1",
+    "puesto": 6,
+    "procedencia": "",
+    "p_integrado": 0.05194805194805195,
+    "lente": "v3-forma",
+    "forma_v3": 0.9491,
+    "p_v3": 0.03796203796203796,
+    "sumas_v3": [
+      22,
+      18,
+      18,
+      14,
+      10,
+      10
+    ],
+    "rango_modelo_real": 1,
+    "color_relativo_p": 0.975,
+    "p_embudo": 0.18281718281718282,
+    "mitades": "58-63 | 64-69",
+    "sumas_embudo": "57 / 48",
+    "totales_embudo": "8.0 / 8.0",
+    "similitud_mitades": 0.719,
+    "p_embudo_10000": 0.2007,
+    "top5_de_10_semillas": 0,
+    "auditoria": {
+      "rotas": 0,
+      "cuerdas": 14,
+      "nota": "1.   The main cord is mended beginning at 15.0 cm and continuing for 1.0 cm to just after pendant 51.  One or more pendants could be missing.  (In observations 2 & 4, we assume a pendant is missing between pendants 48 and 49.)\n2.   The quipu is viewed in 3 parts: Part I is 6 groups of 6 pendants eac"
+    },
+    "consenso_k": 3,
+    "alineamiento_puesto": 315
+  },
+  {
+    "ficha": "QU0244#1",
+    "puesto": 9,
+    "procedencia": "Leymebamba",
+    "p_integrado": 0.06693306693306693,
+    "lente": "N2@0.30",
+    "forma_v3": 0.8779,
+    "p_v3": 0.14785214785214784,
+    "sumas_v3": [
+      1143,
+      875,
+      1471,
+      1290,
+      500,
+      500
+    ],
+    "rango_modelo_real": 143,
+    "color_relativo_p": 0.8096,
+    "p_embudo": 0.058941058941058944,
+    "mitades": "40-43 | 44-51",
+    "sumas_embudo": "2518 / 3261",
+    "totales_embudo": "500.0 / 500.0",
+    "similitud_mitades": 0.842,
+    "p_embudo_10000": 0.0507,
+    "top5_de_10_semillas": 9,
+    "auditoria": {
+      "rotas": 2,
+      "cuerdas": 14,
+      "nota": "1.  (khipu 257)\n2.  5s4 y 5s5 son los dos extremos de un hilo que se enlaca en un nudo que se encuentran a 12.5 cm a lo largo del pen. #5 *es bien probable que los subsidiarios 5s4 y 5s5 se constituyen el cordon principl (con valores) de khipu independente.\n3.  El Nudo finl de 5s5s2 tiene la forma d"
+    },
+    "consenso_k": 3,
+    "alineamiento_puesto": 337
+  },
+  {
+    "ficha": "QU0100#1",
+    "puesto": 7,
+    "procedencia": "Peru",
+    "p_integrado": 0.054945054945054944,
+    "lente": "v3-forma",
+    "forma_v3": 0.9498,
+    "p_v3": 0.03696303696303696,
+    "sumas_v3": [
+      1143,
+      925,
+      999,
+      619,
+      481,
+      655
+    ],
+    "rango_modelo_real": 3,
+    "color_relativo_p": 1.0,
+    "p_embudo": 0.1018981018981019,
+    "mitades": "18-28 | 29-35",
+    "sumas_embudo": "3103 / 3160",
+    "totales_embudo": "50.0 / 50.0",
+    "similitud_mitades": 0.649,
+    "p_embudo_10000": 0.0902,
+    "top5_de_10_semillas": 0,
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 19,
+      "nota": "1. AS087, AS089, AS090, AS092, and AS094 are associated in that the Museum designates them all as donated by Gaffron, and gives Peru as the provenance.  For a comparison of them, see AS087.\n2. AS090 is also discussed by Nordenskiold (see Introduction, Table 3).\n3. Long knots and figure eight knots a"
+    },
+    "consenso_k": 3,
+    "alineamiento_puesto": 4
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "con_candidato": 113,
+  "p_le_005": 5,
+  "esperado": 5.7,
+  "top6": [
+    {
+      "ficha": "QU0271#1",
+      "p": 0.00999000999000999,
+      "variante": "v3-forma",
+      "forma": 0.88345,
+      "embudo_max": 0.0,
+      "procedencia": "",
+      "q_bh": 0.4515484515484516
+    },
+    {
+      "ficha": "QU0485#1",
+      "p": 0.01098901098901099,
+      "variante": "N2@0.10",
+      "forma": 0.77103,
+      "embudo_max": 1.0,
+      "procedencia": "Incahuasi",
+      "q_bh": 0.4515484515484516
+    },
+    {
+      "ficha": "QU0155#1",
+      "p": 0.011988011988011988,
+      "variante": "v3-forma",
+      "forma": 0.79955,
+      "embudo_max": 0.0,
+      "procedencia": "Ica",
+      "q_bh": 0.4515484515484516
+    },
+    {
+      "ficha": "QU0501#1",
+      "p": 0.024975024975024976,
+      "variante": "v3-forma",
+      "forma": 0.92564,
+      "embudo_max": 1.0,
+      "procedencia": "Incahuasi",
+      "q_bh": 0.5117549117549117
+    },
+    {
+      "ficha": "QU0411#1",
+      "p": 0.029970029970029972,
+      "variante": "v3-forma",
+      "forma": 0.80257,
+      "embudo_max": 0.72284,
+      "procedencia": "",
+      "q_bh": 0.5117549117549117
+    },
+    {
+      "ficha": "QU0054#1",
+      "p": 0.05194805194805195,
+      "variante": "v3-forma",
+      "forma": 0.94913,
+      "embudo_max": 0.92105,
+      "procedencia": "",
+      "q_bh": 0.5117549117549117
+    }
+  ],
+  "q_min": 0.4515484515484516
+}
