@@ -74,6 +74,7 @@ construimos un método y lo probamos con quipus plantados."*
 | ¿Y si el quipu se registró con otros grupos? | Es nuestro límite principal, medido por el compañero (A5): la recuperación cae. Tenemos una búsqueda sin grupos en una rama experimental para ese caso. |
 | ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
 | ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
+| ¿No es una coincidencia que solo aparece al ignorar la escala? | Lo probamos: exigiendo un total del orden del modelo (388 a 38 800), QU0501, QU0271 y QU0100 siguen con p ≤ 0.05. Medimos el reparto porque el tributo se calculaba por unidades decimales de casas: una unidad menor da números menores con el mismo reparto. |
 | ¿Por qué la lectura de Murra? | Porque la reconstrucción es una interpretación: validamos contra dos lecturas del documento de 1549. |
 
 ---

@@ -66,6 +66,17 @@ y en la demo.
 - **Mención:** QU0054 y QU0100 (6.º y 7.º, p 0.052 y 0.055) tienen el parecido más específico. QU0244 (Leymebamba,
   9.º) tiene totales 500 / 500 y cuerdas resumen internas (una propuesta pública, verificado en B1).
 
+### ¿Depende de ignorar la escala? (X25)
+
+Otro equipo (una propuesta pública) reporta que la coincidencia con Huánuco "solo existe sin magnitud". Lo probamos exigiendo que
+el total de las seis sumas esté entre 388 y 38 800 (un orden de magnitud alrededor de los 3 880 del modelo), con la
+misma ventana dentro del nulo:
+
+- **QU0501, QU0271 y QU0100 siguen con p ≤ 0.05** (sus totales: 477, 1 802 y 4 822). Su parecido no depende de
+  ignorar la escala.
+- QU0155 y QU0411 quedan fuera (sus totales son de decenas de miles) y QU0054 también (total 92).
+- A nivel corpus no cambia nada: 4 de 67 con p ≤ 0.05 frente a 3.4 esperados.
+
 ## Pregunta 1: quipus compatibles
 
 113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
