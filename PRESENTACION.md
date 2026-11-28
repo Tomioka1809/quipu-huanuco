@@ -24,24 +24,29 @@
 - Causa: solo 85 fichas tienen siquiera dos grupos sueltos de una cuerda contiguos (los "totales").
 - Las 2 fichas con una cuerda sin nudos no pasarían con ningún valor → sin candidatos a reestudio.
 
-## Lámina 5 · Resultado 2: la forma flexible sí aparece, pero... (60 s)
-- v2 (grilla de 9 variantes, congelada después de ver la v1, búsqueda corregida): 89 fichas pasan alguna variante.
+## Lámina 5 · Resultado 2: la forma flexible aparece, pero no es Huánuco (60 s)
+- v2 (grilla de 9 variantes, congelada después de ver la v1, búsqueda corregida): 89 fichas.
   N2@0.10: 31 frente a 11.9 esperadas (p < 0.0001).
-- **Autocrítica:** la mayoría (52 de 89) son grupos **paralelos**, como los quipus pareados de doble control de
-  Inkawasi (Urton y Chu): otro tipo de registro. Con un nulo que conserva los grupos, el exceso se reduce a [E1].
-- Una segunda opinión independiente (similitud de rasgos) **no** corrobora la firma (p = 0.86).
+- **Autocrítica 1:** 52 de 89 son grupos **paralelos**, como los quipus pareados de doble control de Inkawasi
+  (Urton y Chu). Incahuasi está sobrerrepresentada (48 % de sus fichas pasan; base 22 %).
+- **Autocrítica 2:** si exigimos mitades no paralelas (como en Huánuco) y usamos un nulo que conserva los grupos,
+  **el exceso desaparece** (p global 0.19).
+- Una segunda opinión independiente (similitud de rasgos) tampoco corrobora la firma (p = 0.86).
 
-## Lámina 6 · Los 5 candidatos (60 s)
-- [Tabla final: ficha, procedencia, variante, p (cuerdas), p (grupos), clase de mitades]
-- Mostrar 5.º contra 6.º.
-- Cada uno con su ficha de evidencia: cuerdas, valores, colores, anclaje, museo, imagen.
+## Lámina 6 · Respuesta a la pregunta 3 (30 s)
+- Lo que es **regular y no casual**: grupos consecutivos paralelos (registros repetidos o pareados).
+- Lo que **no** pudimos distinguir del azar: el arreglo específico de Huánuco más allá de la composición de los grupos.
+- "No forzamos los datos": definimos, congelamos, corrimos y reportamos aunque el resultado no nos favorezca.
 
-## Lámina 7 · Qué significa (30 s)
-- Respuesta honesta: el arreglo **estricto** de Huánuco no tiene análogos en el corpus. El **núcleo** (dos mitades
-  equilibradas y decrecientes) sí aparece más de lo esperado, pero en su mayoría como registro repetido.
-- Candidatos con mitades distintas (como Huánuco) que resisten el nulo de grupos: [lista E1 + E2].
-- Límites: no hay control arqueológico real; el modelo es una reconstrucción; procedencias concentradas.
+## Lámina 7 · Los 5 candidatos (60 s)
+- Lista E4b (mitades no paralelas, nulo de grupos): QU0485 Incahuasi (0.009), QU0392 Ica (0.042),
+  QU0431 Pachacamac (0.043), QU0501 Incahuasi (0.049), **QU0231 Leymebamba** (0.049). 6.º: QU0089 (0.050).
+- 5.º contra 6.º: empate estadístico; QU0231 gana por composición (razón de largo 5.5, sumas 1718 / 1812).
+- Destacado cualitativo: **QU0244 Leymebamba (UR015)**, con totales **500 / 500**, valores en centenas y anclaje
+  verso. La colección de la Laguna de los Cóndores incluye un censo de tributarios (UR6, Urton 2001).
+- Ninguno sobrevive a BH: son **candidatos para un arqueólogo**, con su ficha de evidencia, no hallazgos confirmados.
 
 ## Lámina 8 · Transparencia (20 s)
-- Repo público con tags, bitácora, consejo de 5 agentes, exploratorios rotulados y declaración de IA.
+- Repo con tags `firma-v1` y `firma-v2`, bitácora (incluido un bug que encontramos y corregimos),
+  consejo de 5 agentes, exploratorios rotulados y declaración de IA.
 - Preguntas abiertas para Rojas: agrupación física de 22-26; edición del documento (620 contra 800).
