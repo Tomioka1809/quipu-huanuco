@@ -1,0 +1,76 @@
+{
+  "evaluables": 398,
+  "pasan": 89,
+  "tabla": [
+    {
+      "procedencia": "(desconocida)",
+      "pasan": 22,
+      "pct_pasan": 24.7,
+      "evaluables": 127,
+      "pct_base": 31.9
+    },
+    {
+      "procedencia": "Pachacamac",
+      "pasan": 17,
+      "pct_pasan": 19.1,
+      "evaluables": 65,
+      "pct_base": 16.3
+    },
+    {
+      "procedencia": "Incahuasi",
+      "pasan": 11,
+      "pct_pasan": 12.4,
+      "evaluables": 23,
+      "pct_base": 5.8
+    },
+    {
+      "procedencia": "Ica",
+      "pasan": 8,
+      "pct_pasan": 9.0,
+      "evaluables": 30,
+      "pct_base": 7.5
+    },
+    {
+      "procedencia": "Leymebamba",
+      "pasan": 4,
+      "pct_pasan": 4.5,
+      "evaluables": 21,
+      "pct_base": 5.3
+    },
+    {
+      "procedencia": "Nazca",
+      "pasan": 3,
+      "pct_pasan": 3.4,
+      "evaluables": 11,
+      "pct_base": 2.8
+    },
+    {
+      "procedencia": "Huacho",
+      "pasan": 2,
+      "pct_pasan": 2.2,
+      "evaluables": 5,
+      "pct_base": 1.3
+    },
+    {
+      "procedencia": "Peru",
+      "pasan": 2,
+      "pct_pasan": 2.2,
+      "evaluables": 3,
+      "pct_base": 0.8
+    },
+    {
+      "procedencia": "near Lima",
+      "pasan": 2,
+      "pct_pasan": 2.2,
+      "evaluables": 2,
+      "pct_base": 0.5
+    },
+    {
+      "procedencia": "Atarco",
+      "pasan": 2,
+      "pct_pasan": 2.2,
+      "evaluables": 4,
+      "pct_base": 1.0
+    }
+  ]
+}
