@@ -135,3 +135,29 @@ problemas de E3).
 - *Lectura:* el criterio con mayor φ es el que más hace improbable por azar a ese quipu, es decir, "por qué fue
   elegido". Es descriptivo, no un test nuevo.
 | X12 | Shapley exacto (unidades: −log10 p, "dígitos de evidencia"). Control: p con los 4 criterios ≈ p del embudo (0.0075 / 0.009; 0.056 / 0.042; 0.048 / 0.043; 0.060 / 0.049; 0.058 / 0.049). Criterio principal: **sumas parecidas** en QU0485 (φ = 1.30), QU0431 (0.86), QU0501 (1.02) y QU0231 (0.66); **orden decreciente** en QU0392 (0.48). Media del top 5: sumas 0.84, totales 0.27, orden 0.24, mitades distintas 0.06. Contraste: QU0089 se explica solo por totales (1/1) y QU0244 por sus totales 500/500 (0.64) | Los 5 fueron elegidos sobre todo porque **sus dos mitades suman casi lo mismo** de una forma que el azar rara vez produce. "Mitades distintas" casi no aporta evidencia: funciona como filtro de género (excluye copias), no como fuente de improbabilidad | `x12_resultados/` |
+
+**E6 · Alineamiento local tipo bioinformática (Smith-Waterman) con valor, posición y color** (pre-registro, 28-nov ~10:30)
+- *Motivo:* las tres variables que recomienda Rojas (valor, posición, color) y la propuesta de alinear
+  secuencias. Se usa alineamiento **local** (no Needleman-Wunsch global), porque QU1001 (26 cuerdas) sería un
+  tramo dentro de quipus más largos, y se calibra contra el azar como BLAST.
+- *Secuencia:* cuerdas de nivel 1 en orden (posición), más un símbolo de **frontera** entre grupos registrados.
+- *Valor sin escala:* rango percentil de cada valor dentro de su propio quipu (0 a 1).
+- *Puntajes:*
+  - cuerda con cuerda: s = s_v + s_c, con s_v = max(−2, 1 − 4·|Δrango|) (perfecto +1, esperado al azar −1/3);
+    s_v = 0 si falta un valor; s_c = +0.5 si coincide el color, −0.25 si difiere, 0 si falta;
+  - frontera con frontera: +1; frontera con cuerda: −3;
+  - hueco: −1 por posición (lineal).
+- *Referencias:* QU1001-Rojas (grupos [6, 15, 3, 1, 1], con color) es la **principal**. QU1001-Murra
+  ([8, 13, 3, 1, 1], sin color) es secundaria.
+- *% de similitud* = puntaje / puntaje de la referencia contra sí misma (se informa, pero no ordena).
+- *p por ficha:* 1000 barajadas de cuerdas (valor y color juntos) con las fronteras fijas.
+  p = (1 + #nulo ≥ obs) / 1001. Semilla [20261128, 6, crc32].
+- *Población:* las 398 evaluables.
+- *Pruebas:*
+  - (a) **exceso a nivel corpus:** #fichas con p ≤ 0.05 frente al 5 % esperado (binomial);
+  - (b) top 30 por p frente a E4b y frente a la v2 (hipergeométrica);
+  - (c) percentil medio de los 5 del embudo frente a 10 000 quíntuplas al azar;
+  - BH sobre las 398.
+- *Control (antes de mirar el corpus):* QU1001-Rojas alineado como si fuera una ficha del corpus debe dar
+  p ≤ 0.05. Si falla, el método no reconoce al propio modelo y no se interpreta el resto.
+- *Criterio de corroboración:* (b) con E4b, p ≤ 0.05, **o** (c), p ≤ 0.05.
