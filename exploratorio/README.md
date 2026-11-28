@@ -378,3 +378,12 @@ con nuestro detector integrado (X23, 500 permutaciones):
   p ≤ 0.05.
 - *Fichas:* nuestro top 5, QU0054, QU0100 y QU0244; y sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) en
   nuestro detector, como contraste. Descriptivo: no cambia la lista.
+
+## Ronda 10 (28-nov ~18:35): cuerdas sin nudos
+
+**X27 · "Sin nudos = 0"** (pre-registro, antes de correr). Rojas respondió en Discord (17:32) que una cuerda sin nudos
+vale 0. Hasta ahora tratábamos `no_knots` como dato faltante (12 628 de las 37 526 cuerdas de nivel 1), igual que los
+vacíos. Se repite el detector integrado (X23, 1000 permutaciones, mismas semillas) con las cuerdas `no_knots` = 0; los
+vacíos de verdad (sin estado `available` ni `no_knots`) siguen siendo faltantes. Se informa el exceso a nivel corpus,
+el nuevo top 5 con la regla de X23 y qué pasa con el top 5 actual. Es sensibilidad: la respuesta solo cambiaría si el
+equipo lo decide, porque las bases dicen "vacío ≠ 0".
