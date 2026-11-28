@@ -68,7 +68,7 @@ esperados**: no hay exceso (el nulo es conservador). Los dos candidatos tienen o
 | Ficha | Forma | p | Sumas A / B / C / D / E / F | Lectura |
 |---|---|---|---|---|
 | QU0098 (Huacho; Fünf Kontinente, Múnich) | 0.989 | 0.012 | 41 / 35 / 41 / 30 / 24 / 27 | El tramo cae sobre 12 grupos de 4 cuerdas que repiten el patrón 10, 2, 1, 2: la regularidad es del registro repetido, no de Huánuco |
-| QU0244 (Leymebamba) | 0.975 | 0.050 | 3128 / 2761 / 3285 / 2518 / 1782 / 1796 | Los bloques incluyen las cuerdas resumen (2018, 1473, 2565) que totalizan grupos anteriores (B1): es su estructura contable interna |
+| QU0244 (Leymebamba) | 0.975 | 0.050 | 3128 / 2761 / 3285 / 2518 / 1782 / 1796 | Los bloques C y D incluyen cuerdas grandes de resumen y de 500 (2565, 500, 500 y 2018; la 57 = 2018 totaliza el grupo 40-43, ver B1): calza por su estructura contable interna, no por un reparto tipo Huánuco |
 
 **Lectura.** La búsqueda sin grupos funciona en datos sintéticos y cubre el límite que A5 midió, sin falsas alarmas.
 En el corpus no encuentra quipus tipo Huánuco escondidos en otra agrupación: el resultado negativo de la pregunta 3
