@@ -78,3 +78,19 @@ para la conversación con Rojas.
 - Vesuvius: https://scrollprize.org/grandprize · https://scrollprize.org/winners
 - Escrituras no descifradas: https://github.com/takzen/undeciphered
 - MIT Khipu Research Group: https://projects.csail.mit.edu/khipu/
+
+## 5. Otros de la hackatón (lectura de README públicos, 28-nov ~12:00)
+
+Solo se leyeron los README públicos en GitHub. No se descargó código ni datos de otros. Si algo de esto
+se usa en la entrega, se cita. Nuestros análisis X8 (Incahuasi) y E2 (paralelismo) son anteriores a esta lectura:
+ver los commits 3b5423b y anteriores.
+
+| Repo | Pregunta | Enfoque | Coincidencias con lo nuestro |
+|---|---|---|---|
+| propuesta_publica | 3 (y 2) | Filtro de números redondos (≥ 80 % múltiplos de 10: 13 de 445); regla compuesta (balance de dos bloques, pares iguales, color, dos cuerdas finales); permutación de cuerdas + BH | "Que dos bloques sumen parecido, por sí solo, es coincidencia aritmética" (coherente con E5) |
+| propuesta_publica propuesta pública-etno26 | 2 | Ventanas de 26 cuerdas; reparto E/(E+L) ± 20 pp; 8 relaciones de valor, proporciones de 6 subtotales y color; nulos con búsqueda repetida + Holm | Parecido a la v3 del compañero (perfil de 6 subtotales) |
+| propuesta_publica | (sin declarar en el README) | Taxonomía de fichas; nulo de grupos intactos; top 5 QU0552, QU0184, QU0242, QU0051, QU0032 | Restas fijas en Incahuasi (6/29 frente a 0/558; nuestro X8: 29 % frente a 1 % de los grupos); pares duplicados (nuestro E2); clustering sin escuelas naturales (nuestro E3 y la literatura); **QU0244: resumen interno V → R** (G6 = 2018 = #57) y paquete físico de Leymebamba QU0242 / QU0241 / QU0244 |
+
+**Lectura:** los top 5 de los no se solapan con el nuestro (embudo) ni con la v3. Eso refuerza que, con
+este corpus, la lista de candidatos depende del método, mientras que las conclusiones negativas y las
+estructurales (copias, fórmula de Incahuasi) coinciden entre.
