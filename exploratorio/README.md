@@ -489,3 +489,41 @@ correr; exploratorio, **no cambia la respuesta**)
   - si recupera ≥ 80 % con 10 % de ruido y tiene ≤ 5 % de falsas alarmas, es un método válido y se reporta su
     coincidencia con el top 5;
   - si no, es un negativo: el embedding no ve el género.
+
+### Resultado de X29 (28-nov ~20:00)
+
+- *Embedding:* 24 988 ventanas de 313 fichas (85 tienen menos de 26 cuerdas). **Con el tope de 16 componentes solo se
+  retiene el 57 % de la varianza** (se esperaba 90 %): las ventanas de quipus no se comprimen bien.
+- *Controles:* Rojas 1.00, Murra 0.92.
+- *Validación:*
+
+  | Plantado | Sin ruido | 10 % | 20 % | 30 % |
+  |---|---|---|---|---|
+  | Rojas | 100 % | 100 % | 100 % | 100 % |
+  | Murra | 58 % | 58 % | 60 % | 57 % |
+
+  **Falsas alarmas: 6.7 %** (4 de 60).
+- **Veredicto pre-registrado: no válido** (falsas alarmas > 5 %). El embedding reconoce la ventana exacta de Rojas, pero
+  pierde 4 de cada 10 con la lectura de Murra. Mide el parecido con una reconstrucción, no con el género.
+- *Corpus:* 20 de 313 con p ≤ 0.05 frente a 15.7 esperadas (p = 0.16): **sin exceso**, como los demás métodos. Del top
+  5 oficial, coinciden QU0155 (1.º aquí) y QU0501 (9.º).
+- *(a) k-medias:* los grupos se separan sobre todo por **cuerdas faltantes** (de 9 % a 78 % en promedio) y por **sitio**
+  (Lluta Valley, Paracas, Huacho, Armatambo). Es lo mismo que la literatura encontró con clustering: calidad del dato
+  y procedencia, no tipo de documento. La ventana de Huánuco cae en el grupo con más inicios de grupo, donde Huacho,
+  Paracas e Incahuasi están sobrerrepresentados.
+- *(b) Ventanas casi idénticas entre quipus distintos* (coseno ≥ 0.99 en el embedding y en los valores): **4 pares**:
+
+  | Par | Museos / sitios | Qué se ve |
+  |---|---|---|
+  | QU0048 – QU0346 | Museo Nacional de Arqueología (Costa Sur) – Världskulturmuseet, Gotemburgo (Nazca) | **Los mismos números en 26 cuerdas seguidas** (1590, 1605/1615, 960, 855, 3848/3840, 1856, 2578, 89…), con diferencias de lectura de unas pocas unidades. Puede ser una **cuenta duplicada entre dos quipus de museos distintos** o el mismo registro catalogado dos veces |
+  | QU0006 – QU0343 | National Museum of the American Indian – Gotemburgo (Paracas) | El mismo ciclo de cuerdas (un valor grande cada siete), a otra escala (× 3.5-4): mismo formato |
+  | QU0490 – QU0499 | Inkawasi – Inkawasi | Mismo ciclo, con una constante que se repite (208 y 47): tablas de almacén pareadas, como describen Urton y Chu |
+  | QU0479 – QU0501 | Inkawasi – Inkawasi | **Las cuerdas 2-27 de QU0501 repiten el perfil de las cuerdas 1-26 de QU0479** (347/197, 332/190, 34/22…; escala ≈ 0.57) |
+
+- **Lectura:**
+  - Como detector del tipo Huánuco, el embedding es un **negativo**.
+  - Como herramienta de descubrimiento sí aporta: encuentra **cuentas emparentadas entre quipus**, incluido un par
+    entre dos museos de dos países (QU0048 – QU0346), que habría que revisar en las fichas de catálogo.
+  - Además, QU0501 está emparentado con QU0479, otro quipu de Inkawasi. Eso refuerza que QU0501 forma parte de un
+    sistema de cuentas de almacén (X28), y que su parecido con Huánuco puede ser del formato y no del género.
+- Archivos: `x29_embeddings.py`, `x29_resultados/`, `x29_log.txt`.

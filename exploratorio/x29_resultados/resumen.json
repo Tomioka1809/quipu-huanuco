@@ -1,0 +1,368 @@
+{
+  "ventanas": 24988,
+  "fichas_con_ventanas": 313,
+  "k": 16,
+  "varianza": 0.574,
+  "controles": {
+    "rojas": 1.0,
+    "murra": 0.9191
+  },
+  "recuperacion": {
+    "rojas@0.00": 1.0,
+    "rojas@0.10": 1.0,
+    "rojas@0.20": 1.0,
+    "rojas@0.30": 1.0,
+    "murra@0.00": 0.583,
+    "murra@0.10": 0.583,
+    "murra@0.20": 0.6,
+    "murra@0.30": 0.567
+  },
+  "falsas_alarmas": 0.067,
+  "corpus": {
+    "con_ventanas": 313,
+    "p_le_005": 20,
+    "esperado": 15.7,
+    "p_binomial": 0.1585,
+    "top5": [
+      "QU0155#1",
+      "QU0055#1",
+      "QU0373#1",
+      "QU0388#1",
+      "QU0132#1"
+    ],
+    "coincide_con_oficial": [
+      "QU0155#1"
+    ],
+    "top10": [
+      {
+        "ficha": "QU0155#1",
+        "procedencia": "Ica",
+        "similitud": 0.9593,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0055#1",
+        "procedencia": "",
+        "similitud": 0.8999,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0373#1",
+        "procedencia": "Hacienda Ullujalla y Callengo",
+        "similitud": 0.8758,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0388#1",
+        "procedencia": "La Molina",
+        "similitud": 0.781,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0132#1",
+        "procedencia": "Pachacamac",
+        "similitud": 0.1839,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0450#1",
+        "procedencia": "Pisco",
+        "similitud": 0.5891,
+        "p": 0.009950248756218905
+      },
+      {
+        "ficha": "QU0575#1",
+        "procedencia": "",
+        "similitud": 0.9071,
+        "p": 0.014925373134328358
+      },
+      {
+        "ficha": "QU0520#1",
+        "procedencia": "Pachacamac",
+        "similitud": 0.799,
+        "p": 0.014925373134328358
+      },
+      {
+        "ficha": "QU0501#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.923,
+        "p": 0.01990049751243781
+      },
+      {
+        "ficha": "QU0418#1",
+        "procedencia": "Huacho",
+        "similitud": 0.9035,
+        "p": 0.01990049751243781
+      }
+    ],
+    "oficiales": {
+      "QU0155#1": {
+        "ficha": "QU0155#1",
+        "procedencia": "Ica",
+        "similitud": 0.9593,
+        "p": 0.004975124378109453
+      },
+      "QU0501#1": {
+        "ficha": "QU0501#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.923,
+        "p": 0.01990049751243781
+      },
+      "QU0271#1": {
+        "ficha": "QU0271#1",
+        "procedencia": "",
+        "similitud": 0.8565,
+        "p": 0.32338308457711445
+      },
+      "QU0485#1": {
+        "ficha": "QU0485#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.7548,
+        "p": 0.572139303482587
+      },
+      "QU0411#1": {
+        "ficha": "QU0411#1",
+        "procedencia": "",
+        "similitud": 0.7416,
+        "p": 0.8407960199004975
+      }
+    }
+  },
+  "valido": false,
+  "kmedias": [
+    {
+      "grupo": 0,
+      "ventanas": 6327,
+      "fichas": 192,
+      "falta_media": 0.09,
+      "inicios_de_grupo": 2.39,
+      "valor_max_medio": 0.217,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Peru, Fundort: Pachacmac",
+          "veces": 3.95,
+          "ventanas": 74
+        },
+        {
+          "sitio": "Chuquitanta",
+          "veces": 3.69,
+          "ventanas": 71
+        },
+        {
+          "sitio": "Huaca San Pedro, Armatambo",
+          "veces": 3.64,
+          "ventanas": 152
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 1,
+      "ventanas": 1771,
+      "fichas": 186,
+      "falta_media": 0.177,
+      "inicios_de_grupo": 7.18,
+      "valor_max_medio": 0.211,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Huacho",
+          "veces": 3.87,
+          "ventanas": 114
+        },
+        {
+          "sitio": "Paracas",
+          "veces": 3.69,
+          "ventanas": 70
+        },
+        {
+          "sitio": "Incahuasi",
+          "veces": 2.18,
+          "ventanas": 367
+        }
+      ],
+      "contiene_huanuco": true
+    },
+    {
+      "grupo": 2,
+      "ventanas": 7100,
+      "fichas": 118,
+      "falta_media": 0.776,
+      "inicios_de_grupo": 4.7,
+      "valor_max_medio": 0.344,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Lluta Valley",
+          "veces": 3.3,
+          "ventanas": 1625
+        },
+        {
+          "sitio": "Mollepampa",
+          "veces": 2.96,
+          "ventanas": 53
+        },
+        {
+          "sitio": "Ica/Pisco",
+          "veces": 2.18,
+          "ventanas": 591
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 3,
+      "ventanas": 2079,
+      "fichas": 198,
+      "falta_media": 0.143,
+      "inicios_de_grupo": 5.09,
+      "valor_max_medio": 0.214,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Paracas",
+          "veces": 3.9,
+          "ventanas": 87
+        },
+        {
+          "sitio": "Huacho",
+          "veces": 2.11,
+          "ventanas": 73
+        },
+        {
+          "sitio": "Incahuasi",
+          "veces": 1.9,
+          "ventanas": 375
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 4,
+      "ventanas": 2218,
+      "fichas": 204,
+      "falta_media": 0.153,
+      "inicios_de_grupo": 6.16,
+      "valor_max_medio": 0.209,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Paracas",
+          "veces": 2.94,
+          "ventanas": 70
+        },
+        {
+          "sitio": "Huacho",
+          "veces": 2.84,
+          "ventanas": 105
+        },
+        {
+          "sitio": "Ocucaje",
+          "veces": 2.34,
+          "ventanas": 31
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 5,
+      "ventanas": 1810,
+      "fichas": 125,
+      "falta_media": 0.444,
+      "inicios_de_grupo": 3.11,
+      "valor_max_medio": 0.287,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Puruchuco",
+          "veces": 3.02,
+          "ventanas": 40
+        },
+        {
+          "sitio": "Armatambo, Huaca San Pedro",
+          "veces": 2.97,
+          "ventanas": 45
+        },
+        {
+          "sitio": "Between Ica and Pisco",
+          "veces": 2.18,
+          "ventanas": 83
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 6,
+      "ventanas": 1941,
+      "fichas": 138,
+      "falta_media": 0.407,
+      "inicios_de_grupo": 3.04,
+      "valor_max_medio": 0.271,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Armatambo, Huaca San Pedro",
+          "veces": 3.14,
+          "ventanas": 51
+        },
+        {
+          "sitio": "Between Ica and Pisco",
+          "veces": 1.76,
+          "ventanas": 72
+        },
+        {
+          "sitio": "Leymebamba",
+          "veces": 1.72,
+          "ventanas": 376
+        }
+      ],
+      "contiene_huanuco": false
+    },
+    {
+      "grupo": 7,
+      "ventanas": 1742,
+      "fichas": 128,
+      "falta_media": 0.361,
+      "inicios_de_grupo": 3.14,
+      "valor_max_medio": 0.284,
+      "sitios_sobrerrepresentados": [
+        {
+          "sitio": "Armatambo, Huaca San Pedro",
+          "veces": 2.75,
+          "ventanas": 40
+        },
+        {
+          "sitio": "Huaquerones",
+          "veces": 2.31,
+          "ventanas": 44
+        },
+        {
+          "sitio": "Leymebamba",
+          "veces": 1.66,
+          "ventanas": 326
+        }
+      ],
+      "contiene_huanuco": false
+    }
+  ],
+  "pares_entre_quipus": {
+    "n": 4,
+    "quipus_distintos": 8,
+    "top": [
+      {
+        "a": "QU0048#1",
+        "b": "QU0346#1",
+        "coseno": 0.9999
+      },
+      {
+        "a": "QU0006#1",
+        "b": "QU0343#1",
+        "coseno": 0.9964
+      },
+      {
+        "a": "QU0490#1",
+        "b": "QU0499#1",
+        "coseno": 0.9948
+      },
+      {
+        "a": "QU0479#1",
+        "b": "QU0501#1",
+        "coseno": 0.9928
+      }
+    ]
+  }
+}

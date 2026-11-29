@@ -289,3 +289,23 @@ candidato": QU0501 sigue primero (4 de 5 pruebas), pero con la advertencia de ta
 
 **Qué cambió en el plan:** falta que el compañero suba la rama `experimento/busqueda-libre` (X21), que
 `RESPUESTA.md` cita y no está en GitHub.
+
+## 2026-11-28 (~19:40-20:05) — X29: embedding de ventanas (rama `experimento/embeddings`)
+
+**Qué pasó:**
+- Se probó, a pedido del equipo, un embedding lineal (PCA) de ventanas de 26 cuerdas, pre-registrado.
+- Como detector **no es válido**: 6.7 % de falsas alarmas y 58 % con la lectura de Murra.
+- En el corpus no encuentra exceso (20 frente a 15.7, p = 0.16).
+- Sus grupos (k-medias) siguen las cuerdas faltantes y el sitio.
+- Encontró 4 pares de ventanas casi idénticas entre quipus distintos:
+  - QU0048 – QU0346, de dos museos, con los mismos números;
+  - QU0479 – QU0501, de Inkawasi.
+
+**Por qué:** el embedding se aprende de lo que más varía en el corpus (completitud, sitio), y el parecido con una sola
+ventana del modelo reproduce la reconstrucción de Rojas, no el género. Coincide con lo que se anticipó antes de
+correrlo.
+
+**Qué decidí:**
+- La respuesta no cambia.
+- Los pares entre quipus son un hallazgo descriptivo para reportar.
+- QU0501 suma otra señal de pertenecer a un sistema de cuentas de Inkawasi.
