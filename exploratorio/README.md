@@ -413,3 +413,24 @@ con nuestro detector integrado (X23, 500 permutaciones):
 - *Corrección al pre-registro:* decía "las 13 fichas con p ≤ 0.10"; con ese mismo criterio son 20, y se corrieron las
   20. El número estaba mal contado; el criterio no cambió.
 - Archivos: `x27_resultados/orden.csv`, `x27_resultados/resumen.json`, `x27_log.txt`.
+
+## Ronda 11 (28-nov ~19:40): ¿el bloque del candidato aparece una sola vez?
+
+**X28 · Regla "una sola vez"** (pre-registro, antes de correr; idea duna propuesta pública, láminas "Paso 4: que aparezca
+UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 es un bloque repetido por pueblo,
+`ETNOHISTORIA.md`).
+- *Hipótesis:* en Huánuco las seis categorías se registran una vez. Si el bloque del candidato (sus dos mitades) se
+  repite en otra parte del mismo quipu, es un **formato de tabla** (un bloque por pueblo o por año), no el tipo
+  Huánuco.
+- *Fichas:* el top 5 (QU0271, QU0485, QU0155, QU0501, QU0411) y las menciones QU0100, QU0054 y QU0244.
+- *Bloque del candidato:* los dos grupos que forman sus mitades, HA y HB (v3: posiciones del mejor candidato de
+  `firma_v3.puntaje`; embudo: `det_HA` y `det_HB` de `e4b_resultados/lista.csv`, según la lente que eligió la ficha).
+- *Repetición:* otro par de grupos consecutivos (g, g+1) que no comparte grupos con el candidato y que cumple
+  cualquiera de estas dos condiciones:
+  - (a) **como una propuesta pública:** mismos tamaños que HA y HB y los mismos colores cuerda por cuerda;
+  - (b) **por valores:** mismos tamaños y similitud ≥ 0.8 en las dos mitades (1 − Σ|a − b| / Σ(a + b), la misma
+    medida del filtro de mitades copiadas; las cuerdas sin valor se omiten de la cuenta).
+- *Controles:* QU1001 (Rojas) no debe repetir su bloque. QU0009 (el ejemplo de una propuesta pública) debe repetirlo: se prueban sus
+  grupos 1-2 contra el resto con la condición (a).
+- *Regla:* **descriptiva, no cambia la lista.** Un candidato con repetición se marca "formato de tabla" en la tabla de
+  evidencia.
