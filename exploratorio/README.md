@@ -463,3 +463,29 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
   magnitud, corridas), pero **es probable que sea una tabla de cuentas** y no un registro único como Huánuco. Eso hay
   que decirlo en la ficha de evidencia y en el pitch.
 - Archivos: `x28_una_vez.py`, `x28_resultados/resumen.json`.
+
+## Rama `experimento/embeddings` (28-nov ~19:40): embedding de ventanas
+
+**X29 · ¿Un embedding aprendido del corpus encuentra el patrón de Huánuco, u otros patrones?** (pre-registro, antes de
+correr; exploratorio, **no cambia la respuesta**)
+- *Representación:* cada ventana de **26 cuerdas seguidas** (el largo del modelo) de cada ficha evaluable, con tres
+  canales por cuerda:
+  - valor / suma de la ventana (sin escala; sin valor = 0);
+  - cuerda sin valor (0/1);
+  - la cuerda empieza un grupo (0/1).
+  Son 78 números por ventana. Las fichas con menos de 26 cuerdas quedan fuera.
+- *Embedding:* PCA aprendido sobre todas las ventanas del corpus (solo numpy). Se guardan los componentes que
+  explican el 90 % de la varianza, con un tope de 16.
+- *Parecido de una ficha:* la mayor similitud coseno entre alguna de sus ventanas y la ventana de QU1001 (Rojas).
+- *¿Azar?:* nulo de grupos (los grupos de la ficha se barajan enteros), 200 permutaciones por ficha.
+- *Validación (como X13):* los mismos 60 huéspedes y la misma inyección del modelo (Rojas y Murra; ruido 0, 10, 20 y
+  30 %). Recuperación = p ≤ 0.05; falsas alarmas = huéspedes sin nada plantado con p ≤ 0.05.
+- *Corpus:* fichas con p ≤ 0.05 frente a las esperadas (binomial), top 5 y coincidencia con el top 5 oficial.
+- *Descubrimiento (descriptivo):*
+  - (a) k-medias con k = 8 sobre las ventanas, con perfil medio y sitios sobrerrepresentados por grupo;
+  - (b) pares de ventanas **de quipus distintos** casi idénticas (coseno ≥ 0.99, ventanas con ≥ 20 cuerdas con
+    valor), como posibles cuentas duplicadas entre quipus.
+- *Lectura pre-registrada:*
+  - si recupera ≥ 80 % con 10 % de ruido y tiene ≤ 5 % de falsas alarmas, es un método válido y se reporta su
+    coincidencia con el top 5;
+  - si no, es un negativo: el embedding no ve el género.
