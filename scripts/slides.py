@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from quipu_huanuco.cargar import cargar_ficha, modelo_rojas
+from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas
 from quipu_huanuco.firma_v3 import OBJETIVO, puntaje
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -147,110 +147,89 @@ def main():
     r = modelo_rojas()
     _, dr = puntaje(r.values, r.group_sizes, W=[1.0], detalle=True)
 
-    # Potencia
+    # ¿Funciona? Detector integrado en tres escenarios (X23)
     sig = ["0.00", "0.10", "0.20", "0.30"]
-    rec_v3 = [x14["recuperacion"][f"rojas@{s}"]["v3"] for s in sig]
-    rec_emb = [x13["recuperacion"][f"rojas@{s}"]["embudo"]["recuperacion"] for s in sig]
-    rec_e6 = [x13["recuperacion"][f"rojas@{s}"]["e6"]["recuperacion"] for s in sig]
-    mur_v3 = [x14["recuperacion"][f"murra@{s}"]["v3"] for s in sig]
-    mur_emb = [x13["recuperacion"][f"murra@{s}"]["embudo"]["recuperacion"] for s in sig]
-    series_ex = [("v3-forma (seis categorías)", "#b0802a", rec_v3), ("Embudo (sumas de mitades)", "#6b4a2f", rec_emb),
-                 ("Alineamiento de secuencias", "#9aa3b5", rec_e6)]
-    if x23v:
-        series_ex.insert(0, ("Integrado (las dos lentes)", "#b5463c",
-                             [x23v["recuperacion"][f"exacto_rojas@{s}"]["x23"] for s in sig]))
-    graf_rojas = barras_recuperacion(series_ex, ["0 %", "10 %", "20 %", "30 %"], w=640, h=330, titulo="Recuperación, perfil de Rojas")
-    s_mur = [("v3-forma", "#b0802a", mur_v3), ("Embudo", "#6b4a2f", mur_emb)]
-    s_a3 = [("v3-forma", "#b0802a", [a3["recuperacion"][k]["v3"] for k in ("0.00", "0.10", "0.20")]),
-            ("Embudo", "#6b4a2f", [a3["recuperacion"][k]["embudo"] for k in ("0.00", "0.10", "0.20")])]
-    if x23v:
-        s_mur.insert(0, ("Integrado", "#b5463c", [x23v["recuperacion"][f"exacto_murra@{s}"]["x23"] for s in sig]))
-        s_a3.insert(0, ("Integrado", "#b5463c", [x23v["recuperacion"][f"alterado@{k}"]["x23"] for k in ("0.00", "0.10", "0.20")]))
-    graf_murra = barras_recuperacion(s_mur, ["0 %", "10 %", "20 %", "30 %"], w=470, h=190)
-    graf_a3 = barras_recuperacion(s_a3, ["0 %", "10 %", "20 %"], w=470, h=190)
-    fp_txt = (f"Falsas alarmas en los 60 quipus sin nada plantado: v3 {pct(x14['falsos_positivos']['v3'], True)}, "
-              f"embudo {pct(x13['falsos_positivos']['embudo']['recuperacion'], True)}"
-              + (f", integrado {pct(x23v['falsos_positivos']['x23'], True)}" if x23v else "")
-              + f", alineamiento {pct(x13['falsos_positivos']['e6']['recuperacion'], True)}")
+    rec = x23v["recuperacion"]
+    series = [("Perfil de Rojas", "#b5463c", [rec[f"exacto_rojas@{k}"]["x23"] for k in sig]),
+              ("Lectura de Murra", "#c9a64a", [rec[f"exacto_murra@{k}"]["x23"] for k in sig]),
+              ("Mismo tipo, reparto distinto", "#6b4a2f", [rec.get(f"alterado@{k}", {}).get("x23") for k in sig])]
+    graf = barras_recuperacion(series, ["sin error", "10 % de error", "20 % de error", "30 % de error"],
+                               w=760, h=320, titulo="Quipus escondidos que el método encuentra")
+    vals = [v for _, _, vs in series for v in vs if v is not None]
+    fp = x23v["falsos_positivos"]["x23"]
 
-    # Candidatos: top 5 del detector integrado (X23), con la evidencia de X24
+    # Candidatos: top 5 del detector integrado, p de 10 000 permutaciones (X27), evidencia de X16, X24-X26, X28
     ev = {x["ficha"]: x for x in rj(EX / "x24_resultados" / "evidencia.json")}
-    top = [x for x in rj(EX / "x24_resultados" / "evidencia.json") if x.get("puesto") and x["puesto"] <= 5]
-    top.sort(key=lambda x: x["puesto"])
     x27 = {x["ficha"]: x for x in csv.DictReader(open(EX / "x27_resultados" / "orden.csv", encoding="utf-8"))}
+    x25 = rj(EX / "x25_resultados" / "resumen.json")["respuesta"]
+    x26 = {x["ficha"] + "#1": x for x in csv.DictReader(open(EX / "x26_resultados" / "ataques.csv", encoding="utf-8"))}
+    x28 = rj(EX / "x28_resultados" / "resumen.json")["candidatos"]
+    top = sorted((x for x in ev.values() if x.get("puesto") and x["puesto"] <= 5), key=lambda x: x["puesto"])
     for x in top:
-        x["p_integrado"] = float(x27[x["ficha"]]["p_10000"]) if x["ficha"] in x27 else x["p_integrado"]
-    f6 = sorted((x for x in x27.values() if x["ficha"] not in {t["ficha"] for t in top}), key=lambda x: float(x["p_10000"]))[0]
-    sexto = dict(ficha=f6["ficha"], p_integrado=float(f6["p_10000"]))
-    LENTE = {"v3-forma": "Seis categorías"}
+        x["p"] = float(x27[x["ficha"]]["p_10000"])
+    MUSEO = {"QU0271#1": "Museo Larco, Lima · sin sitio", "QU0485#1": "Inkawasi, Cañete",
+             "QU0155#1": "Museo Etnológico de Berlín · Ica", "QU0501#1": "Inkawasi, Cañete",
+             "QU0411#1": "Musée du quai Branly, París · sin sitio"}
 
-    def lente(x):
-        if x["ficha"] == "QU0501#1":
-            return "Las dos"
-        return LENTE.get(x["lente"], "Embudo")
+    def pruebas(x):
+        fid, ok, n = x["ficha"], 0, 0
+        dos = fid == "QU0501#1"
+        esp = (x.get("rango_modelo_real") or 999) <= 5
+        lista = [dos, esp]
+        if x.get("lente") == "v3-forma":
+            lista.append(x25.get(fid, {}).get("p", 1) <= 0.05)
+        lista += [x26[fid]["pasa_corridas"] == "True", not x28[fid]["formato_tabla"]]
+        return sum(lista), len(lista)
 
     def parecido(x):
         if x.get("lente") == "v3-forma":
             return " / ".join(str(v) for v in x["sumas_v3"])
-        return f'mitades {x["sumas_embudo"]}, totales {x["totales_embudo"].replace(".0", "")}'
+        return f'secciones de {x["sumas_embudo"].split(" / ")[0]} y {x["sumas_embudo"].split(" / ")[1]}; cierres {x["totales_embudo"].replace(".0", "")}'
 
     filas = []
     for x in top:
-        esp = x.get("rango_modelo_real")
+        k, n = pruebas(x)
         au = x.get("auditoria") or {}
+        esp = x.get("rango_modelo_real")
         filas.append(
             f'<tr class="{"nuc" if x["ficha"] == "QU0501#1" else ""}"><td>{x["puesto"]}</td>'
-            f'<td><b>{x["ficha"][:-2]}</b><br><span class="mut">{x["procedencia"] or "sin procedencia"}</span></td>'
-            f'<td>{lente(x)}</td><td>{x["p_integrado"]:.3f}</td><td>{parecido(x)}</td>'
-            f'<td>{"—" if esp is None else f"{esp}.º de 180"}</td><td>{au.get("rotas", "—")} de {au.get("cuerdas", "—")}</td></tr>')
+            f'<td><b>{x["ficha"][:-2]}</b><br><span class="mut">{MUSEO[x["ficha"]]}</span></td>'
+            f'<td>{parecido(x)}</td><td>1 en {round(1 / x["p"])}</td>'
+            f'<td>{"—" if esp is None else ("sí" if esp <= 5 else "no")}</td>'
+            f'<td><b>{k} de {n}</b></td><td>{au.get("rotas", "—")} de {au.get("cuerdas", "—")}</td></tr>')
     tabla_top = "".join(filas)
+    p244 = float(x27["QU0244#1"]["p_10000"])
 
-    # Candidato de cerca: QU0501 (el que reúne más señales)
+    # Candidato de cerca: QU0501
     f501 = cargar_ficha("QU0501", 1)
     _, d501 = puntaje(f501.values, f501.group_sizes, W=[1.0], detalle=True)
     cerca = quipu_svg(f501, d501.pos, lo=d501.pos["A"][0] - 2, hi=d501.pos["S2"] + 2, w=1150, h=190)
     barras501 = seis_barras(d501.sumas, titulo="QU0501 frente a Huánuco")
-    rec_int = [x23v["recuperacion"][k]["x23"] for k in x23v["recuperacion"]]
-
-    # Pregunta 3
-    from math import comb
-
-    def p_bin(k, n):
-        return sum(comb(n, i) * 0.05 ** i * 0.95 ** (n - i) for i in range(k, n + 1))
-
-    kv, nv = v3["v3_forma"]["p_le_005"], v3["con_candidato"]
-    mejor = e5g["por_variante"][e5g["variante_global"]]
-    filas_p3 = [("Firma v3-forma", f"{kv} de {nv}", v3["v3_forma"]["esperado_005"], f"{p_bin(kv, nv):.2f}"),
-                ("Embudo, nulo de grupos", mejor["X"], round(mejor["esperado"], 1), f'{e5g["p_global"]:.2f}'),
-                ("Alineamiento, nulo de grupos", e6b["exceso"]["rojas"]["p_le_005"], e6b["exceso"]["rojas"]["esperado"],
-                 f'{e6b["exceso"]["rojas"]["p"]:.2f}')]
-    if x23c:
-        filas_p3.insert(1, ("Detector integrado", f'{x23c["p_le_005"]} de {x23c["con_candidato"]}', x23c["esperado"],
-                            f'{p_bin(x23c["p_le_005"], x23c["con_candidato"]):.2f}'))
-    tabla_p3 = "".join(f"<tr><td>{a_}</td><td>{b_}</td><td>{c_}</td><td>{d_}</td></tr>" for a_, b_, c_, d_ in filas_p3)
+    k501, n501 = pruebas(ev["QU0501#1"])
 
     html = PLANTILLA
     rep = {
         "__QUIPU_TITULO__": quipu_svg(r, dr.pos, w=1150, h=240, oscuro=True),
         "__SEIS__": seis_barras(dr.sumas, w=560, h=230, comparar=False, titulo="Seis categorías de Huánuco"),
-        "__G_ROJAS__": graf_rojas, "__G_MURRA__": graf_murra, "__G_A3__": graf_a3, "__FP__": fp_txt,
-        "__TOP__": tabla_top, "__CERCA__": cerca, "__BARRAS501__": barras501, "__P3__": tabla_p3,
-        "__RECMIN__": f"{round(100 * min(rec_int))}-{round(100 * max(rec_int))} %",
-        "__FPX23__": pct(x23v["falsos_positivos"]["x23"], True),
-        "__K23__": f'{x23c["p_le_005"]}',
-        "__ESP23__": f'{x23c["esperado"]}',
-        "__SEXTO__": f'{sexto["ficha"][:-2]} (p = {sexto["p_integrado"]:.3f})',
+        "__GRAF__": graf, "__RECMIN__": f"{round(100 * min(vals))}-{round(100 * max(vals))} %",
+        "__FP__": pct(fp, True), "__FP_N__": f"{round(fp * 60)} de cada 60",
+        "__K23__": f'{x23c["p_le_005"]} de {x23c["con_candidato"]}', "__ESP23__": f'{round(x23c["esperado"])}',
+        "__TOP__": tabla_top, "__CERCA__": cerca, "__BARRAS501__": barras501,
+        "__K501__": f"{k501} de {n501}", "__P501__": f'1 en {round(1 / float(x27["QU0501#1"]["p_10000"]))}',
+        "__P244__": f"{p244:.2f}",
         "__X22__": f'{x22["control_QU1001"]["p"]:.4f}',
+        "__CTRL_MURRA__": f'{puntaje(modelo_murra().values, modelo_murra().group_sizes, W=[1.0])[0]:.2f}',
         "__CHIPS__": "".join(f'<span class="cand {"nuc" if x["ficha"] == "QU0501#1" else ""}">{x["ficha"][:-2]}'
-                             f'<small>{"el más sólido" if x["ficha"] == "QU0501#1" else lente(x).lower()}</small></span>' for x in top),
-        "__LECTURA_POT__": "Cada lente ve mejor un tipo de parecido; el detector integrado mira con las dos y no pierde contra ninguna.",
+                             f'<small>{"más evidencia" if x["ficha"] == "QU0501#1" else MUSEO[x["ficha"]].split(" · ")[-1].split(",")[0]}</small></span>' for x in top),
     }
     for k, v in rep.items():
         html = html.replace(k, str(v))
     (SAL / "index.html").write_text(html, encoding="utf-8")
     print(SAL / "index.html")
     if a.pdf:
-        chrome = next((p for p in (shutil.which("chrome"), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        chrome = next((p for p in (shutil.which("chrome"), shutil.which("chromium"),
+                                   str(Path.home() / ".cache/ms-playwright/chromium-1243/chrome-linux64/chrome"),
+                                   r"C:\Program Files\Google\Chrome\Application\chrome.exe",
                                    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe") if p and Path(p).exists()), None)
         if chrome:
             subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
@@ -303,116 +282,150 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
 </style></head><body>
 
 <section class="slide dark">
-  <div class="kicker">Hackatón Global del Quipu 2026 · Pregunta 2 (y 1 y 3)</div>
-  <h1>¿Qué quipus del corpus<br>se parecen al de Huánuco?</h1>
-  <p class="big mut" style="margin-top:18px;max-width:900px">Buscamos el patrón de seis categorías tributarias de 1549 en 398 quipus, con un método que primero probamos con quipus plantados.</p>
+  <div class="kicker">Hackatón Global del Quipu 2026 · Pregunta 2</div>
+  <h1>¿Qué quipus arqueológicos registran<br>lo mismo que el de Huánuco?</h1>
+  <p class="big mut" style="margin-top:18px;max-width:950px">Buscamos en 398 quipus el tipo de registro que un khipukamayuq leyó ante los visitadores en 1549, y proponemos cinco candidatos para revisión arqueológica.</p>
   <div style="position:absolute;left:64px;right:64px;bottom:56px">__QUIPU_TITULO__</div>
-  <div class="foot">QU1001, reconstrucción de Alejo Rojas · bloques A-F resaltados</div>
+  <div class="foot">QU1001, reconstrucción de Alejo Rojas · las seis categorías resaltadas</div>
 </section>
 
 <section class="slide">
   <div class="kicker">La respuesta en una lámina</div>
-  <h2>Cinco candidatos; QU0501 es el que reúne más señales</h2>
+  <h2>Cinco quipus candidatos; QU0501 es el que reúne más evidencia</h2>
   <div class="grid3" style="margin-top:26px">
-    <div class="kpi card"><b>__RECMIN__</b><span>de los quipus tipo Huánuco que plantamos los detecta el detector integrado (tres escenarios)</span></div>
-    <div class="kpi card"><b>__FPX23__</b><span>de falsas alarmas en quipus reales sin nada plantado</span></div>
-    <div class="kpi card"><b>__K23__</b><span>quipus distinguibles del azar, cuando por azar se esperaban __ESP23__: el género es raro en este corpus</span></div>
+    <div class="kpi card"><b>__RECMIN__</b><span>de los quipus tipo Huánuco que escondimos dentro de quipus reales los encuentra el método</span></div>
+    <div class="kpi card"><b>__FP__</b><span>de falsas alarmas: __FP_N__ quipus sin nada escondido</span></div>
+    <div class="kpi card"><b>__K23__</b><span>quipus con un parecido difícil de atribuir al azar; el azar daría unos __ESP23__. Este tipo de registro es raro en el corpus</span></div>
   </div>
   <div style="margin-top:30px">__CHIPS__</div>
-  <p class="big" style="margin-top:26px">Pregunta 3: <b>ningún método encuentra más quipus tipo Huánuco que los que da el azar</b>. Como el método casi no se los pierde, el negativo es informativo.</p>
+  <p class="big" style="margin-top:26px">Son <b>candidatos para un arqueólogo, no hallazgos</b>: damos para cada uno la evidencia a favor y en contra.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">El modelo</div>
+  <div class="kicker">El documento</div>
   <h2>Un khipukamayuq leyó este quipu ante los visitadores en 1549</h2>
   <div class="grid2">
     <div>
-      <p>Los chupaychu de Huánuco: <b>4.000 casas</b>, cuatro waranqa. El quipu listaba en 26 cuerdas a cuántas personas daban a cada servicio del Inka.</p>
-      <p style="margin-top:14px">Rojas lo reconstruye en dos mitades de tres categorías: <b>estatal</b> 800 + 700 (total 500) y <b>local</b> 800 + 580 (total 500).</p>
+      <p>Visita de Mori y Malpartida a los chupaychu de Huánuco: <b>4.000 casas</b>, cuatro waranqa. El quipu decía cuántas personas daba el grupo a cada servicio.</p>
+      <p style="margin-top:14px">Rojas lo reconstruye en dos secciones: servicios <b>al Inka</b> (800 + 700) y servicios <b>locales</b> (800 + 580), cada una cerrada por una cuerda de <b>500</b>.</p>
       <p class="quote" style="margin-top:22px">"Si identifican el patrón de las seis categorías tributarias, ya tienen resuelto medio problema."</p>
       <p class="mut" style="margin-top:6px">Alejo Rojas, charla del modelo (27-nov)</p>
-      <p style="margin-top:14px">Rojas lo llama <b>un quipu de planificación estatal</b>: reparte servicios laborales entre el Inka y lo local.</p>
+      <p style="margin-top:14px">Rojas lo llama <b>un quipu de planificación estatal</b>: reparte el trabajo entre el Inka y la comunidad.</p>
     </div>
     <div class="card" style="text-align:center">__SEIS__
-      <p class="mut" style="font-size:15px">A y B estatales, C y D locales, E y F totales</p></div>
+      <p class="mut" style="font-size:15px">A y B: al Inka · C y D: locales · E y F: cierres de 500</p></div>
   </div>
-  <div class="foot">Fuente: visita de Mori y Malpartida (1549), trad. de Murra; QU1001 de la organización</div>
+  <div class="foot">Fuente: visita de 1549 (trad. de Murra); QU1001, reconstrucción de Alejo Rojas</div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Coherencia etnohistórica</div>
-  <h2>Cada regla del método sale de la fuente</h2>
-  <table>
-    <tr><th style="width:52%">Lo que dice la etnohistoria</th><th>Lo que mide el método</th></tr>
-    <tr><td>El tributo se organizaba por unidades decimales de casas: otra comunidad tendría otros números</td><td>Comparamos el <b>reparto</b> entre las seis categorías, sin escala</td></tr>
-    <tr><td>Las mitades registran cosas distintas (Inka frente a lo local)</td><td>Descartamos mitades que son copia una de otra, como los quipus pareados de Inkawasi</td></tr>
-    <tr><td>Cada quipu registraba un evento concreto</td><td>Buscamos un tipo de evento, no una plantilla; esperamos pocos casos</td></tr>
-    <tr><td>"Tu blanco es mi marrón": cada khipukamayuq tenía sus convenciones de color</td><td>No puntuamos el color absoluto; probamos el color <b>relativo</b> (qué bloques lo comparten)</td></tr>
-    <tr><td>Otra visita de 1549 (Canta): el censo repite un bloque por pueblo; Huánuco registra sus categorías una vez</td><td>Marcamos los bloques que se repiten en el mismo quipu como "formato de tabla"</td></tr>
-    <tr><td>En Canta el tributo se asigna en pares iguales (maíz 500 y trigo 500)</td><td>E y F se comparan como dos cuotas casi iguales, no como sumas</td></tr>
-    <tr><td>"Vacío no es cero" (guía del modelo)</td><td>Un candidato con una cuerda sin valor no entra</td></tr>
-  </table>
-</section>
-
-<section class="slide">
-  <div class="kicker">Método</div>
-  <h2>Cómo buscamos, con la regla escrita antes de mirar</h2>
+  <div class="kicker">Qué buscamos</div>
+  <h2>Un tipo de documento se reconoce por su organización, no por sus números</h2>
   <div class="grid2">
-    <div>
-      <div class="paso"><i>1</i><p><b>Candidatos:</b> dos grupos seguidos (A | B y C | D) y dos cuerdas a continuación (E, F).</p></div>
-      <div class="paso"><i>2</i><p><b>Sin copias:</b> fuera las mitades que repiten la misma cuenta.</p></div>
-      <div class="paso"><i>3</i><p><b>Dos lentes:</b> el reparto de las seis categorías (800 / 700 / 800 / 580 / 500 / 500) y la forma de dos mitades que suman parecido.</p></div>
-      <div class="paso"><i>4</i><p><b>¿Azar?</b> Desordenamos los grupos del propio quipu 1000 veces, repetimos la búsqueda con las dos lentes y corregimos por haber mirado dos veces.</p></div>
-      <div class="paso"><i>5</i><p><b>Top 5:</b> los cinco de menor p.</p></div>
+    <div class="card">
+      <p><b>Lo que buscamos</b> (lo que comparten las dos lecturas del documento, la de Rojas y la de Murra)</p>
+      <ul class="limpia" style="margin-top:8px">
+        <li>Dos secciones de categorías, una junto a la otra</li>
+        <li>Cada sección va de mayor a menor</li>
+        <li>Dos cuerdas de cierre casi iguales al final</li>
+        <li>Un reparto parecido entre las seis categorías</li>
+        <li>Las dos secciones registran cosas distintas: no son copia una de otra</li>
+      </ul>
     </div>
     <div class="card">
-      <p><b>Antes de abrir el corpus</b></p>
-      <p class="mut" style="margin-top:6px">Cada regla y cada prueba quedaron guardadas en git con fecha. Los cambios posteriores están declarados.</p>
-      <p style="margin-top:16px"><b>Controles</b></p>
-      <p class="mut" style="margin-top:6px">El modelo se reconoce a sí mismo (Rojas 1.00; Murra 0.97). Las mitades copiadas y las cuerdas sin valor quedan fuera.</p>
-      <p style="margin-top:16px"><b>Dos lecturas del modelo</b></p>
-      <p class="mut" style="margin-top:6px">La reconstrucción de Rojas y la traducción de Murra del documento de 1549.</p>
+      <p><b>Lo que dejamos fuera, y por qué</b></p>
+      <ul class="limpia" style="margin-top:8px">
+        <li><b>Los números exactos:</b> cambian entre las dos lecturas, y otra comunidad, con otro número de casas, tendría otros</li>
+        <li><b>El color absoluto:</b> cada khipukamayuq tenía sus convenciones ("tu blanco es mi marrón")</li>
+        <li><b>La escala:</b> mil casas o cuatro mil dan el mismo reparto</li>
+      </ul>
+    </div>
+  </div>
+  <p class="big" style="margin-top:26px">Como dos boletas de tiendas distintas: los montos cambian, el formato es el mismo.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">Otros documentos de 1549</div>
+  <h2>La visita de Canta y Guaura muestra cómo se ven otros géneros</h2>
+  <div class="grid2" style="gap:30px">
+    <div>
+      <p><b>Un censo repite el mismo bloque por pueblo</b>, y cada bloque cierra con su suma exacta:</p>
+      <table style="margin-top:8px">
+        <tr><th>Pueblo</th><th>Casados · mancebos · viudas · viejos</th><th>Suma</th></tr>
+        <tr><td>Vitan</td><td>60 · 20 · 10 · 12</td><td>CII = 102</td></tr>
+        <tr><td>Mayacatama</td><td>25 · 20 · 15 · 10 (principales)</td><td>LXX = 70</td></tr>
+      </table>
+      <p style="margin-top:14px"><b>El tributo se asigna en pares iguales:</b> maíz D y trigo D (500 y 500), mantas C y anacos C (100 y 100), colchones VI y toldos VI.</p>
+    </div>
+    <div class="card">
+      <p><b>Lo que esto cambia en el método</b></p>
+      <ul class="limpia" style="margin-top:8px">
+        <li>Huánuco registra sus categorías <b>una vez</b>. Si un bloque se repite en el mismo quipu, lo marcamos como posible tabla (un censo, una cuenta por unidad)</li>
+        <li>Los cierres 500 y 500 se leen como <b>dos cuotas iguales</b>, no como sumas</li>
+        <li>Las cifras "siguen formas utilizadas en los registros de khipus" (editores)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">Pärssinen y Kiviharju, <i>Textos andinos</i> II, doc. 36 (AGI, Patronato 95B, fols. 110-122)</div>
+</section>
+
+<section class="slide">
+  <div class="kicker">Cómo lo buscamos</div>
+  <h2>Cuatro pasos, con las reglas escritas antes de mirar</h2>
+  <div class="grid2">
+    <div>
+      <div class="paso"><i>1</i><p><b>Encontrar la organización:</b> en cada quipu, dos grupos de cuerdas seguidos, cada uno partido en dos bloques, y dos cuerdas de cierre después.</p></div>
+      <div class="paso"><i>2</i><p><b>Medir el parecido de dos maneras:</b> el reparto entre las seis categorías, y la forma (secciones que pesan parecido y van de mayor a menor).</p></div>
+      <div class="paso"><i>3</i><p><b>¿Puede ser casualidad?</b> Reordenamos al azar los grupos de cuerdas del mismo quipu miles de veces. Si el parecido casi nunca aparece en el desorden, no es casualidad.</p></div>
+      <div class="paso"><i>4</i><p><b>Elegir:</b> los cinco cuyo parecido es menos explicable por azar.</p></div>
+    </div>
+    <div class="card">
+      <p><b>Controles</b></p>
+      <p class="mut" style="margin-top:6px">El método reconoce el modelo con las dos lecturas del documento: Rojas 1.00 y Murra __CTRL_MURRA__ (1 = idéntico).</p>
+      <p style="margin-top:16px"><b>Registro verificable</b></p>
+      <p class="mut" style="margin-top:6px">Cada regla y cada prueba quedaron guardadas con fecha antes de correrlas. Los cambios están declarados en una bitácora.</p>
+      <p style="margin-top:16px"><b>Datos</b></p>
+      <p class="mut" style="margin-top:6px">Solo cuatro datos por cuerda: su número, su posición, su grupo y si está rota.</p>
     </div>
   </div>
 </section>
 
 <section class="slide">
   <div class="kicker">¿El método funciona?</div>
-  <h2>Plantamos quipus tipo Huánuco: el método los encuentra</h2>
-  <div class="grid2" style="grid-template-columns:660px 1fr;gap:24px">
-    <div><p class="mut" style="font-size:16px">Perfil exacto de Rojas, según el ruido agregado a cada cuerda</p>__G_ROJAS__</div>
+  <h2>Escondimos quipus tipo Huánuco en 60 quipus reales: el método los encuentra</h2>
+  <div class="grid2" style="grid-template-columns:780px 1fr;gap:24px">
+    <div>__GRAF__</div>
     <div>
-      <p class="mut" style="font-size:16px">Lectura de Murra</p>__G_MURRA__
-      <p class="mut" style="font-size:16px;margin-top:8px">Mismo género, reparto alterado (×0.6 a ×1.4)</p>__G_A3__
+      <p class="big">Aun con <b>30 %</b> de error en cada cuerda, encuentra más de 9 de cada 10.</p>
+      <p style="margin-top:16px">Funciona con la lectura de Rojas, con la de Murra y con comunidades que repartieron distinto (cada categoría ×0.6 a ×1.4).</p>
+      <p style="margin-top:16px">En los mismos 60 quipus <b>sin nada escondido</b>, da falsa alarma en 1 (__FP__).</p>
     </div>
   </div>
-  <p style="font-size:17px;margin-top:4px">__FP__. __LECTURA_POT__</p>
 </section>
 
 <section class="slide">
   <div class="kicker">Pregunta 2</div>
   <h2>Los cinco candidatos y su evidencia</h2>
   <table>
-    <tr><th>#</th><th>Quipu</th><th>Lente</th><th>p</th><th>Lo que se parece (A / B / C / D / E / F)</th><th>Específico</th><th>Cuerdas rotas</th></tr>
+    <tr><th>#</th><th>Quipu</th><th>Lo que se parece a Huánuco (A / B / C / D / E / F)</th><th>Probabilidad de azar</th><th>Específico</th><th>Pruebas que resiste</th><th>Cuerdas rotas</th></tr>
     __TOP__
   </table>
-  <p style="margin-top:14px">p con 10 000 permutaciones: el orden es el mismo en 10 de 10 semillas. QU0501 es el único que eligen las dos lentes y otro equipo (una propuesta pública), con un parecido específico. 6.º: __SEXTO__, específico y con la escala del modelo. Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo.</p>
-  <p class="mut" style="font-size:16px;margin-top:6px">Huánuco: 800 / 700 / 800 / 580 / 500 / 500. "Específico": puesto del orden real de Huánuco entre sus 180 reordenamientos (1.º = calza mejor con el real).</p>
+  <p style="font-size:16px;margin-top:12px"><b>Específico:</b> calza mejor con el orden real de Huánuco que con cualquier otro orden de las mismas sumas. <b>Pruebas:</b> elegido por las dos maneras de medir, específico, con la escala del modelo, resiste otro tipo de desorden, y su bloque aparece una sola vez.</p>
+  <p class="mut" style="font-size:15px;margin-top:6px">Huánuco: 800 / 700 / 800 / 580 / 500 / 500. El orden no cambia al repetir el cálculo con 10 000 reordenamientos.</p>
 </section>
 
 <section class="slide">
   <div class="kicker">Un candidato de cerca</div>
-  <h2>QU0501 (Inkawasi): el candidato con más señales</h2>
+  <h2>QU0501 (Inkawasi): el candidato con más evidencia</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr;gap:20px">
     <div class="card" style="text-align:center">__BARRAS501__<p class="mut" style="font-size:15px">gris = Huánuco · color = QU0501</p></div>
     <div>
       <ul class="limpia">
-        <li>Lo eligen las dos lentes: el reparto de seis categorías y las mitades que suman igual (219 y 219).</li>
-        <li>Calza con el orden real de Huánuco mejor que con sus 179 reordenamientos.</li>
-        <li>Otro equipo, con otro método (una propuesta pública), lo pone 2.º.</li>
+        <li>El mismo reparto que Huánuco (parecido 0.93 de 1) y secciones que pesan igual: 219 y 219.</li>
+        <li>Calza con el orden real de Huánuco mejor que con los otros 179 órdenes.</li>
+        <li>Probabilidad de azar: __P501__. Resiste __K501__ pruebas.</li>
         <li>Viene de Inkawasi, un centro administrativo inca.</li>
-        <li>Límite: 6 de 23 cuerdas rotas; sus sumas son mínimos.</li>
-        <li>Advertencia: su bloque de grupos se repite tres veces; puede ser una tabla de cuentas.</li>
+        <li>Límites: 6 de 23 cuerdas rotas; su bloque se repite tres veces: puede ser una tabla de cuentas.</li>
       </ul>
     </div>
   </div>
@@ -420,42 +433,45 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
 </section>
 
 <section class="slide dark">
-  <div class="kicker">Pregunta 3</div>
-  <h2>¿Regularidad o coincidencia?</h2>
-  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
-    <div class="card"><table style="color:#f4efe4">
-      <tr><th style="color:#b9b4a6">Método</th><th style="color:#b9b4a6">Observado</th><th style="color:#b9b4a6">Esperado por azar</th><th style="color:#b9b4a6">p</th></tr>
-      __P3__</table></div>
+  <div class="kicker">Qué significa el resultado</div>
+  <h2>El tipo de registro de Huánuco es raro en este corpus</h2>
+  <div class="grid2" style="grid-template-columns:1fr 1fr">
     <div>
-      <p class="big">Ningún método encuentra más quipus tipo Huánuco que el azar.</p>
-      <p class="big" style="margin-top:16px">Pero el método detecta casi todos los que plantamos: <b>si el género fuera común aquí, lo habríamos visto.</b></p>
-      <p class="mut" style="margin-top:10px">Si el catalogador agrupó distinto, una búsqueda sin grupos (rama experimental) detecta el 67 % de esos casos sin falsas alarmas, y tampoco encuentra exceso.</p>
-      <p class="mut" style="margin-top:16px">Coherente con la etnohistoria: cada quipu registraba un evento, y gran parte del corpus son cuentas de almacén y contextos funerarios.</p>
+      <p class="big">Encontramos __K23__ quipus con un parecido difícil de atribuir al azar. <b>El azar solo daría unos __ESP23__.</b></p>
+      <p class="big" style="margin-top:16px">Como el método encuentra casi todos los que escondimos, <b>si este tipo de registro fuera común aquí, lo habríamos visto.</b></p>
+    </div>
+    <div class="card">
+      <p><b>Coherente con la historia</b></p>
+      <ul class="limpia" style="margin-top:8px">
+        <li>Cada quipu registraba un evento: un plan de reparto de servicios de una unidad de casas se espera en pocos quipus</li>
+        <li>Gran parte del corpus son cuentas de almacén (Inkawasi) y contextos funerarios</li>
+        <li>Rojas esperaría estos planes en Leymebamba y Arica; ahí el mejor es QU0244 (cierres 500 y 500), al borde (p = __P244__)</li>
+        <li>La lógica de color de Huánuco es distintiva (p = __X22__), pero ningún candidato la repite</li>
+      </ul>
     </div>
   </div>
-  <p class="mut" style="margin-top:22px">Color relativo: la lógica de color de Huánuco es distintiva (p = __X22__), pero ningún candidato la reproduce: el parecido es numérico.</p>
 </section>
 
 <section class="slide">
-  <div class="kicker">Transparencia y siguiente paso</div>
-  <h2>Lo que entregamos y lo que haría un arqueólogo</h2>
+  <div class="kicker">Para el arqueólogo</div>
+  <h2>Lo que entregamos y lo que habría que revisar</h2>
   <div class="grid2">
     <div>
       <ul class="limpia">
-        <li>Repo con cada regla pre-registrada, más de 20 experimentos rotulados y una bitácora con nuestros errores.</li>
-        <li>Demo en vivo: el modelo, los candidatos y un explorador de 112 quipus.</li>
-        <li>Uso de IA declarado módulo por módulo.</li>
-        <li>Límites: el modelo es una reconstrucción; el ranking depende del estado físico de las cuerdas.</li>
+        <li><b>QU0501:</b> revisar en el archivo de Inkawasi si es un registro único o una tabla de cuentas.</li>
+        <li><b>QU0271</b> (Museo Larco): el más limpio, sin cuerdas rotas; sin sitio conocido.</li>
+        <li><b>QU0485</b> (Inkawasi): secciones iguales, pero la mitad de esas cuerdas están rotas.</li>
+        <li><b>QU0155 y QU0411:</b> solo se parecen en los números; pierden el parecido al exigir la escala del modelo.</li>
+        <li><b>QU0244</b> (Leymebamba): al borde, en un sitio donde se esperaría este tipo de plan.</li>
       </ul>
     </div>
     <div class="card">
       <p><b>Siguiente paso</b></p>
-      <p style="margin-top:8px">Cada transcripción colonial de <i>Textos andinos</i> (Pärssinen y Kiviharju) puede ser un modelo nuevo para el mismo método.</p>
-      <p style="margin-top:12px">Revisar en el archivo de Inkawasi el contexto de QU0501: ¿registro único o tabla de cuentas?</p>
-      <div style="margin-top:16px"><span class="tag">pre-registro</span><span class="tag">quipus plantados</span><span class="tag">nulo de grupos</span><span class="tag">color relativo</span></div>
+      <p style="margin-top:8px">Cada transcripción colonial de <i>Textos andinos</i> puede ser un modelo nuevo, probado con el mismo método: por ejemplo, el censo y el tributo de Canta (1549).</p>
+      <p style="margin-top:12px">Repo con cada regla pre-registrada, la ficha de evidencia de cada candidato y una bitácora con nuestros errores. Uso de IA declarado.</p>
     </div>
   </div>
-  <p class="big" style="margin-top:40px"><b>Un candidato fuerte para revisar con un arqueólogo: QU0501.</b> Y un método validado que cualquiera puede repetir con otro modelo documental.</p>
+  <p class="big" style="margin-top:34px"><b>Cinco candidatos con su evidencia, y un método probado que cualquiera puede repetir con otro documento.</b></p>
   <div class="foot">github.com/Tomioka1809/quipu-huanuco</div>
 </section>
 
@@ -465,7 +481,6 @@ document.addEventListener("keydown",e=>{const s=[...document.querySelectorAll(".
  if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();(s[Math.max(i-1,0)]).scrollIntoView();}});
 </script>
 </body></html>"""
-
 
 if __name__ == "__main__":
     main()

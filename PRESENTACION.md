@@ -8,59 +8,69 @@
 > "3 min exposición + 2 min preguntas". Ensayar también la **versión de 3 minutos** (al final de este archivo).
 
 ## 1 · Portada (15 s)
-*"Nuestra pregunta es la 2: qué quipus del corpus se parecen más al de Huánuco, y con qué evidencia. Antes de buscar,
-construimos un método y lo probamos con quipus plantados."*
+*"Nuestra pregunta es la 2: qué quipus arqueológicos registran lo mismo que el de Huánuco, y con qué evidencia. Lo
+pensamos como lo pensaría un arqueólogo: buscar un tipo de documento, no una copia."*
 
 ## 2 · La respuesta en una lámina (35 s)
 - Cinco candidatos: QU0271, QU0485, QU0155, **QU0501** y QU0411.
-- El detector encuentra el 93-100 % de los quipus tipo Huánuco que plantamos, con 1.7 % de falsas alarmas.
-- *"Y una respuesta honesta a la pregunta 3: en el corpus hay tantos candidatos como esperaríamos por azar. El género
-  de Huánuco es raro aquí, y como el método casi no se los pierde, ese negativo dice algo."*
+- El método encuentra el 93-100 % de los quipus tipo Huánuco que escondimos dentro de quipus reales, y da falsa
+  alarma en 1 de cada 60.
+- *"Encontramos 5 quipus con un parecido difícil de atribuir al azar, cuando el azar daría unos 6. Este tipo de
+  registro es raro en el corpus. Por eso los damos como candidatos para un arqueólogo, no como hallazgos."*
 
-## 3 · El modelo (30 s)
-- Un khipukamayuq chupaychu leyó este quipu en 1549: 4.000 casas, 26 cuerdas de servicios al Inka.
-- Rojas lo reconstruye en dos mitades de tres categorías: estatal 800 + 700 (total 500) y local 800 + 580 (total 500).
-- *"Rojas nos dijo: si encuentran el patrón de las seis categorías, tienen medio problema resuelto. Eso medimos."*
+## 3 · El documento (30 s)
+- En 1549 un khipukamayuq chupaychu leyó este quipu ante los visitadores: 4.000 casas, servicios al Inka y servicios
+  locales.
+- Rojas lo reconstruye en dos secciones (al Inka 800 + 700, locales 800 + 580), cada una cerrada por 500.
+- *"Rojas lo llama un quipu de planificación estatal, y nos dijo: si encuentran el patrón de las seis categorías,
+  tienen medio problema resuelto."*
 
-## 4 · De la etnohistoria al método (40 s)
-- Medimos el **reparto**, no los números: el tributo se organizaba por unidades decimales de casas.
-- Descartamos mitades que son copia (en Inkawasi hay quipus pareados de doble control; en Huánuco las mitades son
-  distintas).
-- *"Ayer nos contaron que cada quipu registraba un evento, y que dos khipukamayuq se explicaban sus quipus diciendo
-  'tu blanco es mi marrón'. Por eso no comparamos colores absolutos: probamos el color relativo."*
+## 4 · Qué buscamos (35 s)
+- *"Un tipo de documento se reconoce por su organización, como una boleta: los montos cambian, el formato no."*
+- Lo que comparten las dos lecturas del documento (Rojas y Murra): dos secciones, cada una de mayor a menor, dos
+  cierres casi iguales, un reparto parecido, secciones distintas entre sí.
+- Lo que dejamos fuera: los números exactos (cambian entre lecturas y entre comunidades), el color absoluto ("tu blanco
+  es mi marrón") y la escala.
 
-## 5 · Método (30 s)
-- Dos lentes: el reparto de seis categorías y la forma de dos mitades que suman igual.
-- Desordenamos los grupos del propio quipu 1000 veces: p = qué tan seguido el azar produce algo igual o más parecido.
-- *"Cada regla está guardada en git antes de mirar el corpus. Si cambiamos algo después, lo declaramos."*
+## 5 · Otros documentos de 1549 (30 s)
+- La visita de Canta y Guaura (*Textos andinos* II): el censo repite el mismo bloque por pueblo y cierra cada uno con
+  su suma; el tributo se asigna en pares iguales (maíz 500 y trigo 500).
+- *"Eso nos dice dos cosas: un bloque repetido es otro género, un censo o una tabla; y los dos 500 de Huánuco se leen
+  como cuotas iguales, no como sumas."*
 
-## 6 · ¿Funciona? (40 s)
-- Plantamos quipus tipo Huánuco en 60 quipus reales: perfil de Rojas, lectura de Murra y reparto alterado.
-- Cada lente ve mejor una cosa; el detector integrado mira con las dos y no pierde contra ninguna: 93-100 %.
-- Falsas alarmas: 1.7 %, una de cada 60.
-- *"La prueba del reparto alterado la diseñamos para criticar nuestro propio método de seis categorías. Por eso
-  integramos las dos lentes."*
+## 6 · Cómo lo buscamos (30 s)
+- Cuatro pasos: encontrar la organización, medir el parecido de dos maneras, ver si puede ser casualidad, elegir los
+  cinco menos explicables por azar.
+- *"Para saber si es casualidad, desordenamos los grupos de cuerdas del mismo quipu miles de veces. Si el parecido
+  casi nunca aparece en el desorden, no es casualidad."*
+- Controles: el método reconoce el modelo con las dos lecturas. Cada regla quedó guardada con fecha antes de correrla.
 
-## 7 · Los cinco candidatos (40 s)
-- Señalar la tabla: lente, p, lo que se parece, específico y cuerdas rotas.
-- *"No todos valen lo mismo. Tres tienen un reparto parecido, pero calzan igual con otros órdenes de las mismas sumas.
-  QU0485 tiene mitades iguales, pero la mitad de esas cuerdas están rotas."*
-- *"Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo, no hallazgos."*
+## 7 · ¿El método funciona? (30 s)
+- Escondimos quipus tipo Huánuco en 60 quipus reales, con la lectura de Rojas, con la de Murra y con repartos
+  distintos.
+- *"Aun con 30 % de error en cada cuerda, el método encuentra más de 9 de cada 10. Y en quipus sin nada escondido, da
+  falsa alarma en 1 de 60."*
 
-## 8 · QU0501 de cerca (35 s)
-- Lo eligen las dos lentes; calza con el orden real de Huánuco mejor que con sus 179 reordenamientos; otro equipo
-  (una propuesta pública) lo pone 2.º con otro método; viene de Inkawasi, un centro administrativo inca.
-- Límite: 6 de sus 23 cuerdas están rotas.
+## 8 · Los cinco candidatos (35 s)
+- Señalar la tabla: museo y sitio, lo que se parece, probabilidad de azar (1 en 38 a 1 en 82), si es específico,
+  cuántas pruebas resiste, cuerdas rotas.
+- *"No todos valen lo mismo. QU0155 y QU0411 solo se parecen en los números. QU0485 tiene secciones iguales, pero la
+  mitad de esas cuerdas están rotas."*
 
-## 9 · Pregunta 3 (30 s)
-- Cuatro métodos, ninguno con más candidatos que el azar.
-- *"Si el género fuera común aquí, y registrado con grupos como los del modelo, lo habríamos visto."*
-- Color relativo: el modelo es distintivo; ningún candidato lo reproduce.
+## 9 · QU0501 de cerca (35 s)
+- El mismo reparto que Huánuco (0.93 de 1), secciones de 219 y 219, calza con el orden real mejor que con los otros
+  179, resiste 4 de 5 pruebas, viene de Inkawasi.
+- *"Su límite es importante: su bloque se repite tres veces en el quipu, así que podría ser una tabla de cuentas. Es
+  lo primero que revisaríamos en el archivo."*
 
-## 10 · Cierre (20 s)
-- *"Un candidato fuerte, QU0501, para revisar con un arqueólogo: la primera pregunta es si es un registro único o una
-  tabla de cuentas, porque su bloque se repite tres veces. Y un método que cualquiera puede repetir con otro
-  modelo documental, por ejemplo con las transcripciones de Textos andinos."*
+## 10 · Qué significa el resultado (25 s)
+- *"Si este tipo de registro fuera común en el corpus, lo habríamos visto."*
+- Coherente con la historia: cada quipu registraba un evento; mucho del corpus son cuentas de almacén y contextos
+  funerarios; Rojas esperaría estos planes en Leymebamba y Arica, donde el mejor (QU0244) queda al borde.
+
+## 11 · Para el arqueólogo (20 s)
+- *"Entregamos cinco candidatos con su ficha de evidencia y un método probado que cualquiera puede repetir con otro
+  documento colonial, por ejemplo el censo de Canta."*
 
 ---
 
@@ -72,7 +82,7 @@ construimos un método y lo probamos con quipus plantados."*
 | Si ninguno sobrevive a la corrección, ¿qué valor tienen? | Son los cinco cuyo parecido es menos explicable por azar con un método probado. Damos su evidencia a favor y en contra para que un arqueólogo decida. |
 | ¿Qué significa "específico"? | Probamos las 180 formas de reordenar las seis sumas de Huánuco. Si el quipu calza mejor con el orden real que con los otros, su parecido es de Huánuco y no una regularidad cualquiera. |
 | ¿Y el color? | El khipukamayuq usaba convenciones locales ("tu blanco es mi marrón"). No puntuamos colores absolutos; probamos qué bloques comparten color. El modelo es distintivo en eso (p = 0.0005), pero ningún candidato lo reproduce. |
-| ¿Y si el quipu se registró con otros grupos? | Es nuestro límite principal, medido por el compañero (A5): la recuperación cae. Tenemos una búsqueda sin grupos en una rama experimental para ese caso. |
+| ¿Y si el quipu se registró con otros grupos? | Es nuestro límite principal y está medido (A5): si el catalogador agrupó las cuerdas de otra forma, la detección cae. |
 | ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
 | ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
 | ¿No es una coincidencia que solo aparece al ignorar la escala? | Lo probamos: exigiendo un total del orden del modelo (388 a 38 800), QU0501, QU0271 y QU0100 siguen con p ≤ 0.05. Medimos el reparto porque el tributo se calculaba por unidades decimales de casas: una unidad menor da números menores con el mismo reparto. |
@@ -86,11 +96,12 @@ construimos un método y lo probamos con quipus plantados."*
 
 | Lámina | Tiempo | Qué decir |
 |---|---|---|
-| 2 · Respuesta | 40 s | Los cinco, QU0501 como el que reúne más señales, 93-100 % de detección con 1.7 % de falsas alarmas |
-| 3 · Modelo | 25 s | 1549, khipukamayuq, seis categorías; "un quipu de planificación estatal" (Rojas) |
-| 6 · ¿Funciona? | 35 s | Plantados en 60 quipus reales; el integrado no pierde contra ninguna lente |
-| 8 · QU0501 | 40 s | Las dos lentes, específico, otro equipo, Inkawasi; cuerdas rotas; posible tabla (bloque repetido) |
-| 9 · Pregunta 3 | 30 s | Tantos como el azar; negativo informativo; color relativo |
-| 10 · Cierre | 10 s | Un candidato fuerte y un método repetible |
+| 2 · Respuesta | 35 s | Los cinco, QU0501 con más evidencia; 93-100 % de detección, falsa alarma 1 de 60 |
+| 3 · Documento | 25 s | 1549, khipukamayuq, dos secciones y cierres de 500; "quipu de planificación estatal" |
+| 4 · Qué buscamos | 25 s | Un tipo de documento: organización, no números (la boleta) |
+| 8 · Candidatos | 30 s | La tabla: probabilidad de azar, específico, pruebas que resiste |
+| 9 · QU0501 | 35 s | Reparto 0.93, 4 de 5 pruebas, Inkawasi; posible tabla de cuentas |
+| 10 · Resultado | 20 s | Raro en el corpus; si fuera común lo habríamos visto |
+| 11 · Cierre | 10 s | Candidatos con evidencia y un método repetible |
 
-Se saltan la 1, la 4, la 5 y la 7: quedan para las preguntas.
+Se saltan la 1, la 5, la 6 y la 7: quedan para las preguntas.
