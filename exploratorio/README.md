@@ -823,3 +823,12 @@ candidato)
 - *Lo que no cambia:* los chicos, las permutaciones, los criterios y la regla de adopción. El corpus incluye todas las
   fichas, también la de 1650 cuerdas.
 - La corrida interrumpida no dejó resultados: el script escribía todo al final.
+
+**X37 · Enmienda del corpus** (29-nov ~00:15; antes de que termine la validación y sin haber visto ningún resultado)
+- *Motivo:* con este código, las cuatro fichas más grandes (557, 570, 864 y 1650 cuerdas) tardarían varias horas y no
+  llegan a la entrega.
+- *Cambio:* el corpus se limita a las fichas de **≤ 500 cuerdas**, que es el rango donde se validó la firma (los
+  huéspedes grandes llegan hasta 406 cuerdas). Quedan fuera **QU0067** (557), **QU0235** (570), **QU0453** (864) y
+  **QU0079** (1650): 4 de 398.
+- *Ejecución:* el corpus se lanza en paralelo con la validación, con 4 procesos. La regla de adopción no cambia: su top
+  5 solo es oficial si la validación cumple los cuatro criterios.

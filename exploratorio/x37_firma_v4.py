@@ -346,7 +346,8 @@ def tarea_corpus(x):
 
 def corpus():
     ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv", encoding="utf-8")) if x["evaluable"] == "True"]
-    with ProcessPoolExecutor(8) as ex:
+    ev = [x for x in ev if int(x["n_cuerdas"]) <= 500]   # enmienda: solo el rango validado (README, Ronda 17)
+    with ProcessPoolExecutor(4) as ex:
         filas = list(ex.map(tarea_corpus, ev))
     con = [r for r in filas if r["sierra"] > 0 or r["local"] > 0]
     def exceso(sel):
