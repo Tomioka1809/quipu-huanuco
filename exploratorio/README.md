@@ -813,3 +813,13 @@ candidato)
   ceros vale 0).
 - *Lo que no cambia:* pesos, C2-C5, nulos, criterios de validez, regla de adopción y la regla de un solo intento. Si
   la v4.1 falla cualquier criterio, se aplica la alternativa pre-registrada sin más cambios.
+
+**X37 · Enmienda de factibilidad** (28-nov ~21:45; antes de ver ningún resultado de la validación)
+- *Qué pasó:* la primera corrida de la validación llevaba 100 minutos sin terminar. La semilla eligió como huésped
+  grande una ficha de **1650 cuerdas**, y el costo de la búsqueda crece más o menos con el cuadrado del tamaño. Esa
+  ficha sola habría tardado muchas horas.
+- *Cambio:* los 60 huéspedes grandes se sortean, con la misma semilla, entre las fichas de **41 a 500 cuerdas** (antes,
+  > 40). El script guarda ahora el avance huésped por huésped.
+- *Lo que no cambia:* los chicos, las permutaciones, los criterios y la regla de adopción. El corpus incluye todas las
+  fichas, también la de 1650 cuerdas.
+- La corrida interrumpida no dejó resultados: el script escribía todo al final.

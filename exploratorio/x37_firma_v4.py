@@ -254,7 +254,7 @@ def huespedes():
     ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv", encoding="utf-8")) if x["evaluable"] == "True"]
     rng = np.random.default_rng([SEM, 37])
     chicos = [x for x in ev if int(x["n_cuerdas"]) <= 40]
-    grandes = [x for x in ev if int(x["n_cuerdas"]) > 40]
+    grandes = [x for x in ev if 40 < int(x["n_cuerdas"]) <= 500]   # enmienda de factibilidad (README, Ronda 17)
     elegir = lambda L: [L[i] for i in rng.choice(len(L), 60, replace=False)]
     return [("chico", x) for x in elegir(chicos)] + [("grande", x) for x in elegir(grandes)]
 
@@ -301,8 +301,14 @@ def controles():
 
 
 def validar():
-    with ProcessPoolExecutor(8) as ex:
-        filas = [y for fs in ex.map(tarea_validar, huespedes()) for y in fs]
+    SAL.mkdir(exist_ok=True)
+    H = huespedes()
+    filas = []
+    with ProcessPoolExecutor(8) as ex, open(SAL / "validacion_avance.txt", "w") as av:
+        for i, fs in enumerate(ex.map(tarea_validar, H), 1):
+            filas += fs
+            av.write(f"{i}/{len(H)} {fs[0]['huesped']} {fs[0]['tam']}\n")
+            av.flush()
     tasa = lambda sel: round(float(np.mean([f["p"] <= 0.05 for f in filas if sel(f)])), 3)
     rec = {}
     for caso in ("completo", "local"):
