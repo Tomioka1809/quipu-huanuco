@@ -527,3 +527,37 @@ correr; exploratorio, **no cambia la respuesta**)
   - Además, QU0501 está emparentado con QU0479, otro quipu de Inkawasi. Eso refuerza que QU0501 forma parte de un
     sistema de cuentas de almacén (X28), y que su parecido con Huánuco puede ser del formato y no del género.
 - Archivos: `x29_embeddings.py`, `x29_resultados/`, `x29_log.txt`.
+
+## Ronda 12 (28-nov ~20:15): familias de formato y firma local (charla de Rojas)
+
+Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackatón, 27-nov). Lo que importa aquí:
+- *"El quipu se define en esencia por el formato, por la composición."*
+- En la base de datos se deben esperar **pocos quipus de planificación** como Huánuco. Lo que debería haber son
+  **quipus locales "de ejecución o de rendimiento"**, y el 98 % del corpus es de Lima e Ica.
+- En la **costa no existen** las dos categorías de 500 (guerra y siembra). Lo que se debe buscar ahí es el "universo"
+  de las **seis categorías locales**, en el orden estándar: extractores, tejedores, pastores, productores, cazadores y
+  artesanos. Según Rojas, esa secuencia "debería existir en la cabeza de todo habitante".
+- Las categorías pueden ir como "**seis grupos de cuerdas separados**". El espaciado entre grupos es el criterio
+  general.
+- En las cuerdas 7-21 del modelo, las seis categorías locales suman **360 / 440 / 240 / 180 / 40 / 120** con la lectura
+  de Rojas (que agregó oro 120 y plata 60 por decisión propia) y **180 / 440 / 240 / 200 / 40 / 120** con la de Murra.
+
+**X30 · Familias de formato** (pre-registro; descriptivo, usa el embedding de X29)
+- Se unen dos fichas de quipus distintos si tienen alguna ventana con coseno ≥ 0.97 en el embedding **y** en los
+  valores (ventanas con ≥ 20 cuerdas con valor). Una familia es un componente conexo del grafo resultante.
+- Se reporta cada familia con sus fichas y sitios, y si pertenecen a una familia los candidatos (top 5, QU0100,
+  QU0054, QU0244 y el top 5 de X31). Pertenecer a una familia indica una **serie de cuentas** (como en Inkawasi), no un
+  registro único.
+
+**X31 · Firma local de la costa** (pre-registro, antes de correr; exploratorio, **no cambia la respuesta de la pregunta 2**)
+- *Candidato:* **seis grupos registrados consecutivos**, todos con valor en todas sus cuerdas.
+- *Puntaje:* forma = 1 − ½ Σ|p − t|, con p = suma de cada grupo / suma de los seis, y t el perfil local de Rojas o el
+  de Murra. El puntaje de la ficha es el máximo sobre los candidatos y sobre las dos lecturas. El orden importa: es la
+  secuencia estándar.
+- *¿Azar?:* nulo de grupos (se baraja el orden de los grupos, que conservan su contenido), 1000 permutaciones.
+- *Especificidad:* puesto del orden real del perfil entre sus 720 reordenamientos.
+- *Validación (los mismos 60 huéspedes de X13):* se plantan seis grupos con los valores de las cuerdas 7-21 agrupados
+  como en las categorías (4, 2, 1, 4, 1, 3 cuerdas), × k (escala al azar, 0.05 a 2) × (1 + ruido), con ruido 0, 10,
+  20 y 30 %, lectura de Rojas y de Murra. Falsas alarmas: huéspedes sin nada plantado con p ≤ 0.05.
+- *Válido si* recupera ≥ 80 % con 10 % de ruido en las dos lecturas y tiene ≤ 5 % de falsas alarmas.
+- *Corpus:* fichas con p ≤ 0.05 frente a las esperadas (binomial); top 5 con su procedencia; cuántas son de la costa.
