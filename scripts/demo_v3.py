@@ -73,8 +73,14 @@ def main():
     for r_ in x31["fichas"]:
         p23[r_["ficha"]]["p"] = r_["p_10000"]
     x24 = {x["ficha"]: x for x in leer_json(EX / "x30_resultados" / "oficial.json")}
-    TOP = [k for k, x in sorted(x24.items(), key=lambda kv: kv[1].get("puesto") or 99) if x.get("puesto") and x["puesto"] <= 5]
-    SEXTO = next(k for k, x in x24.items() if x.get("puesto") == 6)
+    # Lista oficial (regla de adopción de X37): X31 sin candidatos con > 50 % de cuerdas rotas (QU0049, QU0491)
+    resp = leer_json(EX / "x37_resultados" / "evidencia_respaldo.json")["QU0198"]
+    x24["QU0198#1"] = dict(ficha="QU0198#1", lente="v3-forma", rango_modelo_real=resp["especifico"],
+                           auditoria=dict(rotas=resp["rotas"], cuerdas=resp["de"], nota=""),
+                           p_integrado=float(p23["QU0198#1"]["p"]))
+    x24.setdefault("QU0241#1", dict(ficha="QU0241#1", lente="v3-forma", p_integrado=float(p23["QU0241#1"]["p"])))
+    TOP = ["QU0118#1", "QU0155#1", "QU0485#1", "QU0432#1", "QU0198#1"]
+    SEXTO = "QU0241#1"   # siguiente por p sin cuerdas rotas de más (QU0332 queda fuera: 23 de 37)
 
     # Modelo
     r, m = modelo_rojas(), modelo_murra()
