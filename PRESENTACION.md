@@ -12,7 +12,8 @@
 pensamos como lo pensaría un arqueólogo: buscar un tipo de documento, no una copia."*
 
 ## 2 · La respuesta en una lámina (35 s)
-- Cinco candidatos: QU0049, **QU0118**, QU0491, QU0155 y QU0485, leyendo cada cuerda sin nudos como 0.
+- Cinco candidatos: **QU0118**, QU0155, QU0485, QU0432 y QU0198, leyendo cada cuerda sin nudos como 0 y descartando
+  los candidatos montados sobre cuerdas rotas.
 - El método encuentra el 78-100 % de los quipus tipo Huánuco que escondimos dentro de quipus reales, y da falsa
   alarma en 2 de cada 60.
 - *"Encontramos 5 quipus con un parecido difícil de atribuir al azar, cuando el azar daría unos 6. Este tipo de
@@ -52,10 +53,11 @@ pensamos como lo pensaría un arqueólogo: buscar un tipo de documento, no una c
   nada escondido, da falsa alarma en 2 de 60."*
 
 ## 8 · Los cinco candidatos (35 s)
-- Señalar la tabla: museo y sitio, lo que se parece, probabilidad de azar (1 en 66 a 1 en 109), si es específico,
+- Señalar la tabla: museo y sitio, lo que se parece, probabilidad de azar (1 en 30 a 1 en 76), si es específico,
   cuántas pruebas resiste, cuerdas rotas.
-- *"No todos valen lo mismo. QU0049 tiene números de 2 a 5, y en QU0491 todas las cuerdas del tramo están rotas.
-  QU0155 y QU0485 salen con las dos lecturas de las cuerdas sin nudos."*
+- *"No todos valen lo mismo. QU0118 resiste la mayoría de las pruebas; QU0432 tiene el parecido más específico, pero
+  con números muy chicos; QU0155 y QU0485 salen con las dos lecturas de las cuerdas sin nudos. Descartamos dos
+  candidatos porque estaban montados sobre cuerdas rotas."*
 
 ## 9 · QU0118 de cerca (35 s)
 - Reparto 246 / 425 / 338 / 243 / 50 / 80; calza con el orden real mejor que con 173 de los otros 179; números del
@@ -86,9 +88,10 @@ pensamos como lo pensaría un arqueólogo: buscar un tipo de documento, no una c
 | ¿Y si el quipu se registró con otros grupos? | Es nuestro límite principal y está medido (A5): si el catalogador agrupó las cuerdas de otra forma, la detección cae. |
 | ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
 | ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
-| ¿No es una coincidencia que solo aparece al ignorar la escala? | Lo probamos: exigiendo un total del orden del modelo (388 a 38 800), QU0118 sigue con p = 0.016. QU0049 y QU0155 no resisten, y lo decimos. Medimos el reparto porque el tributo se calculaba por unidades decimales de casas: una unidad menor da números menores con el mismo reparto. |
+| ¿No es una coincidencia que solo aparece al ignorar la escala? | Lo probamos: exigiendo un total del orden del modelo (388 a 38 800), QU0118 sigue con p = 0.016. QU0155, QU0432 y QU0198 no resisten, y lo decimos. Medimos el reparto porque el tributo se calculaba por unidades decimales de casas: una unidad menor da números menores con el mismo reparto. |
 | ¿Y QU0501? | Con la lectura anterior era el que reunía más evidencia, pero su bloque de grupos aparece tres veces (X28): podría ser una tabla. Con los ceros baja a p = 0.105. Lo mencionamos para revisar en el archivo de Inkawasi. En la visita de Canta (1549) el censo es justamente un bloque repetido por pueblo, y el tributo se asigna en pares iguales. |
-| ¿El orden del top 5 depende del azar de las permutaciones? | No: con 10 000 permutaciones son los mismos cinco (X31); cuatro entran en 10 de 10 semillas y QU0491 en 8. |
+| ¿El orden del top 5 depende del azar de las permutaciones? | No: con 10 000 permutaciones son los mismos cinco (X31); son los mismos cinco del detector (X31); la lista oficial solo descarta los dos montados sobre cuerdas rotas. |
+| ¿Por qué no usaron la firma v4? | La pre-registramos con la secuencia de seis, los pares y "una sola vez". Su variante local funciona (82-100 %), pero la completa no detectaba bien en quipus chicos, así que no pasó su validación y aplicamos la regla escrita antes. |
 | ¿Por qué la lectura de Murra? | Porque la reconstrucción es una interpretación: validamos contra dos lecturas del documento de 1549. |
 
 ---

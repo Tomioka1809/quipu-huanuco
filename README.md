@@ -10,13 +10,15 @@ Con la lectura oficial **"sin nudos = 0"** (una cuerda sin nudos vale 0, como co
 
 | # | Quipu | Museo · procedencia | Lente | p | Lectura |
 |---|---|---|---|---|---|
-| 1 | QU0049 | Museo Nacional, Lima (sin procedencia) | Seis categorías | 0.009 | Reparto parecido con números muy chicos (de 2 a 5) |
-| 2 | **QU0118** | **Ethnologisches Museum, Berlín ("Marquez")** | **Seis categorías** | 0.013 | **El más sólido:** específico, del orden de magnitud del modelo y casi sin cuerdas rotas |
-| 3 | QU0491 | Inkawasi | Embudo (mitades 3140 / 2880) | 0.014 | Todas las cuerdas del candidato están rotas |
-| 4 | QU0155 | Ethnologisches Museum, Berlín (Ica) | Seis categorías | 0.015 | En el top 5 con las dos lecturas; poco específico |
-| 5 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.015 | En el top 5 con las dos lecturas; la mitad de esas cuerdas rotas |
+| 1 | **QU0118** | **Ethnologisches Museum, Berlín ("Marquez")** | **Seis categorías** | 0.013 | **El más sólido:** específico, del orden de magnitud del modelo y casi sin cuerdas rotas |
+| 2 | QU0155 | Ethnologisches Museum, Berlín (Ica) | Seis categorías | 0.015 | En el top 5 con las dos lecturas; poco específico |
+| 3 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.015 | En el top 5 con las dos lecturas; la mitad de esas cuerdas rotas |
+| 4 | QU0432 | Ethnologisches Museum, Berlín (Pisco) | Seis categorías | 0.031 | El parecido más específico del corpus (1.º de 180), con números muy chicos |
+| 5 | QU0198 | Ethnologisches Museum, Berlín (sin procedencia) | Seis categorías | 0.033 | Sin cuerdas rotas; números chicos, poco específico |
 
-6.º QU0432 (Pisco, p = 0.031), con el parecido más específico de todos. Los p son de 10 000 permutaciones. Detalle,
+Se descartaron, por la regla de adopción de la firma v4 (X37), los candidatos con más de la mitad de sus cuerdas rotas:
+QU0049 (6 de 10) y QU0491 (13 de 13). La firma v4 no pasó su validación, pero su variante local (las seis categorías
+de la costa) sí funciona: es el siguiente paso. Los p son de 10 000 permutaciones. Detalle,
 evidencia, límites y la lista anterior (sin nudos = faltante: QU0271, QU0485, QU0155, QU0501, QU0411) en
 **[`RESPUESTA.md`](RESPUESTA.md)**.
 
