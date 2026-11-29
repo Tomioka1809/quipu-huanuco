@@ -259,3 +259,33 @@ un bug del embudo. Se eliminó esa configuración y se declaró.
 **Errores:** las horas escritas en los encabezados de las rondas 3-7 estaban mal; se corrigieron según los
 commits (3c7d48d). Un JSON del compañero estaba en codificación de Windows; los lectores aceptan ambas.
 **Qué decidí:** la respuesta pasa a ser el top 5 del detector integrado, por la regla pre-registrada (Ronda 7).
+
+## 2026-11-28 (~19:00-19:50) — `ramamikin` pasa a ser la rama oficial; X27, X28 y Canta 1549
+
+**Qué pasó:**
+- El equipo adoptó `ramamikin` (detector integrado X23) como respuesta oficial.
+- **X27:** con 10 000 permutaciones el top 5 no cambia. Mismo orden, y entra completo en 10 de 10 semillas. Los p
+  que no cuadraban entre X23 y X26 eran ruido de Monte Carlo.
+- **X28 (regla "una sola vez", idea duna propuesta pública):** QU0501 repite su bloque. La secuencia de tamaños de grupo
+  8, 11, 10, 5 aparece tres veces, así que es probablemente una tabla. El control de una propuesta pública (QU0009) no se reproduce
+  con nuestra edición.
+- **Etnohistoria:** se agregó la visita de Canta y Guaura de 1549 (Pärssinen y Kiviharju, *Textos andinos* II,
+  doc. 36), leída en fotos del libro:
+  - el tributo se asigna en pares iguales (D y D, C y C, VI y VI);
+  - el censo es un bloque por pueblo cerrado por su suma exacta (sumas comprobadas);
+  - la misma población se cuenta varias veces.
+- El PDF "TAWA PUKLLAY" (yupana) no aporta a la pregunta.
+
+**Por qué:** había que cerrar tres dudas antes de la entrega:
+- si el orden del top 5 dependía del ruido de las permutaciones;
+- si algún candidato era un formato de tabla;
+- cómo justificar desde los documentos el filtro de bloques repetidos.
+
+**Errores:** el pre-registro de X27 decía "13 fichas"; con su propio criterio (p ≤ 0.10) eran 20, y se corrieron
+las 20. Está declarado en el README.
+
+**Qué decidí:** la lista oficial no cambia. En `RESPUESTA.md` se agregó la tabla "cuánta evidencia tiene cada
+candidato": QU0501 sigue primero (4 de 5 pruebas), pero con la advertencia de tabla.
+
+**Qué cambió en el plan:** falta que el compañero suba la rama `experimento/busqueda-libre` (X21), que
+`RESPUESTA.md` cita y no está en GitHub.

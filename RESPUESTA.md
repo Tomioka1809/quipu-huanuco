@@ -39,20 +39,21 @@ queda 1.7 puntos debajo en uno. El escenario del reparto alterado es la prueba A
 
 ## Los cinco candidatos (pregunta 2)
 
-| # | Quipu | Museo · procedencia | Lente | p | Qué se parece a Huánuco | A favor | En contra |
+| # | Quipu | Museo · procedencia | Lente | p (10 000 perm., X27) | Qué se parece a Huánuco | A favor | En contra |
 |---|---|---|---|---|---|---|---|
-| 1 | **QU0271** | Museo Larco, Lima · sin procedencia | Seis categorías | 0.010 | 459 / 312 / 247 / 197 / 331 / 256 (forma 0.88) | El p más bajo del corpus; ninguna cuerda rota | Calza igual con otros órdenes de las mismas sumas (77.º de 180): parecido poco específico |
-| 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.011 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el registro une dos quipus atados (UR264, incompleto, y UR265); el 10 es un número fijo típico de Inkawasi (X8) |
-| 3 | **QU0155** | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.012 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | p bajo | Poco específico (101.º de 180) |
-| 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.025 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otro equipo (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos |
-| 5 | **QU0411** | Musée du quai Branly, París · sin procedencia | Seis categorías | 0.030 | 21914 / 6777 / 29188 / 10504 / 23284 / 24072 (forma 0.80) | Ninguna cuerda rota | Poco específico (103.º de 180) |
-| 6.º | QU0054 | Museo Nacional, Lima · sin procedencia | Seis categorías | 0.052 | 22 / 18 / 18 / 14 / 10 / 10 (forma 0.95) | El parecido más específico (1.º de 180) y el más estable (8 de 8 configuraciones) | Queda fuera por p; sumas pequeñas |
+| 1 | **QU0271** | Museo Larco, Lima · sin procedencia | Seis categorías | 0.012 | 459 / 312 / 247 / 197 / 331 / 256 (forma 0.88) | El p más bajo del corpus; ninguna cuerda rota | Calza igual con otros órdenes de las mismas sumas (77.º de 180): parecido poco específico |
+| 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.013 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el registro une dos quipus atados (UR264, incompleto, y UR265); el 10 es un número fijo típico de Inkawasi (X8) |
+| 3 | **QU0155** | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.015 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | p bajo | Poco específico (101.º de 180) |
+| 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.019 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otro equipo (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos. Su bloque de grupos se repite tres veces en el quipu: probable formato de tabla (X28) |
+| 5 | **QU0411** | Musée du quai Branly, París · sin procedencia | Seis categorías | 0.026 | 21914 / 6777 / 29188 / 10504 / 23284 / 24072 (forma 0.80) | Ninguna cuerda rota | Poco específico (103.º de 180) |
+| 6.º | QU0100 | Perú, sin sitio (donación Gaffron) | Seis categorías | 0.046 | 1143 / 925 / 999 / 619 / 481 / 655 (forma 0.95) | Específico (3.º de 180), resiste la magnitud (X25), 4.º en el alineamiento (E6) | Queda 6.º; no resiste el nulo por corridas (X26) |
 
 Huánuco: A, B = 800, 700 (estatal); C, D = 800, 580 (local); E, F = 500, 500. "Modelo real entre 180": puesto del
 reparto de Huánuco entre sus 180 reordenamientos posibles (X16); 1.º = el quipu calza mejor con el orden real que
 con cualquier otro. Las cuerdas rotas vienen de la edición Large (X17, X24). Evidencia completa:
 `exploratorio/x24_resultados/evidencia.json`; dibujos de cada candidato debajo del modelo en `resultados_v3/fichas/`
-y en la demo.
+y en la demo. Los p son los de 10 000 permutaciones (X27): el top 5 es el mismo que con 1000, en el mismo orden, y
+entra completo en 10 de 10 semillas.
 
 **Cómo leerlos:**
 - **QU0501** es el candidato que más señales independientes reúne. Viene de Inkawasi, un centro administrativo
@@ -63,8 +64,33 @@ y en la demo.
   mismas sumas. Son candidatos numéricos, no específicos.
 - **Ninguno sobrevive a la corrección por comparaciones múltiples** (q mínimo 0.45). Son candidatos para revisión
   arqueológica, no hallazgos.
-- **Mención:** QU0054 y QU0100 (6.º y 7.º, p 0.052 y 0.055) tienen el parecido más específico. QU0244 (Leymebamba,
-  9.º) tiene totales 500 / 500 y cuerdas resumen internas (una propuesta pública, verificado en B1).
+- **Mención:** QU0100 (6.º, p 0.046) y QU0054 (p 0.066) tienen el parecido más específico. QU0244 (Leymebamba,
+  p 0.076) tiene totales 500 / 500 y cuerdas resumen internas (una propuesta pública, verificado en B1).
+
+### Cuánta evidencia tiene cada candidato (para priorizarlos)
+
+El orden de arriba es el del detector (menor p). Para un arqueólogo, el orden útil es el de **cuántas pruebas
+independientes resiste** cada candidato. Ninguna de estas pruebas cambia la lista: todas se escribieron antes de
+correrlas y son descriptivas.
+
+| Prioridad | Quipu | p (X27) | Dos lentes | Específico (X16) | Magnitud (X25) | Corridas (X26) | Una sola vez (X28) | Cuerdas rotas | Pruebas que resiste |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **QU0501** | 0.019 | ✓ (y una propuesta pública) | ✓ 1.º de 180 | ✓ | ✓ | ✗ tabla | 6 de 23 | **4 de 5** |
+| 2 | **QU0271** | 0.012 | ✗ | ✗ 77.º | ✓ | ✓ (y al revés) | ✓ | 0 de 14 | 3 de 5 |
+| 3 | **QU0485** | 0.013 | ✗ (embudo; 10 de 10 semillas) | ✗ 71.º | no aplica (lente embudo) | ✓ | ✓ | 5 de 10 | 2 de 4 |
+| 4 | QU0155 | 0.015 | ✗ | ✗ 101.º | ✗ | ✗ | ✓ | 1 de 10 | 1 de 5 |
+| 5 | QU0411 | 0.026 | ✗ | ✗ 103.º | ✗ | ✗ | ✓ | 0 de 12 | 1 de 5 |
+| mención | QU0100 | 0.046 | ✗ | ✓ 3.º | ✓ | ✗ | ✓ | 1 de 19 | 3 de 5 |
+| mención | QU0244 | 0.076 | ✗ (embudo) | ✗ 143.º | no aplica | ✓ (y al revés) | ✓ | 2 de 14 | 2 de 4 |
+
+- **QU0501 es el mejor candidato, con una advertencia nueva:** su bloque de grupos (8, 11, 10, 5 y uno de 12 o 14)
+  aparece **tres veces** en el quipu. Es la forma de una tabla, un bloque por unidad, como las cuentas repetidas de
+  Inkawasi o el censo por pueblos de Canta (1549, `ETNOHISTORIA.md`). Puede ser un registro del mismo tipo que Huánuco
+  repetido para varias unidades, o una cuenta de almacén con otra lógica. Es la primera pregunta para el arqueólogo.
+- **QU0271 es el más limpio** (ninguna cuerda rota, resiste la magnitud y los dos ataques), pero su reparto también
+  calza con otros órdenes de las mismas sumas.
+- **QU0155 y QU0411** solo tienen el p: su parecido es numérico y desaparece al exigir la magnitud del modelo.
+- **QU0244** es el único candidato cercano en un sitio donde Rojas espera este tipo de plan (Leymebamba).
 
 ### ¿Depende de ignorar la escala? (X25)
 

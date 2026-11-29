@@ -439,7 +439,7 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
 
 | Ficha | Bloque (grupos, tamaños) | ¿Se repite? |
 |---|---|---|
-| QU0271 | 18-19 (7, 4) | No |
+| QU0271 | 18-19 (7, 5) | No |
 | QU0485 | 28-29 (4, 4) | No |
 | QU0155 | 2-3 (4, 4) | No |
 | **QU0501** | 5-6 (11, 10) | **Sí, por la regla (b):** grupos 16-17, similitud 0.97 y 0.91 |
