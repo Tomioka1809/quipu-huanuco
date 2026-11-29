@@ -606,3 +606,17 @@ Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro
 - *Límites:* X31 no pasó su regla de validez; X31b se decidió después de ver el resultado; solo entran 78 fichas.
   Es una pista para seguir, no un resultado firme.
 - Archivos: `x30_x31_familias_local.py`, `x31b_perfiles_falsos.py`, `x30_x31_resultados/`, `x30_x31_log.txt`.
+
+## Ronda 13 (28-nov ~20:50): ¿quipus chicos y grandes cumplen funciones distintas?
+
+**X32 · Tamaño y formato** (pre-registro, antes de correr; exploratorio, no cambia la respuesta)
+- *Pregunta:* el modelo tiene 26 cuerdas. ¿Los quipus chicos son registros de un solo evento, como Huánuco, y los
+  grandes son series o tablas?
+- *(a) Tablas por tamaño:* para cada ficha evaluable, ¿hay una secuencia de ≥ 3 tamaños de grupo (con al menos un
+  grupo de ≥ 2 cuerdas) que aparece dos o más veces sin solaparse? Se reporta la proporción por tramo de tamaño
+  (≤ 30, 31-60, 61-100, 101-200, > 200 cuerdas) y la pertenencia a familias de X30.
+- *(b) El quipu entero como registro:* fichas con **exactamente seis grupos**, todos con valor en todas sus cuerdas.
+  Para cada una se calcula la forma (1 − ½ Σ|p − t|) de las seis sumas de grupo contra el perfil local de Rojas y el
+  de Murra (como en X31), y su p **exacto**: la proporción de los 720 órdenes de sus propios grupos con forma ≥ la
+  real. Se reporta cuántas tienen p ≤ 0.05 frente a las esperadas, y las mejores. Control: la misma cuenta con 30
+  perfiles falsos (las mismas cifras en otro orden).
