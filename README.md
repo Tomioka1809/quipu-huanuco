@@ -4,6 +4,9 @@
 género del modelo etnohistórico (Huánuco, 1549) y qué evidencias sustentan su selección?
 Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia).
 
+**Web pública (sin datos del corpus):** https://quipus-huanuco.vercel.app · código en
+[Ficapro543/Hackaton-Khipu](https://github.com/Ficapro543/Hackaton-Khipu)
+
 ## Respuesta
 
 Con la lectura oficial **"sin nudos = 0"** (una cuerda sin nudos vale 0, como confirmó el especialista):
