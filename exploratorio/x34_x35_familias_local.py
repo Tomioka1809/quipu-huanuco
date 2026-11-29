@@ -1,4 +1,4 @@
-"""X30 (familias de formato) y X31 (firma local de la costa). Pre-registro: README, Ronda 12."""
+"""X34 (familias de formato) y X35 (firma local de la costa). Pre-registro: README, Ronda 12."""
 import csv
 import json
 import sys
@@ -11,11 +11,11 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "exploratorio"))
-from x29_embeddings import Emb, L, ventanas  # noqa: E402
+from x33_embeddings import Emb, L, ventanas  # noqa: E402
 
 from quipu_huanuco.cargar import Ficha, cargar_ficha, modelo_murra, modelo_rojas  # noqa: E402
 
-SAL = RAIZ / "exploratorio" / "x30_x31_resultados"
+SAL = RAIZ / "exploratorio" / "x34_x35_resultados"
 SEM = 20261128
 CANDIDATOS = ["QU0271#1", "QU0485#1", "QU0155#1", "QU0501#1", "QU0411#1", "QU0100#1", "QU0054#1", "QU0244#1"]
 SEG = {"rojas": [(6, 10), (10, 12), (12, 13), (13, 17), (17, 18), (18, 21)],
@@ -123,7 +123,7 @@ def main():
     proc = {x["quipu_id"] + "#" + x["record_index"]: x["procedencia"] for x in ev}
     fichas = [cargar_ficha(x["quipu_id"], int(x["record_index"])) for x in ev]
 
-    # X31: controles
+    # X35: controles
     rojas, murra = modelo_rojas(), modelo_murra()
     T = np.array([perfil(rojas, "rojas"), perfil(murra, "murra")])
     T = T / T.sum(1, keepdims=True)
@@ -154,7 +154,7 @@ def main():
     rec = {k: round(float(np.mean(v)), 3) for k, v in rec.items()}
     fp = round(float(np.mean(fp)), 3)
     valido = bool(rec["rojas@0.10"] >= 0.8 and rec["murra@0.10"] >= 0.8 and fp <= 0.05)
-    print("X31 controles", ctrl, "recuperación", rec, "falsas alarmas", fp, "válido", valido, flush=True)
+    print("X35 controles", ctrl, "recuperación", rec, "falsas alarmas", fp, "válido", valido, flush=True)
 
     # corpus
     filas = []
@@ -175,7 +175,7 @@ def main():
         real = vals[0]
         r["puesto_orden_real_de_720"] = int(1 + (vals > real + 1e-12).sum())
 
-    # X30
+    # X34
     fams = familias(fichas, proc)
     cand = CANDIDATOS + [r["ficha"] for r in top5]
     en_fam = {c: next((i for i, fm in enumerate(fams) if c in fm["fichas"]), None) for c in cand}
@@ -187,7 +187,7 @@ def main():
                x30=dict(familias=len(fams), fichas_en_familias=sum(len(f["fichas"]) for f in fams),
                         lista=fams, candidatos_en_familia={c: (None if i is None else fams[i]["fichas"])
                                                            for c, i in en_fam.items()}))
-    with open(SAL / "x31_corpus.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(SAL / "x35_corpus.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["ficha", "procedencia", "forma", "p"], extrasaction="ignore")
         w.writeheader(); w.writerows(con)
     (SAL / "resumen.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))

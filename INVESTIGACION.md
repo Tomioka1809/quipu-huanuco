@@ -108,7 +108,7 @@ Misma regla: solo se leyeron los README y las listas de archivos.
 | propuesta_publica | — | Por ahora solo documentación de consulta | — |
 | propuesta_publica, propuesta_publica, propuesta_publica | ver §5 | | |
 | propuesta_publica, propuesta_publica, Ficapro543/Hackaton-Khipu | — | Vacíos o solo README | — |
-| propuesta_publica propuesta pública (leído 28-nov ~20:35) | una propuesta pública | Visor web; integridad ≥ 85 % sin imputar nulos; puntaje con proporciones del modelo (51.55 % "bipartición estatal" = 2000/3880; 25.77 % "cierre" = 1000/3880) más coseno y ANOVA; 1000 permutaciones **de cuerdas** | Top 5: QU0507, QU0064, QU0269, QU0300, QU0479 (p 0.001-0.038). En nuestro detector integrado: QU0507 y QU0064 no tienen la estructura del modelo (p = 1; tienen 22 y 21 cuerdas); QU0269 p = 1; QU0300 p = 0.63; QU0479 p = 0.26. **QU0479 es la pareja de cuentas de QU0501** (X30) y QU0269 tiene pareja en QU0442. Su nulo baraja cuerdas sueltas, que según E5 infla los p |
+| propuesta_publica propuesta pública (leído 28-nov ~20:35) | una propuesta pública | Visor web; integridad ≥ 85 % sin imputar nulos; puntaje con proporciones del modelo (51.55 % "bipartición estatal" = 2000/3880; 25.77 % "cierre" = 1000/3880) más coseno y ANOVA; 1000 permutaciones **de cuerdas** | Top 5: QU0507, QU0064, QU0269, QU0300, QU0479 (p 0.001-0.038). En nuestro detector integrado: QU0507 y QU0064 no tienen la estructura del modelo (p = 1; tienen 22 y 21 cuerdas); QU0269 p = 1; QU0300 p = 0.63; QU0479 p = 0.26. **QU0479 es la pareja de cuentas de QU0501** (X34) y QU0269 tiene pareja en QU0442. Su nulo baraja cuerdas sueltas, que según E5 infla los p |
 
 **Lectura conjunta:**
 - Ningún equipo reporta un candidato que sobreviva a la corrección por comparaciones múltiples.

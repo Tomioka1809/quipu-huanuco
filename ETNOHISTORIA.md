@@ -154,8 +154,8 @@ Transcripción de la charla que dio Rojas sobre el modelo durante la hackatón. 
     separados.
 - **Sobre "mismas cifras o misma estructura":** "la idea es que encuentren la variante del sistema".
 
-Esto motivó la firma local (X31, rama `experimento/embeddings`). No pasó su regla de validez (8.3 % de falsas alarmas),
-pero el orden local real supera a 30 órdenes falsos de las mismas cifras en el corpus (X31b, exploratorio). Los
+Esto motivó la firma local (X35, rama `experimento/embeddings`). No pasó su regla de validez (8.3 % de falsas alarmas),
+pero el orden local real supera a 30 órdenes falsos de las mismas cifras en el corpus (X35b, exploratorio). Los
 candidatos más específicos son de la costa: QU0465 (Pachacamac), QU0451 (Ica) y QU0186 (entre Ica y Pisco).
 
 ### Respuestas de los especialistas (Discord, 28-nov, 17:19-17:23)

@@ -1,4 +1,4 @@
-"""X32: tamaño y formato. Pre-registro: README, Ronda 13."""
+"""X36: tamaño y formato. Pre-registro: README, Ronda 13."""
 import csv
 import json
 from itertools import permutations
@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 
 from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas
-from x30_x31_familias_local import perfil, sumas
+from x34_x35_familias_local import perfil, sumas
 
 RAIZ = Path(__file__).resolve().parents[1]
-SAL = RAIZ / "exploratorio" / "x32_resultados"
+SAL = RAIZ / "exploratorio" / "x36_resultados"
 TRAMOS = [(0, 30), (31, 60), (61, 100), (101, 200), (201, 10 ** 6)]
 PERMS = np.array(list(permutations(range(6))))
 
@@ -36,7 +36,7 @@ def forma(P, T):
 def main():
     SAL.mkdir(exist_ok=True)
     ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv")) if x["evaluable"] == "True"]
-    fam = json.load(open(RAIZ / "exploratorio" / "x30_x31_resultados" / "resumen.json"))["x30"]["lista"]
+    fam = json.load(open(RAIZ / "exploratorio" / "x34_x35_resultados" / "resumen.json"))["x30"]["lista"]
     en_fam = {d for f in fam for d in f["fichas"]}
     T0 = np.array([perfil(modelo_rojas(), "rojas"), perfil(modelo_murra(), "murra")])
     T0 = T0 / T0.sum(1, keepdims=True)

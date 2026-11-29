@@ -1,4 +1,4 @@
-"""X29: embedding (PCA) de ventanas de 26 cuerdas. Pre-registro: README, rama experimento/embeddings."""
+"""X33: embedding (PCA) de ventanas de 26 cuerdas. Pre-registro: README, rama experimento/embeddings."""
 import csv
 import json
 import sys
@@ -15,7 +15,7 @@ from x13_inyeccion import inyectar  # noqa: E402
 
 from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas  # noqa: E402
 
-SAL = RAIZ / "exploratorio" / "x29_resultados"
+SAL = RAIZ / "exploratorio" / "x33_resultados"
 L, N_PERM, SEM = 26, 200, 20261128
 TOP5 = {"QU0271#1", "QU0485#1", "QU0155#1", "QU0501#1", "QU0411#1"}
 

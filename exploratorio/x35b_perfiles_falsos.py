@@ -1,5 +1,5 @@
-"""X31b (posterior a X31, exploratorio): ¿el exceso de X31 es del perfil local o de cualquier perfil?
-Se repite el corpus de X31 con 30 perfiles falsos (el perfil de Rojas y el de Murra con el mismo reordenamiento al azar
+"""X35b (posterior a X35, exploratorio): ¿el exceso de X35 es del perfil local o de cualquier perfil?
+Se repite el corpus de X35 con 30 perfiles falsos (el perfil de Rojas y el de Murra con el mismo reordenamiento al azar
 de sus seis categorías), 300 permutaciones por ficha."""
 import csv
 import json
@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas
-from x30_x31_familias_local import perfil, p_local
+from x34_x35_familias_local import perfil, p_local
 
 RAIZ = Path(__file__).resolve().parents[1]
 SEM = 20261128
@@ -17,7 +17,7 @@ SEM = 20261128
 
 def main():
     ev = [x for x in csv.DictReader(open(RAIZ / "resultados_v2" / "fichas.csv")) if x["evaluable"] == "True"]
-    con = {x["ficha"] for x in csv.DictReader(open(RAIZ / "exploratorio" / "x30_x31_resultados" / "x31_corpus.csv"))}
+    con = {x["ficha"] for x in csv.DictReader(open(RAIZ / "exploratorio" / "x34_x35_resultados" / "x35_corpus.csv"))}
     fichas = [cargar_ficha(x["quipu_id"], int(x["record_index"])) for x in ev if x["ficha"] in con]
     T0 = np.array([perfil(modelo_rojas(), "rojas"), perfil(modelo_murra(), "murra")])
     T0 = T0 / T0.sum(1, keepdims=True)
@@ -36,7 +36,7 @@ def main():
     k = [x["p_le_005"] for x in falsos]
     res = dict(fichas=len(fichas), real=real, falsos_media=round(float(np.mean(k)), 1), falsos_min=min(k), falsos_max=max(k),
                puesto_real=int(1 + sum(x >= real for x in k)), de=31, falsos=falsos)
-    (RAIZ / "exploratorio" / "x30_x31_resultados" / "x31b_perfiles_falsos.json").write_text(json.dumps(res, indent=2))
+    (RAIZ / "exploratorio" / "x34_x35_resultados" / "x35b_perfiles_falsos.json").write_text(json.dumps(res, indent=2))
     print(json.dumps({k_: v for k_, v in res.items() if k_ != "falsos"}, indent=2))
 
 

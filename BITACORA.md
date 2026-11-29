@@ -290,7 +290,7 @@ candidato": QU0501 sigue primero (4 de 5 pruebas), pero con la advertencia de ta
 **Qué cambió en el plan:** falta que el compañero suba la rama `experimento/busqueda-libre` (X21), que
 `RESPUESTA.md` cita y no está en GitHub.
 
-## 2026-11-28 (~19:40-20:05) — X29: embedding de ventanas (rama `experimento/embeddings`)
+## 2026-11-28 (~19:40-20:05) — X33: embedding de ventanas (rama `experimento/embeddings`)
 
 **Qué pasó:**
 - Se probó, a pedido del equipo, un embedding lineal (PCA) de ventanas de 26 cuerdas, pre-registrado.
@@ -310,18 +310,18 @@ correrlo.
 - Los pares entre quipus son un hallazgo descriptivo para reportar.
 - QU0501 suma otra señal de pertenecer a un sistema de cuentas de Inkawasi.
 
-## 2026-11-28 (~20:10-20:30) — Charla de Rojas: firma local de la costa (X31) y familias (X30)
+## 2026-11-28 (~20:10-20:30) — Charla de Rojas: firma local de la costa (X35) y familias (X34)
 
 **Qué pasó:**
 - Con la transcripción de la charla del modelo se vio que nuestra firma exige las dos mitades y los dos 500, pero
   Rojas dice que en la costa (el 98 % del corpus) esos 500 no existen. Lo esperable ahí son las seis categorías locales
   en orden estándar.
-- **X31** (firma local, pre-registrada) recupera el 100 % de los plantados, pero tiene 8.3 % de falsas alarmas: no es
+- **X35** (firma local, pre-registrada) recupera el 100 % de los plantados, pero tiene 8.3 % de falsas alarmas: no es
   válida por su regla.
-- En el corpus da 26 de 78 frente a 3.9. Un control posterior con perfiles falsos (X31b) mostró que la mayor parte de
+- En el corpus da 26 de 78 frente a 3.9. Un control posterior con perfiles falsos (X35b) mostró que la mayor parte de
   ese exceso es genérica (los grupos vecinos se parecen), pero el orden real supera a los 30 órdenes falsos
   (22 frente a 15.5 de media; p ≈ 0.03).
-- **X30:** solo QU0501 pertenece a una familia de cuentas.
+- **X34:** solo QU0501 pertenece a una familia de cuentas.
 
 **Por qué:** la charla dice que el formato es el género y que la variante local es lo que se espera en la costa.
 

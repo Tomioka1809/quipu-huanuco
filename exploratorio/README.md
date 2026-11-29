@@ -466,7 +466,12 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
 
 ## Rama `experimento/embeddings` (28-nov ~19:40): embedding de ventanas
 
-**X29 · ¿Un embedding aprendido del corpus encuentra el patrón de Huánuco, u otros patrones?** (pre-registro, antes de
+> Al juntar con `ramamikin` (28-nov, noche), los experimentos de esta rama se renumeraron X29 → **X33**, X30 → **X34**,
+> X31 → **X35**, X31b → **X35b** y X32 → **X36**, y sus rondas 12-13 pasan a **15-16**, porque en la otra rama ya existían
+> otros X29-X31 y otras rondas 12-14 (la lectura "sin nudos = 0"). El contenido y las horas no cambian. Las claves
+> internas de los JSON (`x30`, `x31`) quedan como se escribieron.
+
+**X33 · ¿Un embedding aprendido del corpus encuentra el patrón de Huánuco, u otros patrones?** (pre-registro, antes de
 correr; exploratorio, **no cambia la respuesta**)
 - *Representación:* cada ventana de **26 cuerdas seguidas** (el largo del modelo) de cada ficha evaluable, con tres
   canales por cuerda:
@@ -490,7 +495,7 @@ correr; exploratorio, **no cambia la respuesta**)
     coincidencia con el top 5;
   - si no, es un negativo: el embedding no ve el género.
 
-### Resultado de X29 (28-nov ~20:00)
+### Resultado de X33 (28-nov ~20:00)
 
 - *Embedding:* 24 988 ventanas de 313 fichas (85 tienen menos de 26 cuerdas). **Con el tope de 16 componentes solo se
   retiene el 57 % de la varianza** (se esperaba 90 %): las ventanas de quipus no se comprimen bien.
@@ -526,9 +531,9 @@ correr; exploratorio, **no cambia la respuesta**)
     entre dos museos de dos países (QU0048 – QU0346), que habría que revisar en las fichas de catálogo.
   - Además, QU0501 está emparentado con QU0479, otro quipu de Inkawasi. Eso refuerza que QU0501 forma parte de un
     sistema de cuentas de almacén (X28), y que su parecido con Huánuco puede ser del formato y no del género.
-- Archivos: `x29_embeddings.py`, `x29_resultados/`, `x29_log.txt`.
+- Archivos: `x33_embeddings.py`, `x33_resultados/`, `x33_log.txt`.
 
-## Ronda 12 (28-nov ~20:15): familias de formato y firma local (charla de Rojas)
+## Ronda 15 (antes 12; 28-nov ~20:15): familias de formato y firma local (charla de Rojas)
 
 Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackatón, 27-nov). Lo que importa aquí:
 - *"El quipu se define en esencia por el formato, por la composición."*
@@ -542,14 +547,14 @@ Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackat
 - En las cuerdas 7-21 del modelo, las seis categorías locales suman **360 / 440 / 240 / 180 / 40 / 120** con la lectura
   de Rojas (que agregó oro 120 y plata 60 por decisión propia) y **180 / 440 / 240 / 200 / 40 / 120** con la de Murra.
 
-**X30 · Familias de formato** (pre-registro; descriptivo, usa el embedding de X29)
+**X34 · Familias de formato** (pre-registro; descriptivo, usa el embedding de X33)
 - Se unen dos fichas de quipus distintos si tienen alguna ventana con coseno ≥ 0.97 en el embedding **y** en los
   valores (ventanas con ≥ 20 cuerdas con valor). Una familia es un componente conexo del grafo resultante.
 - Se reporta cada familia con sus fichas y sitios, y si pertenecen a una familia los candidatos (top 5, QU0100,
-  QU0054, QU0244 y el top 5 de X31). Pertenecer a una familia indica una **serie de cuentas** (como en Inkawasi), no un
+  QU0054, QU0244 y el top 5 de X35). Pertenecer a una familia indica una **serie de cuentas** (como en Inkawasi), no un
   registro único.
 
-**X31 · Firma local de la costa** (pre-registro, antes de correr; exploratorio, **no cambia la respuesta de la pregunta 2**)
+**X35 · Firma local de la costa** (pre-registro, antes de correr; exploratorio, **no cambia la respuesta de la pregunta 2**)
 - *Candidato:* **seis grupos registrados consecutivos**, todos con valor en todas sus cuerdas.
 - *Puntaje:* forma = 1 − ½ Σ|p − t|, con p = suma de cada grupo / suma de los seis, y t el perfil local de Rojas o el
   de Murra. El puntaje de la ficha es el máximo sobre los candidatos y sobre las dos lecturas. El orden importa: es la
@@ -562,9 +567,9 @@ Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackat
 - *Válido si* recupera ≥ 80 % con 10 % de ruido en las dos lecturas y tiene ≤ 5 % de falsas alarmas.
 - *Corpus:* fichas con p ≤ 0.05 frente a las esperadas (binomial); top 5 con su procedencia; cuántas son de la costa.
 
-### Resultados de X30 y X31 (28-nov ~20:25)
+### Resultados de X34 y X35 (28-nov ~20:25)
 
-**X30 · Familias de formato:** 7 familias con 17 fichas.
+**X34 · Familias de formato:** 7 familias con 17 fichas.
 
 | Familia | Fichas | Sitios |
 |---|---|---|
@@ -575,7 +580,7 @@ Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackat
 - Del top 5 oficial, **solo QU0501 pertenece a una familia** (con QU0479, Inkawasi): es parte de una serie de cuentas.
   Los otros cuatro, QU0100, QU0054 y QU0244 son registros sin pariente cercano en el corpus.
 
-**X31 · Firma local de la costa:**
+**X35 · Firma local de la costa:**
 - *Controles:* Rojas 1.00, Murra 1.00.
 - *Recuperación de los plantados:* 100 % en todos los escenarios (Rojas y Murra, ruido 0-30 %).
 - **Falsas alarmas: 8.3 % (5 de 60) → no válido por la regla pre-registrada (≤ 5 %).**
@@ -584,7 +589,7 @@ Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackat
 - *Error de ejecución:* la primera corrida se cayó al escribir el CSV (un campo extra); se corrigió esa línea y se
   volvió a correr con las mismas semillas. El método no cambió.
 
-**X31b · Control posterior, no pre-registrado (exploratorio):** ¿el exceso es del perfil local o de cualquier perfil?
+**X35b · Control posterior, no pre-registrado (exploratorio):** ¿el exceso es del perfil local o de cualquier perfil?
 Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro orden), con 300 permutaciones.
 
 | | Fichas con p ≤ 0.05 (de 78) |
@@ -603,29 +608,29 @@ Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro
 - *Candidatos específicos* (el orden real queda entre los primeros de sus 720 reordenamientos): **QU0465**
   (Pachacamac; forma 0.94; 1.º de 720), **QU0451** (Ica; 5.º) y **QU0186** (entre Ica y Pisco; 5.º). Los tres son de la
   costa. QU0431 (47.º) y QU0236 (157.º) no son específicos.
-- *Límites:* X31 no pasó su regla de validez; X31b se decidió después de ver el resultado; solo entran 78 fichas.
+- *Límites:* X35 no pasó su regla de validez; X35b se decidió después de ver el resultado; solo entran 78 fichas.
   Es una pista para seguir, no un resultado firme.
-- Archivos: `x30_x31_familias_local.py`, `x31b_perfiles_falsos.py`, `x30_x31_resultados/`, `x30_x31_log.txt`.
+- Archivos: `x34_x35_familias_local.py`, `x35b_perfiles_falsos.py`, `x34_x35_resultados/`, `x34_x35_log.txt`.
 
-## Ronda 13 (28-nov ~20:50): ¿quipus chicos y grandes cumplen funciones distintas?
+## Ronda 16 (antes 13; 28-nov ~20:50): ¿quipus chicos y grandes cumplen funciones distintas?
 
-**X32 · Tamaño y formato** (pre-registro, antes de correr; exploratorio, no cambia la respuesta)
+**X36 · Tamaño y formato** (pre-registro, antes de correr; exploratorio, no cambia la respuesta)
 - *Pregunta:* el modelo tiene 26 cuerdas. ¿Los quipus chicos son registros de un solo evento, como Huánuco, y los
   grandes son series o tablas?
 - *(a) Tablas por tamaño:* para cada ficha evaluable, ¿hay una secuencia de ≥ 3 tamaños de grupo (con al menos un
   grupo de ≥ 2 cuerdas) que aparece dos o más veces sin solaparse? Se reporta la proporción por tramo de tamaño
-  (≤ 30, 31-60, 61-100, 101-200, > 200 cuerdas) y la pertenencia a familias de X30.
+  (≤ 30, 31-60, 61-100, 101-200, > 200 cuerdas) y la pertenencia a familias de X34.
 - *(b) El quipu entero como registro:* fichas con **exactamente seis grupos**, todos con valor en todas sus cuerdas.
   Para cada una se calcula la forma (1 − ½ Σ|p − t|) de las seis sumas de grupo contra el perfil local de Rojas y el
-  de Murra (como en X31), y su p **exacto**: la proporción de los 720 órdenes de sus propios grupos con forma ≥ la
+  de Murra (como en X35), y su p **exacto**: la proporción de los 720 órdenes de sus propios grupos con forma ≥ la
   real. Se reporta cuántas tienen p ≤ 0.05 frente a las esperadas, y las mejores. Control: la misma cuenta con 30
   perfiles falsos (las mismas cifras en otro orden).
 
-### Resultado de X32 (28-nov ~21:00)
+### Resultado de X36 (28-nov ~21:00)
 
 **(a) Los quipus grandes son casi siempre tablas; los chicos, casi siempre registros sin repetición:**
 
-| Tamaño (cuerdas) | Fichas | Con bloque de grupos repetido ("tabla") | En una familia (X30) | Con la estructura que exige nuestro detector (X23) |
+| Tamaño (cuerdas) | Fichas | Con bloque de grupos repetido ("tabla") | En una familia (X34) | Con la estructura que exige nuestro detector (X23) |
 |---|---|---|---|---|
 | ≤ 30 | 118 | 22 % | 0 | 14 % |
 | 31-60 | 103 | 27 % | 3 | 26 % |
@@ -638,7 +643,7 @@ Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro
 - **Sesgo de nuestro detector:** exige la arquitectura completa de Huánuco (dos grupos de ≥ 4 cuerdas y dos cuerdas de
   cierre), y eso **solo es posible en el 14 % de los quipus de ≤ 30 cuerdas**, frente al 48 % de los de 101-200. Sin
   buscarlo, terminamos evaluando sobre todo quipus grandes, que son mayoritariamente tablas. Eso explica que nuestro
-  mejor candidato (QU0501, 150 cuerdas) sea parte de una serie (X28, X30).
+  mejor candidato (QU0501, 150 cuerdas) sea parte de una serie (X28, X34).
 - En los tramos donde se puede evaluar, ninguno muestra exceso de candidatos (X23 por tramo: 1, 0, 1, 1 y 2 fichas con
   p ≤ 0.05, frente a 0.9, 1.4, 1.2, 1.6 y 0.7 esperadas).
 
@@ -649,4 +654,4 @@ no tiene potencia: **no permite concluir nada**.
 **Lectura:** la intuición del equipo es correcta en la parte descriptiva (los chicos son registros únicos más seguido) y
 señala un **límite real del método**: la firma de Huánuco completa casi no cabe en un quipu chico. Para evaluarlos
 haría falta una firma del registro local (seis categorías, sin los dos 500), que es lo que Rojas espera en la costa
-(X31, todavía sin validar).
+(X35, todavía sin validar).
