@@ -707,3 +707,94 @@ no tiene potencia: **no permite concluir nada**.
 señala un **límite real del método**: la firma de Huánuco completa casi no cabe en un quipu chico. Para evaluarlos
 haría falta una firma del registro local (seis categorías, sin los dos 500), que es lo que Rojas espera en la costa
 (X35, todavía sin validar).
+
+## Ronda 17 (28-nov ~22:00): firma v4 "de composición"
+
+**X37 · Firma v4** (pre-registro, antes de escribir el código y de correr nada). Junta lo que el consejo de 5 asesores
+(`consejo/council-transcript-20261128-2120.md`), la literatura, Rojas y otros mostraron que pesa más para el
+género.
+
+*De dónde sale cada pieza:*
+- **Rojas.**
+  - Mentoría, en este orden: (1) "la secuencia de seis"; (2) proporciones; (3) color como refuerzo.
+  - Charla: "el formato es el género"; en la costa no están los dos 500; "un total dividido en dos"; "las variantes
+    del sistema".
+  - Discord: sin nudos = 0.
+- **Documentos:** censo de Canta 1549, donde un bloque repetido es otro género y el tributo se asigna en pares
+  iguales.
+- **Literatura:** Ascher y Medrano y Khosla. Las sumas genéricas están en el 71-74 % de los quipus, así que no
+  distinguen géneros y no se usan.
+- **Otros (citados):**
+  - una propuesta pública: sin nudos = 0, filtro de dañadas;
+  - una propuesta pública: "una sola vez";
+  - una propuesta pública y propuesta_publica: pares iguales;
+  - una propuesta pública: ataques.
+  - No se toma de ninguno barajar cuerdas sueltas (infla los p, E5).
+- **Nuestros experimentos:**
+  - X32 → X36: tamaño;
+  - X31 → X35: los grupos vecinos inflan el nulo;
+  - X16: modelos falsos;
+  - X28 y X30 → X34: tablas y series;
+  - lista con ceros: candidatos sobre cuerdas rotas.
+
+*Datos:* lectura oficial "sin nudos = 0" (`no_knots` = 0). Las 96 cuerdas con valor ilegible siguen faltando. Se
+usan todas las fichas evaluables, **sin filtro de tamaño**.
+
+*Variante completa (sierra).* El candidato es la estructura N2 de siempre: dos grupos seguidos de ≥ 4 cuerdas, HA
+("estatal") y HB ("local"), no paralelos (E5), y dos cuerdas S1 y S2 después. Componentes, cada uno de 0 a 1:
+- **C2, secuencia de seis (principal):** la forma de la v3 (seis sumas A-F con los mejores cortes de HA y HB) contra
+  el perfil del modelo, la máxima entre la lectura de Rojas y la de Murra.
+- **C1, pares:** en HA, parejas de cuerdas seguidas sin solapar (1-2, 3-4, …, con el desfase 0 o 1 que dé más). Para
+  cada pareja, 1 − |a − b| / máx(a, b); una pareja de dos ceros vale 0, porque no aporta. C1 es el promedio.
+- **C3, cierre en par:** 1 − |S1 − S2| / máx(S1, S2), y 0 si los dos son 0.
+- **C4, bipartición:** 1 − |(ΣHA + S1) − (ΣHB + S2)| / máx(…).
+- **Puntaje sierra = 0.5 · C2 + (C1 + C3 + C4) / 6**: la jerarquía de la mentoría, con los pesos fijados aquí.
+
+*Variante local (costa).* El candidato son seis grupos registrados seguidos, todos con valor. El puntaje es la forma
+de sus seis sumas contra el perfil de las seis categorías locales: 360 / 440 / 240 / 180 / 40 / 120 (Rojas) o
+180 / 440 / 240 / 200 / 40 / 120 (Murra), la máxima de las dos. Cubre también el quipu entero cuando tiene seis grupos.
+
+*Requisitos (filtros, no puntaje):*
+- **C5, una sola vez:** se excluye el candidato si otro par de grupos seguidos (o seis grupos, en la variante local)
+  tiene los mismos tamaños y similitud ≥ 0.8 en cada parte, la medida de E5.
+- **Cuerdas rotas:** al armar la lista, se excluye la ficha si más de la mitad de las cuerdas de su mejor candidato
+  están rotas (edición Large, como X17 y X24).
+
+*¿Azar?:*
+- Estadísticos: [puntaje sierra, puntaje local], con el máximo sobre candidatos válidos de cada variante.
+- Dos nulos, 1000 permutaciones cada uno:
+  - (A) barajar los grupos enteros;
+  - (B) barajar **bloques de dos grupos seguidos**, que conserva en parte el parecido entre vecinos (la causa de las
+    falsas alarmas de X35).
+- En cada nulo, el p corrige entre las dos variantes (min-p de Westfall-Young, como X23). **p final = el mayor de los
+  dos.**
+
+*Validación (antes del corpus; criterios fijos):*
+- *Huéspedes:* 60 fichas de ≤ 40 cuerdas y 60 de > 40, elegidas al azar con semilla [20261128, 37].
+- *Plantados*, insertados en un límite de grupo al azar, × escala al azar (0.05 a 2) × (1 + ruido), con ruido 0, 10,
+  20 y 30 %:
+  - el modelo completo con la lectura de Rojas y con la de Murra;
+  - el bloque local (las seis categorías como seis grupos de 4, 2, 1, 4, 1 y 3 cuerdas) con las dos lecturas;
+  - el modelo completo con reparto alterado (× 0.6 a 1.4 por categoría, como A3), con ruido 0, 10 y 20 %.
+- **Válida si se cumplen las cuatro condiciones:**
+  1. Los controles del modelo dan puntaje ≥ 0.95, en la variante que corresponde y con las dos lecturas.
+  2. Detecta (p ≤ 0.05) **≥ 80 % con 10 % de ruido** en cada combinación de plantado (completo o local), lectura y
+     tamaño de huésped (8 casillas).
+  3. **Falsas alarmas ≤ 5 % en cada tamaño** (≤ 3 de 60).
+  4. Tablas plantadas (el modelo completo dos veces seguido en el huésped) quedan excluidas por C5 en ≥ 90 %.
+- *Control de modelos falsos (corpus, 200 permutaciones por nulo):* se repite la cuenta de fichas con p ≤ 0.05 con 30
+  perfiles falsos (el mismo reordenamiento al azar de las seis cifras en los dos perfiles). Se informa el puesto del
+  perfil real; es evidencia, no requisito.
+
+*Regla de adopción (decide si cambia la respuesta):*
+- **Si X37 es válida:** el top 5 oficial son las cinco fichas de menor p con 10 000 permutaciones, entre las que tienen
+  p ≤ 0.10 con 1000. Antes se aplican los dos requisitos y se desempata por el puntaje.
+- **Si no es válida:** la lista oficial actual (X31 con ceros) se mantiene, pero con el requisito de cuerdas rotas
+  (> 50 %) aplicado. Las fichas excluidas se reemplazan por las siguientes de X31 por p.
+- **Un solo intento:** si falla, no se ajusta ni se vuelve a correr.
+
+*Se informa siempre:*
+- exceso en el corpus (binomial), en total y por tamaño (≤ 30, 31-100, > 100 cuerdas);
+- de qué variante sale cada candidato;
+- ficha de evidencia: procedencia, tamaño, específico (X16), magnitud (X25), corridas (X26), cuerdas rotas, una sola
+  vez, gemelo (X34) y color relativo como refuerzo (X22).
