@@ -832,3 +832,27 @@ candidato)
   **QU0079** (1650): 4 de 398.
 - *Ejecución:* el corpus se lanza en paralelo con la validación, con 4 procesos. La regla de adopción no cambia: su top
   5 solo es oficial si la validación cumple los cuatro criterios.
+
+### Resultado de la validación de X37 (29-nov ~00:45)
+
+| Criterio | Resultado | Cumple |
+|---|---|---|
+| Controles ≥ 0.95 | sierra: Rojas 0.99, Murra 0.97; local: 1.00 y 1.00 | ✓ |
+| Detección ≥ 80 % con 10 % de ruido, en las 8 casillas | **local:** Rojas 82 % (chicos) y 100 % (grandes), Murra 93 % y 95 %. **completa:** Rojas **47 %** y 75 %, Murra **38 %** y 82 % | **✗** |
+| Falsas alarmas ≤ 5 % por tamaño | 0 % en chicos, 1.7 % en grandes | ✓ |
+| Tablas excluidas ≥ 90 % | 97 % (detectadas 3.3 %) | ✓ |
+
+- Reparto alterado: 43-55 % en chicos y 47-73 % en grandes.
+- **Veredicto pre-registrado: X37 no es válida.** Se aplica la alternativa: la lista oficial es la de X31 (con ceros)
+  con el requisito de cuerdas rotas. Salen QU0049 (6 de 10 rotas) y QU0491 (13 de 13); entran QU0432 y QU0198,
+  siguientes por p.
+  - **Lista oficial: QU0118, QU0155, QU0485, QU0432, QU0198.**
+  - Un solo intento: no se ajusta ni se vuelve a correr.
+- **Por qué falla la variante completa en quipus chicos:** al plantar el modelo (26 cuerdas en 5 grupos) en un quipu
+  chico, sus grupos son casi todo el quipu. Barajar los grupos vuelve a armar el patrón con frecuencia, y la prueba
+  pierde resolución. Es un límite de cualquier nulo basado en el orden de los grupos.
+- **Lo que sí sostiene la validación:**
+  - la variante local (las seis categorías locales) detecta el 82-100 % con 0-1.7 % de falsas alarmas;
+  - la regla "una sola vez" excluye el 97 % de las tablas.
+  Su corpus se informa como evidencia descriptiva, no como respuesta.
+- Archivos: `x37_resultados/validacion.json`, `validacion.csv`, `validacion_avance.txt`, `x37_validar.log`.
