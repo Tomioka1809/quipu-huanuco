@@ -6,15 +6,16 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia)
 
 ## Respuesta
 
-| # | Quipu | Procedencia | Lente que lo elige | p | Lectura |
+| # | Quipu | Procedencia | Lente que lo elige | p (10 000 perm.) | Lectura |
 |---|---|---|---|---|---|
-| 1 | QU0271 | Museo Larco (sin procedencia) | Seis categorías | 0.010 | Reparto parecido, poco específico |
-| 2 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.011 | Forma de mitades iguales; mitad de esas cuerdas rotas |
-| 3 | QU0155 | Ica | Seis categorías | 0.012 | Reparto parecido, poco específico |
-| 4 | **QU0501** | **Inkawasi** | **Las dos** | 0.025 | **El más sólido**: específico de Huánuco y elegido también por otro equipo |
-| 5 | QU0411 | Musée du quai Branly (sin procedencia) | Seis categorías | 0.030 | Reparto parecido, poco específico |
+| 1 | QU0271 | Museo Larco (sin procedencia) | Seis categorías | 0.012 | Reparto parecido, poco específico |
+| 2 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.013 | Forma de mitades iguales; mitad de esas cuerdas rotas |
+| 3 | QU0155 | Ica | Seis categorías | 0.015 | Reparto parecido, poco específico |
+| 4 | **QU0501** | **Inkawasi** | **Las dos** | 0.019 | **El que reúne más señales**: específico de Huánuco y elegido también por otro equipo; su bloque se repite tres veces (posible tabla, X28) |
+| 5 | QU0411 | Musée du quai Branly (sin procedencia) | Seis categorías | 0.026 | Reparto parecido, poco específico |
 
-6.º QU0054 (p = 0.052), con el parecido más específico de todos. Detalle, evidencia y límites en
+6.º QU0100 (p = 0.046), específico y con la escala del modelo. Con 10 000 permutaciones el top 5 es el mismo y en el
+mismo orden en 10 de 10 semillas (X27). Detalle, evidencia y límites en
 **[`RESPUESTA.md`](RESPUESTA.md)**.
 
 - **Cómo:** un detector integrado que mira con dos lentes (el reparto de las seis categorías tributarias y la forma de
@@ -63,7 +64,7 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia)
 | `tests/` | Controles positivos y negativos |
 | `consejo/` | Consejo de 5 agentes que definió la firma v1 |
 | `BITACORA.md`, `FUENTES.md` | Decisiones en orden (con nuestros errores) y fuentes verificadas |
-| Rama `experimento/busqueda-libre` | X21: búsqueda que no depende de los grupos del catalogador (experimental; 0 % de falsos positivos, sin exceso en el corpus) |
+| Rama `experimento/busqueda-libre` | X21: búsqueda que no depende de los grupos del catalogador (experimental; 0 % de falsos positivos, sin exceso en el corpus). **Código pendiente de subir al repo** |
 
 ## Declaración de uso de IA
 

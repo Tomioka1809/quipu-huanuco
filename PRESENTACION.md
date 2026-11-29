@@ -58,7 +58,8 @@ construimos un método y lo probamos con quipus plantados."*
 - Color relativo: el modelo es distintivo; ningún candidato lo reproduce.
 
 ## 10 · Cierre (20 s)
-- *"Un candidato fuerte, QU0501, para revisar con un arqueólogo. Y un método que cualquiera puede repetir con otro
+- *"Un candidato fuerte, QU0501, para revisar con un arqueólogo: la primera pregunta es si es un registro único o una
+  tabla de cuentas, porque su bloque se repite tres veces. Y un método que cualquiera puede repetir con otro
   modelo documental, por ejemplo con las transcripciones de Textos andinos."*
 
 ---
@@ -75,6 +76,8 @@ construimos un método y lo probamos con quipus plantados."*
 | ¿Usaron datos de otros? | No. Solo leímos sus README públicos y citamos las ideas que adoptamos (modelos falsos, auditoría física, 5.º contra 6.º). |
 | ¿Qué hizo la IA? | Está declarado por módulo en el README. Las decisiones (qué medir, qué reglas, cómo leer cada resultado) las tomó el equipo. |
 | ¿No es una coincidencia que solo aparece al ignorar la escala? | Lo probamos: exigiendo un total del orden del modelo (388 a 38 800), QU0501, QU0271 y QU0100 siguen con p ≤ 0.05. Medimos el reparto porque el tributo se calculaba por unidades decimales de casas: una unidad menor da números menores con el mismo reparto. |
+| ¿Su mejor candidato no es una tabla? | Puede serlo: el bloque de grupos de QU0501 aparece tres veces (X28). Por eso lo damos como candidato para revisar en el archivo de Inkawasi, no como hallazgo. En la visita de Canta (1549) el censo es justamente un bloque repetido por pueblo, y el tributo se asigna en pares iguales. |
+| ¿El orden del top 5 depende del azar de las permutaciones? | No: con 10 000 permutaciones es el mismo, en el mismo orden, en 10 de 10 semillas (X27). |
 | ¿Por qué la lectura de Murra? | Porque la reconstrucción es una interpretación: validamos contra dos lecturas del documento de 1549. |
 
 ---
@@ -83,10 +86,10 @@ construimos un método y lo probamos con quipus plantados."*
 
 | Lámina | Tiempo | Qué decir |
 |---|---|---|
-| 2 · Respuesta | 40 s | Los cinco, QU0501 como el más sólido, 93-100 % de detección con 1.7 % de falsas alarmas |
+| 2 · Respuesta | 40 s | Los cinco, QU0501 como el que reúne más señales, 93-100 % de detección con 1.7 % de falsas alarmas |
 | 3 · Modelo | 25 s | 1549, khipukamayuq, seis categorías; "un quipu de planificación estatal" (Rojas) |
 | 6 · ¿Funciona? | 35 s | Plantados en 60 quipus reales; el integrado no pierde contra ninguna lente |
-| 8 · QU0501 | 40 s | Las dos lentes, específico, otro equipo, Inkawasi; cuerdas rotas |
+| 8 · QU0501 | 40 s | Las dos lentes, específico, otro equipo, Inkawasi; cuerdas rotas; posible tabla (bloque repetido) |
 | 9 · Pregunta 3 | 30 s | Tantos como el azar; negativo informativo; color relativo |
 | 10 · Cierre | 10 s | Un candidato fuerte y un método repetible |
 

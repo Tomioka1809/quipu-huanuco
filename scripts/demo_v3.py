@@ -172,7 +172,7 @@ select,input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var
 <h1>¿Qué quipus del corpus se parecen al de Huánuco?</h1>
 <p class="big">Buscamos en 398 quipus el género del modelo de 1549 con un <b>detector integrado</b> que mira con dos lentes:
 el reparto de las seis categorías tributarias y la forma de dos mitades que suman parecido. Proponemos cinco candidatos;
-<b>QU0501</b> (Inkawasi) reúne todas las señales. Y mostramos que, si hubiera muchos más, los habríamos visto.</p>
+<b>QU0501</b> (Inkawasi) es el que reúne más señales, aunque su bloque se repite tres veces en el quipu (posible tabla de cuentas). Y mostramos que, si hubiera muchos más, los habríamos visto.</p>
 <div class="hero" id="hero"></div>
 
 <h2>1. El modelo: dos mitades, seis categorías</h2>
@@ -292,7 +292,7 @@ document.getElementById("hero").innerHTML=[
   ["398","quipus evaluados con la firma v3"],
   ["93-100 %","de quipus tipo Huánuco plantados que detecta el detector integrado (tres escenarios)"],
   [(100*P.x23.falsos_positivos.x23).toFixed(1)+" %","de falsas alarmas"],
-  ["QU0501","el candidato que reúne todas las señales"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
+  ["QU0501","el candidato con más señales (posible tabla: revisar en el archivo)"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
 
 // Modelo
 document.getElementById("modelo").innerHTML=D.modelo.map(f=>`<div class="card"><h3>${f.nombre}</h3><div class="scroll">${quipuSVG(f)}</div></div>`).join("");

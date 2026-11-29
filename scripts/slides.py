@@ -7,6 +7,7 @@ no el corpus.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import shutil
 import subprocess
@@ -176,7 +177,11 @@ def main():
     ev = {x["ficha"]: x for x in rj(EX / "x24_resultados" / "evidencia.json")}
     top = [x for x in rj(EX / "x24_resultados" / "evidencia.json") if x.get("puesto") and x["puesto"] <= 5]
     top.sort(key=lambda x: x["puesto"])
-    sexto = next(x for x in ev.values() if x.get("puesto") == 6)
+    x27 = {x["ficha"]: x for x in csv.DictReader(open(EX / "x27_resultados" / "orden.csv", encoding="utf-8"))}
+    for x in top:
+        x["p_integrado"] = float(x27[x["ficha"]]["p_10000"]) if x["ficha"] in x27 else x["p_integrado"]
+    f6 = sorted((x for x in x27.values() if x["ficha"] not in {t["ficha"] for t in top}), key=lambda x: float(x["p_10000"]))[0]
+    sexto = dict(ficha=f6["ficha"], p_integrado=float(f6["p_10000"]))
     LENTE = {"v3-forma": "Seis categorías"}
 
     def lente(x):
@@ -307,7 +312,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
 
 <section class="slide">
   <div class="kicker">La respuesta en una lámina</div>
-  <h2>Cinco candidatos, y uno reúne todas las señales: QU0501</h2>
+  <h2>Cinco candidatos; QU0501 es el que reúne más señales</h2>
   <div class="grid3" style="margin-top:26px">
     <div class="kpi card"><b>__RECMIN__</b><span>de los quipus tipo Huánuco que plantamos los detecta el detector integrado (tres escenarios)</span></div>
     <div class="kpi card"><b>__FPX23__</b><span>de falsas alarmas en quipus reales sin nada plantado</span></div>
@@ -343,6 +348,8 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <tr><td>Las mitades registran cosas distintas (Inka frente a lo local)</td><td>Descartamos mitades que son copia una de otra, como los quipus pareados de Inkawasi</td></tr>
     <tr><td>Cada quipu registraba un evento concreto</td><td>Buscamos un tipo de evento, no una plantilla; esperamos pocos casos</td></tr>
     <tr><td>"Tu blanco es mi marrón": cada khipukamayuq tenía sus convenciones de color</td><td>No puntuamos el color absoluto; probamos el color <b>relativo</b> (qué bloques lo comparten)</td></tr>
+    <tr><td>Otra visita de 1549 (Canta): el censo repite un bloque por pueblo; Huánuco registra sus categorías una vez</td><td>Marcamos los bloques que se repiten en el mismo quipu como "formato de tabla"</td></tr>
+    <tr><td>En Canta el tributo se asigna en pares iguales (maíz 500 y trigo 500)</td><td>E y F se comparan como dos cuotas casi iguales, no como sumas</td></tr>
     <tr><td>"Vacío no es cero" (guía del modelo)</td><td>Un candidato con una cuerda sin valor no entra</td></tr>
   </table>
 </section>
@@ -389,13 +396,13 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <tr><th>#</th><th>Quipu</th><th>Lente</th><th>p</th><th>Lo que se parece (A / B / C / D / E / F)</th><th>Específico</th><th>Cuerdas rotas</th></tr>
     __TOP__
   </table>
-  <p style="margin-top:14px">QU0501 es el único que eligen las dos lentes, otro equipo (una propuesta pública) y cuyo parecido es específico. 6.º: __SEXTO__, el más específico de todos. Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo.</p>
+  <p style="margin-top:14px">p con 10 000 permutaciones: el orden es el mismo en 10 de 10 semillas. QU0501 es el único que eligen las dos lentes y otro equipo (una propuesta pública), con un parecido específico. 6.º: __SEXTO__, específico y con la escala del modelo. Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo.</p>
   <p class="mut" style="font-size:16px;margin-top:6px">Huánuco: 800 / 700 / 800 / 580 / 500 / 500. "Específico": puesto del orden real de Huánuco entre sus 180 reordenamientos (1.º = calza mejor con el real).</p>
 </section>
 
 <section class="slide">
   <div class="kicker">Un candidato de cerca</div>
-  <h2>QU0501 (Inkawasi): el candidato más sólido</h2>
+  <h2>QU0501 (Inkawasi): el candidato con más señales</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr;gap:20px">
     <div class="card" style="text-align:center">__BARRAS501__<p class="mut" style="font-size:15px">gris = Huánuco · color = QU0501</p></div>
     <div>
@@ -404,7 +411,8 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
         <li>Calza con el orden real de Huánuco mejor que con sus 179 reordenamientos.</li>
         <li>Otro equipo, con otro método (una propuesta pública), lo pone 2.º.</li>
         <li>Viene de Inkawasi, un centro administrativo inca.</li>
-        <li>Límite: 6 de sus 23 cuerdas están rotas; sus sumas son mínimos.</li>
+        <li>Límite: 6 de 23 cuerdas rotas; sus sumas son mínimos.</li>
+        <li>Advertencia: su bloque de grupos se repite tres veces; puede ser una tabla de cuentas.</li>
       </ul>
     </div>
   </div>
@@ -443,7 +451,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <div class="card">
       <p><b>Siguiente paso</b></p>
       <p style="margin-top:8px">Cada transcripción colonial de <i>Textos andinos</i> (Pärssinen y Kiviharju) puede ser un modelo nuevo para el mismo método.</p>
-      <p style="margin-top:12px">Revisar en el archivo de Inkawasi el contexto de QU0501.</p>
+      <p style="margin-top:12px">Revisar en el archivo de Inkawasi el contexto de QU0501: ¿registro único o tabla de cuentas?</p>
       <div style="margin-top:16px"><span class="tag">pre-registro</span><span class="tag">quipus plantados</span><span class="tag">nulo de grupos</span><span class="tag">color relativo</span></div>
     </div>
   </div>
