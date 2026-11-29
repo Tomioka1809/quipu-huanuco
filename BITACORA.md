@@ -309,3 +309,23 @@ correrlo.
 - La respuesta no cambia.
 - Los pares entre quipus son un hallazgo descriptivo para reportar.
 - QU0501 suma otra señal de pertenecer a un sistema de cuentas de Inkawasi.
+
+## 2026-11-28 (~20:10-20:30) — Charla de Rojas: firma local de la costa (X31) y familias (X30)
+
+**Qué pasó:**
+- Con la transcripción de la charla del modelo se vio que nuestra firma exige las dos mitades y los dos 500, pero
+  Rojas dice que en la costa (el 98 % del corpus) esos 500 no existen. Lo esperable ahí son las seis categorías locales
+  en orden estándar.
+- **X31** (firma local, pre-registrada) recupera el 100 % de los plantados, pero tiene 8.3 % de falsas alarmas: no es
+  válida por su regla.
+- En el corpus da 26 de 78 frente a 3.9. Un control posterior con perfiles falsos (X31b) mostró que la mayor parte de
+  ese exceso es genérica (los grupos vecinos se parecen), pero el orden real supera a los 30 órdenes falsos
+  (22 frente a 15.5 de media; p ≈ 0.03).
+- **X30:** solo QU0501 pertenece a una familia de cuentas.
+
+**Por qué:** la charla dice que el formato es el género y que la variante local es lo que se espera en la costa.
+
+**Qué decidí:**
+- Nada de esto cambia la respuesta de la pregunta 2.
+- Se reporta como pista exploratoria y como coherencia etnohistórica: es la primera señal de corpus ligada al modelo.
+- Los candidatos locales específicos son QU0465, QU0451 y QU0186.

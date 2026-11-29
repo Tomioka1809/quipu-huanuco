@@ -127,6 +127,37 @@ Lo aplicamos en dos pasos:
    (control: p = 0.0005). Pero **ninguno de nuestros candidatos la reproduce** (p entre 0.25 y 1.0): su parecido
    con Huánuco es numérico, no cromático.
 
+### La charla del modelo (Alejo Rojas, 27-nov): qué buscar en la costa
+
+Transcripción de la charla que dio Rojas sobre el modelo durante la hackatón. Lo que cambia la búsqueda:
+
+- **El formato es el género.** "El quipu se define en esencia por el formato, por la composición", y ese formato es
+  "un estándar inca".
+- **El documento contrasta dos macrocategorías.** La pregunta del visitador ("en el Cusco y fuera de él") separa los
+  servicios al Inka de los de la provincia. Entre las cuerdas 6 y 7 del quipu original "debería haber un espacio".
+- **Los valores se reparten en pares.** 400 y 400 (paredes y chacras), 150 y 150 (yanaconas de Huayna Cápac y guarda
+  de Tupa Inca), 500 y 500 (guerra y siembra): "un valor total dividido en dos". Los dos 500 "reproducen el modelo
+  estatal-local a escala microscópica". El par 150 y 150 fecha el quipu hacia 1490, cuando muere el padre y asume el
+  hijo.
+- **Hay proporciones internas.** 400 tejedores y 40 tintoreros (10 a 1), 120 y 60 (2 a 1). La unidad de 40 es el 1 % de
+  4.000.
+- **Las cuerdas añadidas son otros eventos.** El 10 para Huayna Cápac "después de muerto" (hacia 1523) y el 68 (el único
+  valor con unidades, residuo del censo) no forman parte de la estructura básica.
+- **El color sigue la economía mínima.** Dos colores alternados en dos series de tres; sin color también se entiende,
+  porque "el criterio general sería el espaciado".
+- **Qué se debe esperar en la base de datos:**
+  - pocos quipus de planificación como Huánuco ("no deberíamos esperar un quipu arqueológico con estos valores");
+  - sobre todo **quipus locales "de ejecución o de rendimiento"**, que comparan lo programado con lo ejecutado;
+  - el 98 % del corpus es de Lima e Ica, y **en la costa no existen las dos categorías de 500** (guerra y siembra), así
+    que lo que se debe buscar ahí son **las seis categorías locales en su orden estándar**: extractores, tejedores,
+    pastores, productores, cazadores y artesanos (360 / 440 / 240 / 180 / 40 / 120), posiblemente como seis grupos
+    separados.
+- **Sobre "mismas cifras o misma estructura":** "la idea es que encuentren la variante del sistema".
+
+Esto motivó la firma local (X31, rama `experimento/embeddings`). No pasó su regla de validez (8.3 % de falsas alarmas),
+pero el orden local real supera a 30 órdenes falsos de las mismas cifras en el corpus (X31b, exploratorio). Los
+candidatos más específicos son de la costa: QU0465 (Pachacamac), QU0451 (Ica) y QU0186 (entre Ica y Pisco).
+
 ### Respuestas de los especialistas (Discord, 28-nov, 17:19-17:23)
 
 La organización publicó respuestas de Alejo Rojas a preguntas de otros (Coinage y una propuesta pública). Las que tocan
