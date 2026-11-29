@@ -434,3 +434,32 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
   grupos 1-2 contra el resto con la condición (a).
 - *Regla:* **descriptiva, no cambia la lista.** Un candidato con repetición se marca "formato de tabla" en la tabla de
   evidencia.
+
+### Resultado de X28 (28-nov ~19:45)
+
+| Ficha | Bloque (grupos, tamaños) | ¿Se repite? |
+|---|---|---|
+| QU0271 | 18-19 (7, 4) | No |
+| QU0485 | 28-29 (4, 4) | No |
+| QU0155 | 2-3 (4, 4) | No |
+| **QU0501** | 5-6 (11, 10) | **Sí, por la regla (b):** grupos 16-17, similitud 0.97 y 0.91 |
+| QU0411 | 11-12 (6, 4) | No |
+| QU0100 | 1-2 (12, 5) | No |
+| QU0054 | 13-14 (6, 6) | No |
+| QU0244 | 6-7 (4, 8) | No |
+
+- **Controles:** QU1001 no repite su bloque ✓. **El control de una propuesta pública no se reproduce:** en nuestro corpus (edición
+  Medium) QU0009 tiene grupos de 5, 6, 5, 7 y 5 cuerdas, no 2 + 4 + 2 + 4 como en sus láminas. Probablemente agrupan
+  las cuerdas de otra forma; no podemos comprobar la sensibilidad de la regla con su ejemplo.
+- **QU0501 queda marcado "formato de tabla", con un matiz:** la regla lo marca, pero el grupo 16 tiene 10 de 11
+  cuerdas sin valor, así que la similitud 0.97 de esa mitad descansa en una sola cuerda. Es un punto débil de la regla
+  (b) tal como la escribimos.
+- **Observación posterior, no pre-registrada (exploratoria):** la secuencia de tamaños de grupo de QU0501 es
+  1, 2, **12, 8, 11, 10, 5**, 6, **12, 8, 11, 10, 5**, **14, 8, 11, 10, 5**, 1. El bloque de cinco grupos (8, 11, 10, 5
+  y uno de 12 o 14) aparece **tres veces**, y el candidato (grupos 5 y 6) está dentro del primero. Con el segundo
+  bloque la similitud es 0.78 y 0.73, apenas debajo del umbral. Es la forma de una tabla (un bloque por unidad, año o
+  depósito), como las cuentas repetidas de Inkawasi (Urton y Chu) y el censo por pueblos de Canta (1549).
+- **Lectura:** la regla no cambia la lista. QU0501 sigue siendo el candidato con más señales (dos lentes, específico,
+  magnitud, corridas), pero **es probable que sea una tabla de cuentas** y no un registro único como Huánuco. Eso hay
+  que decirlo en la ficha de evidencia y en el pitch.
+- Archivos: `x28_una_vez.py`, `x28_resultados/resumen.json`.
