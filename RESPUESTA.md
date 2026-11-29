@@ -1,14 +1,27 @@
 # Respuesta: los cinco quipus que mejor representan el género de Huánuco
 
-> **Pregunta principal: nivel 2**, con los niveles 1 y 3. Detector integrado (X23), pre-registrado en el commit
-> 09a706d y adoptado por su regla en a950f98. Datos: Open Quipu, commit `00f56d7`. Estado al 28-nov, 13:50.
+> **Pregunta principal: nivel 2**, con los niveles 1 y 3. Detector integrado (X23, pre-registrado en 09a706d y
+> adoptado en a950f98), con la **lectura oficial "sin nudos = 0"** (Ronda 13) y el orden fijado con 10 000
+> permutaciones (X31). Datos: Open Quipu, commit `00f56d7`. Estado al 28-nov, 21:00.
 
 ## En una frase
 
-Integramos las dos lentes del equipo en **un solo detector**, lo probamos con tres tipos de quipus tipo Huánuco
-plantados en quipus reales (los encuentra en el **93-100 %** de los casos, con **1.7 %** de falsas alarmas) y lo
-corrimos sobre 398 quipus. Sus cinco candidatos son **QU0271, QU0485, QU0155, QU0501 y QU0411**. El más sólido es
-**QU0501**, de Inkawasi.
+Integramos las dos lentes del equipo en **un solo detector**, lo probamos con quipus tipo Huánuco plantados en
+quipus reales (los encuentra en el **78-100 %** de los casos, con **3.3 %** de falsas alarmas) y lo corrimos sobre
+398 quipus, leyendo las cuerdas sin nudos como 0. Sus cinco candidatos son **QU0049, QU0118, QU0491, QU0155 y
+QU0485**. El que más pruebas resiste es **QU0118** (Ethnologisches Museum, Berlín).
+
+## Por qué "sin nudos = 0"
+
+El especialista (Alejo Rojas) confirmó que una cuerda sin nudos vale 0, y en la hackatón se indicó que no hay datos
+faltantes. Hasta la Ronda 12 tratábamos las 12 628 cuerdas `no_knots` (un tercio del corpus) como faltantes, y un
+candidato con una cuerda faltante no entraba. Con la lectura oficial:
+
+- **Más quipus evaluables:** 281 fichas tienen al menos un candidato completo, frente a 113.
+- **Siguen faltando solo 96 cuerdas** (`invalid_contribution` y `omitted_knots`), cuyos nudos no permiten leer el
+  valor.
+- **Lo declaramos:** la decisión la tomó el equipo después de ver X29, que ya daba esta lista. Por eso dejamos la
+  lista anterior completa más abajo, con su evidencia.
 
 ## Cómo elegimos
 
@@ -22,22 +35,70 @@ parecido no se explica por el azar. Lo miramos con dos lentes:
 
 **Detector integrado:** las 10 estadísticas (9 del embudo y la forma de la v3) se calculan sobre las mismas
 permutaciones de grupos (1000 por quipu), y el p corrige por haber mirado con las dos lentes (min-p de
-Westfall-Young). **Top 5 = los cinco de menor p**; desempate por la forma.
+Westfall-Young). **Top 5 = los cinco de menor p**, con 10 000 permutaciones para fijar el orden (X27, X31); desempate por la forma.
 
-### ¿Funciona? Quipus tipo Huánuco plantados en 60 quipus reales
 
-| Escenario | Ruido por cuerda | Integrado | Seis categorías | Embudo |
-|---|---|---|---|---|
-| Perfil exacto de Rojas | 0 / 10 / 20 / 30 % | **100 / 100 / 98 / 95 %** | 100 / 98 / 100 / 95 % | 100 / 100 / 92 / 70 % |
-| Lectura de Murra | 0 / 10 / 20 / 30 % | **98 / 100 / 98 / 93 %** | 93 / 97 / 92 / 88 % | 97 / 85 / 70 / 48 % |
-| Mismo género, reparto alterado (×0.6 a ×1.4) | 0 / 10 / 20 % | **98 / 98 / 93 %** | 83 / 77 / 82 % | 93 / 90 / 88 % |
-| Falsas alarmas (sin nada plantado) | | **1.7 %** | 1.7 % | 1.7 % (0 % en A3) |
+### ¿Funciona? Quipus tipo Huánuco plantados en 60 quipus reales (con sin nudos = 0, X30)
 
-La regla de adopción, escrita antes de correr, pedía no perder más de 5 puntos contra la mejor lente en ningún
-escenario y no pasar de 5 % de falsas alarmas. Se cumplió: el integrado supera a la mejor lente en 7 de los 11 escenarios, la iguala en 3 y
-queda 1.7 puntos debajo en uno. El escenario del reparto alterado es la prueba A3 del compañero (rama `prueba-ab`).
+| Escenario | Ruido por cuerda | Detector integrado | Antes (sin nudos = faltante) |
+|---|---|---|---|
+| Perfil exacto de Rojas | 0 / 10 / 20 / 30 % | **100 / 100 / 97 / 93 %** | 100 / 100 / 98 / 95 % |
+| Lectura de Murra | 0 / 10 / 20 / 30 % | **98 / 93 / 92 / 78 %** | 98 / 100 / 98 / 93 % |
+| Mismo género, reparto alterado (×0.6 a ×1.4) | 0 / 10 / 20 % | **93 / 93 / 85 %** | 98 / 98 / 93 % |
+| Falsas alarmas (sin nada plantado) | | **3.3 %** (2 de 60) | 1.7 % |
+
+Con los ceros, los quipus huéspedes tienen más cuerdas evaluables y más candidatos, así que el ruido de fondo sube un
+poco. El detector sigue encontrando casi todos los plantados y sus falsas alarmas quedan debajo del 5 %.
 
 ## Los cinco candidatos (pregunta 2)
+
+| # | Quipu | Museo · procedencia | Lente | p (10 000 perm.) | Qué se parece a Huánuco | A favor | En contra |
+|---|---|---|---|---|---|---|---|
+| 1 | QU0049 | Museo Nacional de Arqueología, Antropología e Historia, Lima · sin procedencia | Seis categorías | 0.009 | 3 / 5 / 4 / 2 / 2 / 2 (forma 0.89) | El p más bajo; aparece una sola vez | Números muy chicos (total 18): no resiste la magnitud. 6 de 10 cuerdas rotas. Poco específico (44.º de 180) |
+| 2 | **QU0118** | **Ethnologisches Museum, Berlín · procedencia "Marquez"** | Seis categorías | 0.013 | 246 / 425 / 338 / 243 / 50 / 80 (forma 0.81) | **El más sólido:** específico (7.º de 180), resiste la magnitud (p 0.016), 1 sola cuerda rota de 18, aparece una sola vez | No resiste el nulo por corridas (0.098); los totales (50 y 80) no son iguales |
+| 3 | QU0491 | Inkawasi, Cañete ("Quipu del Maní") | Embudo | 0.014 | Mitades de 3140 y 2880 | Viene de un centro administrativo inca; aparece una sola vez | **Las 13 cuerdas del candidato están rotas**; entra al top 5 en 8 de 10 semillas |
+| 4 | QU0155 | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.015 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | Está en el top 5 con las dos lecturas de las cuerdas sin nudos | Poco específico (101.º de 180); no resiste la magnitud ni las corridas |
+| 5 | QU0485 | Inkawasi, Cañete | Embudo | 0.015 | Mitades de 195 y 195 | También está en el top 5 con las dos lecturas; resiste las corridas (0.010) | 5 de 10 cuerdas rotas; el registro une dos quipus atados (UR264 y UR265) |
+| 6.º | QU0432 | Pisco | Seis categorías | 0.031 | 7 / 6 / 6 / 5 / 4 / 4 (forma 0.97) | **El parecido más específico** (1.º de 180); resiste las corridas | Números muy chicos: no resiste la magnitud |
+
+Huánuco: A, B = 800, 700 (estatal); C, D = 800, 580 (local); E, F = 500, 500. "Específico": puesto del reparto de
+Huánuco entre sus 180 reordenamientos posibles (X16); 1.º = el quipu calza mejor con el orden real que con cualquier
+otro. Cuerdas rotas: edición Large (X17). Evidencia completa en `exploratorio/x30_resultados/oficial.json`. Los cinco
+son los mismos con 1000 y con 10 000 permutaciones (X31); cuatro entran al top 5 en 10 de 10 semillas y QU0491 en 8.
+
+### Cuánta evidencia tiene cada candidato (para priorizarlos)
+
+El orden de arriba es el del detector (menor p). Para un arqueólogo, el orden útil es el de **cuántas pruebas
+independientes resiste**. Ninguna cambia la lista: son descriptivas, escritas antes de correrlas (X16, X25, X26, X28)
+y repetidas con la lectura de ceros (X30).
+
+| Prioridad | Quipu | p | Específico (X16) | Magnitud (X25) | Corridas (X26) | Una sola vez (X28) | Cuerdas rotas | Pruebas que resiste |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **QU0118** | 0.013 | ✓ 7.º de 180 | ✓ 0.016 | ✗ 0.098 | ✓ | 1 de 18 | **3 de 4** |
+| 2 | QU0485 | 0.015 | ✗ 86.º | no aplica (embudo) | ✓ 0.010 | ✓ | 5 de 10 | 2 de 3 |
+| 3 | QU0049 | 0.009 | ✗ 44.º | ✗ (total 18) | ✗ 0.15 | ✓ | 6 de 10 | 1 de 4 |
+| 4 | QU0155 | 0.015 | ✗ 101.º | ✗ (total 79 487) | ✗ 0.47 | ✓ | 1 de 10 | 1 de 4 |
+| 5 | QU0491 | 0.014 | ✗ 19.º | no aplica (embudo) | ✗ 0.10 | ✓ | 13 de 13 | 1 de 3 |
+| mención | QU0432 | 0.031 | ✓ 1.º | ✗ (total 32) | ✓ 0.002 | ✓ | 3 de 21 | 3 de 4 |
+| mención | QU0501 | 0.105 | ✗ 16.º | ✓ 0.036 | ✓ 0.018 | ✓ | 8 de 21 | 3 de 4 |
+
+- **QU0118 es el mejor candidato:** calza con el orden real de Huánuco mejor que con 173 de sus 179 reordenamientos,
+  con números del orden del modelo (total 1382) y casi sin cuerdas rotas. Su procedencia en el catálogo es "Marquez", en el museo de
+  Berlín.
+- **QU0155 y QU0485 son los más estables:** están en el top 5 con las dos lecturas de las cuerdas sin nudos.
+- **QU0049 y QU0491 hay que leerlos con cuidado:** QU0049 tiene números muy chicos (de 2 a 5), y en QU0491 todas las
+  cuerdas del candidato están rotas.
+- **Ninguno sobrevive a la corrección por comparaciones múltiples** (q mínimo 0.72). Son candidatos para revisión
+  arqueológica, no hallazgos.
+- Color relativo (X22): ningún candidato reproduce la lógica de color del modelo (p de 0.27 a 0.68).
+
+## Antes: con las cuerdas sin nudos como faltantes (hasta la Ronda 12)
+
+Esta fue la respuesta hasta las 19:00 del 28-nov. La dejamos completa porque muestra qué candidatos dependen de
+cómo se leen las cuerdas sin nudos: **QU0155 y QU0485 están en las dos listas**; QU0271 y QU0501 bajan con los ceros
+(p 0.25 y 0.105), y QU0411 queda 11.º (p 0.045).
+
+### Los cinco candidatos con la lectura anterior
 
 | # | Quipu | Museo · procedencia | Lente | p (10 000 perm., X27) | Qué se parece a Huánuco | A favor | En contra |
 |---|---|---|---|---|---|---|---|
@@ -67,7 +128,7 @@ entra completo en 10 de 10 semillas.
 - **Mención:** QU0100 (6.º, p 0.046) y QU0054 (p 0.066) tienen el parecido más específico. QU0244 (Leymebamba,
   p 0.076) tiene totales 500 / 500 y cuerdas resumen internas (una propuesta pública, verificado en B1).
 
-### Cuánta evidencia tiene cada candidato (para priorizarlos)
+#### Cuánta evidencia tenía cada candidato
 
 El orden de arriba es el del detector (menor p). Para un arqueólogo, el orden útil es el de **cuántas pruebas
 independientes resiste** cada candidato. Ninguna de estas pruebas cambia la lista: todas se escribieron antes de
@@ -92,7 +153,7 @@ correrlas y son descriptivas.
 - **QU0155 y QU0411** solo tienen el p: su parecido es numérico y desaparece al exigir la magnitud del modelo.
 - **QU0244** es el único candidato cercano en un sitio donde Rojas espera este tipo de plan (Leymebamba).
 
-### ¿Depende de ignorar la escala? (X25)
+### ¿Depende de ignorar la escala? (X25, lectura anterior)
 
 Otro equipo (una propuesta pública) reporta que la coincidencia con Huánuco "solo existe sin magnitud". Lo probamos exigiendo que
 el total de las seis sumas esté entre 388 y 38 800 (un orden de magnitud alrededor de los 3 880 del modelo), con la
@@ -110,7 +171,7 @@ servicios son estándar, "el orden mayor es más determinante" (el nulo de grupo
 se esperarían en **Leymebamba y Arica**, no en la costa. Ahí, el mejor candidato es **QU0244** (p = 0.067, totales
 500 / 500), al borde. Detalle en `ETNOHISTORIA.md`.
 
-### Los ataques de una propuesta pública (X26)
+### Los ataques de una propuesta pública (X26, lectura anterior)
 
 El equipo una propuesta pública sometió a sus candidatos a 8 ataques. Cinco ya estaban en nuestro método (mezcla por grupos,
 BH, p específico con 179 permutaciones, pesos, y el color, que no puntuamos). Corrimos los dos que faltaban:
@@ -129,33 +190,25 @@ Leer al revés pide que el parecido aparezca también en el sentido contrario; s
 QU0271, QU0485 y QU0501. Sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) no se distinguen del azar en nuestro
 detector (p de 0.18 a 1.0).
 
-### ¿Y si las cuerdas sin nudos valen 0? (X29)
-
-Rojas respondió que una cuerda sin nudos vale 0; el LEEME de Open Quipu y las bases piden no tratar un valor ausente
-como cero. Repetimos el detector integrado con las 12 628 cuerdas sin nudos como 0:
-
-- **A nivel corpus no cambia la conclusión:** 12 de 281 fichas con p ≤ 0.05, frente a 14.1 esperadas.
-- **Siguen con p ≤ 0.05:** QU0485 (0.008), QU0155 (0.012) y QU0411 (0.047). **Bajan:** QU0501 (0.105) y QU0271 (0.25).
-- El top 5 con esta lectura sería QU0049, QU0485, QU0491, QU0155 y QU0118.
-
-La lista depende de cómo se lean las cuerdas sin nudos; la respuesta a la pregunta 3 no.
-
 ## Pregunta 1: quipus compatibles
 
-113 de las 398 fichas evaluables tienen al menos un candidato completo con mitades no copiadas
-(`exploratorio/x23_resultados/corpus.csv`, ordenadas por p). Cinco tienen p ≤ 0.05: los del top 5.
+Con la lectura oficial, **281 de las 398 fichas evaluables** tienen al menos un candidato completo con mitades no
+copiadas (`exploratorio/x29_resultados/corpus.csv`, ordenadas por p; con 10 000 permutaciones,
+`exploratorio/x31_resultados/orden.csv`). Trece tienen p ≤ 0.05. Con la lectura anterior eran 113
+(`exploratorio/x23_resultados/corpus.csv`).
 
 ## Pregunta 3: ¿regularidad o coincidencia?
 
 | Método | Quipus con p ≤ 0.05 | Esperados por azar | p |
 |---|---|---|---|
-| Detector integrado | 5 de 113 | 5.7 | 0.67 |
+| **Detector integrado, sin nudos = 0 (oficial)** | **13 de 281** | **14.1** | **0.65** |
+| Detector integrado, lectura anterior | 5 de 113 | 5.7 | 0.67 |
 | Seis categorías (v3-forma) | 6 de 112 | 5.6 | 0.49 |
 | Embudo, nulo de grupos (E5) | | | p global 0.19 |
 | Alineamiento de secuencias, nulo de grupos (E6b) | 15 | 19.9 | 0.90 |
 
-- **Ningún método encuentra más quipus tipo Huánuco que los que da el azar.** Los cinco candidatos son, en número,
-  los que se esperan como falsos positivos.
+- **Ningún método encuentra más quipus tipo Huánuco que los que da el azar.** Los candidatos son, en número,
+  los que se esperan como falsos positivos, con las dos lecturas de las cuerdas sin nudos.
 - **El negativo es informativo, con un límite medido.** El detector encuentra casi todos los quipus tipo Huánuco
   que plantamos, así que, si el género fuera común en el corpus **y estuviera registrado con una agrupación como la
   del modelo**, lo habríamos visto. Si el catalogador agrupó las cuerdas de otra forma, la recuperación de los
@@ -178,6 +231,9 @@ La lista depende de cómo se lean las cuerdas sin nudos; la respuesta a la pregu
 | 12:42-13:25 | Pruebas tomadas de otros (X16-X18), mejoras (X19, X20), color relativo (X22) | 11ee000 … 37c7274 |
 | 13:32 | Pre-registro del detector integrado (X23) y su regla de adopción | 09a706d |
 | 13:42 | X23 cumple la regla y pasa a ser la respuesta | a950f98 |
+| 18:35 | Sensibilidad "sin nudos = 0" (X29, antes X27) | 0cfecdc, 305d751 |
+| 19:00-19:45 | El equipo adopta "sin nudos = 0" (Ronda 13); se juntan las ramas; validación y evidencia (X30) | 19edeb7, c6b73b4, 3c977cd |
+| 20:30 | Orden con 10 000 permutaciones (X31): los mismos cinco | ver `git log` |
 
-Cada cambio de lista está declarado: primero el embudo, después la v3, ahora el integrado, siempre con una regla
+Cada cambio de lista está declarado: primero el embudo, después la v3, luego el integrado y, al final, la lectura "sin nudos = 0", siempre con una regla
 escrita antes de mirar el resultado.

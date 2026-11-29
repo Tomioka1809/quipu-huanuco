@@ -60,7 +60,19 @@ def grupos_desde_ids(group_ids: list) -> list[int]:
     return tamaños
 
 
+SIN_NUDOS_CERO = False
+"""Lectura oficial desde la Ronda 13 (X29-X31): una cuerda `no_knots` vale 0. Por defecto sigue apagada para que los
+experimentos anteriores (E1-X28) se reproduzcan tal cual; la activan `usar_sin_nudos_cero()`, la demo y las láminas."""
+
+
+def usar_sin_nudos_cero(activar: bool = True) -> None:
+    global SIN_NUDOS_CERO
+    SIN_NUDOS_CERO = activar
+
+
 def _ficha_desde_filas(ficha_id: str, filas: list[tuple], group_sizes: list[int] | None = None) -> Ficha:
+    if SIN_NUDOS_CERO:
+        filas = [(0 if s == "no_knots" else v, "available" if s == "no_knots" else s, c, g) for v, s, c, g in filas]
     values = np.array(
         [float(v) if (v is not None and s == "available") else np.nan for v, s, _, _ in filas]
     )

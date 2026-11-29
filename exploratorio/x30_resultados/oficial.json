@@ -1,0 +1,394 @@
+[
+  {
+    "ficha": "QU0049#1",
+    "puesto": 1,
+    "procedencia": "",
+    "q_bh": 0.7150396773038283,
+    "lente": "v3-forma",
+    "forma_v3": 0.8866,
+    "sumas_v3": [
+      3,
+      5,
+      4,
+      2,
+      2,
+      2
+    ],
+    "especificidad": "44 de 180",
+    "color_relativo_p": 0.2669,
+    "auditoria": {
+      "rotas": 6,
+      "cuerdas": 10,
+      "nota": "1. By spacing, there is one pendant and then 10 groups of 3 or 4 cords each.  Each group can be viewed as having 4 positions.  All groups have the same basic color pattern: B, LA or LC, B, LB or LC.  Groups where one of there in non-existant have only 3 pendants.\n2. The first pendant position in eac"
+    },
+    "grupos_candidato": [
+      4,
+      4,
+      4,
+      3,
+      3,
+      3
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.006993006993006993,
+    "p_integrado": 0.0092,
+    "veces_top5_de_10": 10,
+    "rango_modelo_real": 44,
+    "magnitud_p": 1.0,
+    "formato_tabla": false,
+    "p_corridas": 0.14570858283433133,
+    "p_al_reves": 0.033932135728542916
+  },
+  {
+    "ficha": "QU0118#1",
+    "puesto": 2,
+    "procedencia": "Marquez",
+    "q_bh": 0.7150396773038283,
+    "lente": "v3-forma",
+    "forma_v3": 0.8082,
+    "sumas_v3": [
+      246,
+      425,
+      338,
+      243,
+      50,
+      80
+    ],
+    "especificidad": "7 de 180",
+    "color_relativo_p": 0.5307,
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 18,
+      "nota": "This is one of several quipus with the provenance Marquez.  See AS106 for a full listing."
+    },
+    "grupos_candidato": [
+      7,
+      9,
+      1,
+      1
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.012987012987012988,
+    "p_integrado": 0.0132,
+    "veces_top5_de_10": 10,
+    "rango_modelo_real": 7,
+    "magnitud_p": 0.015984015984015984,
+    "formato_tabla": false,
+    "p_corridas": 0.09780439121756487,
+    "p_al_reves": 0.16367265469061876
+  },
+  {
+    "ficha": "QU0491#1",
+    "puesto": 3,
+    "procedencia": "Incahuasi",
+    "q_bh": 0.7150396773038283,
+    "lente": "N2@0.10",
+    "forma_v3": 0.7997,
+    "sumas_v3": [
+      2340,
+      780,
+      2360,
+      500,
+      1737,
+      964
+    ],
+    "especificidad": "19 de 180",
+    "color_relativo_p": 0.5357,
+    "mitades": "20-24 | 25-30",
+    "sumas_embudo": "3140 / 2880",
+    "auditoria": {
+      "rotas": 13,
+      "cuerdas": 13,
+      "nota": "Sector A, subsector 1, CA -, UA 4, Unidad 20N, UE 11\nNickname: Quipu del Mani\n"
+    },
+    "grupos_candidato": [
+      5,
+      6,
+      6
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.01098901098901099,
+    "p_integrado": 0.0142,
+    "veces_top5_de_10": 8,
+    "rango_modelo_real": 19,
+    "magnitud_p": 0.1258741258741259,
+    "formato_tabla": false,
+    "p_corridas": 0.0998003992015968,
+    "p_al_reves": 0.34930139720558884
+  },
+  {
+    "ficha": "QU0155#1",
+    "puesto": 4,
+    "procedencia": "Ica",
+    "q_bh": 0.7150396773038283,
+    "lente": "v3-forma",
+    "forma_v3": 0.7995,
+    "sumas_v3": [
+      6426,
+      13367,
+      13250,
+      27812,
+      9528,
+      9094
+    ],
+    "especificidad": "101 de 180",
+    "color_relativo_p": 0.6817,
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 10,
+      "nota": "See AS100 for full listing of Ica khipus."
+    },
+    "grupos_candidato": [
+      4,
+      4,
+      5,
+      4
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.011988011988011988,
+    "p_integrado": 0.0145,
+    "veces_top5_de_10": 10,
+    "rango_modelo_real": 101,
+    "magnitud_p": 1.0,
+    "formato_tabla": false,
+    "p_corridas": 0.47105788423153694,
+    "p_al_reves": 0.1497005988023952
+  },
+  {
+    "ficha": "QU0485#1",
+    "puesto": 5,
+    "procedencia": "Incahuasi",
+    "q_bh": 0.7150396773038283,
+    "lente": "N2@0.10",
+    "forma_v3": 0.8904,
+    "sumas_v3": [
+      93,
+      56,
+      102,
+      109,
+      63,
+      90
+    ],
+    "especificidad": "86 de 180",
+    "color_relativo_p": 0.6692,
+    "mitades": "156-159 | 160-163",
+    "sumas_embudo": "195 / 195",
+    "auditoria": {
+      "rotas": 5,
+      "cuerdas": 10,
+      "nota": "UR264 + UR265: One long incomplete khipu tied to a short complete khipu by a single cord. They were collected and classified together as 127-03-2014\nThe cord that links both khipus UR264 and UR265, is a pendant cord between both khipus. \nAs explained at the bginning, there are various fragments from"
+    },
+    "grupos_candidato": [
+      4,
+      4,
+      3,
+      6
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.007992007992007992,
+    "p_integrado": 0.0151,
+    "veces_top5_de_10": 10,
+    "rango_modelo_real": 86,
+    "magnitud_p": 0.15484515484515485,
+    "formato_tabla": false,
+    "p_corridas": 0.00998003992015968,
+    "p_al_reves": 0.1996007984031936
+  },
+  {
+    "ficha": "QU0432#1",
+    "puesto": 6,
+    "procedencia": "Pisco",
+    "q_bh": 0.7150396773038283,
+    "lente": "v3-forma",
+    "forma_v3": 0.9736,
+    "sumas_v3": [
+      7,
+      6,
+      6,
+      5,
+      4,
+      4
+    ],
+    "especificidad": "1 de 180",
+    "color_relativo_p": 0.5977,
+    "auditoria": {
+      "rotas": 3,
+      "cuerdas": 21,
+      "nota": ""
+    },
+    "grupos_candidato": [
+      9,
+      10,
+      9,
+      5
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.03696303696303696,
+    "p_integrado": 0.0313,
+    "veces_top5_de_10": 1,
+    "rango_modelo_real": 1,
+    "magnitud_p": 1.0,
+    "formato_tabla": false,
+    "p_corridas": 0.001996007984031936,
+    "p_al_reves": 0.6327345309381237
+  },
+  {
+    "ficha": "QU0435#1",
+    "puesto": 10,
+    "procedencia": "Pachacamac",
+    "q_bh": 0.7150396773038283,
+    "lente": "N2@0.10",
+    "forma_v3": 0.8786,
+    "sumas_v3": [
+      204,
+      163,
+      237,
+      118,
+      22,
+      148
+    ],
+    "especificidad": "9 de 180",
+    "color_relativo_p": 0.5357,
+    "mitades": "69-82 | 83-96",
+    "sumas_embudo": "378 / 366",
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 30,
+      "nota": ""
+    },
+    "grupos_candidato": [
+      14,
+      14,
+      1,
+      14,
+      14
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.025974025974025976,
+    "p_integrado": 0.0419,
+    "veces_top5_de_10": 0,
+    "rango_modelo_real": 9,
+    "magnitud_p": 0.7542457542457542,
+    "formato_tabla": false,
+    "p_corridas": 0.3333333333333333,
+    "p_al_reves": 0.6946107784431138
+  },
+  {
+    "ficha": "QU0411#1",
+    "puesto": 11,
+    "procedencia": "",
+    "q_bh": 0.7150396773038283,
+    "lente": "N2@0.20",
+    "forma_v3": 0.8026,
+    "sumas_v3": [
+      21914,
+      6777,
+      29188,
+      10504,
+      23284,
+      24072
+    ],
+    "especificidad": "103 de 180",
+    "color_relativo_p": 0.2484,
+    "mitades": "32-35 | 36-42",
+    "sumas_embudo": "59541 / 59022",
+    "auditoria": {
+      "rotas": 0,
+      "cuerdas": 13,
+      "nota": "Needlework bundle at beginning of main cord"
+    },
+    "grupos_candidato": [
+      4,
+      7,
+      6
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.04695304695304695,
+    "p_integrado": 0.045,
+    "veces_top5_de_10": 0,
+    "rango_modelo_real": 103,
+    "magnitud_p": 1.0,
+    "formato_tabla": false,
+    "p_corridas": 0.007984031936127744,
+    "p_al_reves": 0.5828343313373253
+  },
+  {
+    "ficha": "QU0271#1",
+    "puesto": null,
+    "procedencia": "",
+    "q_bh": 0.7170848953027171,
+    "lente": "N2@0.20",
+    "forma_v3": 0.8835,
+    "sumas_v3": [
+      459,
+      312,
+      247,
+      197,
+      331,
+      256
+    ],
+    "especificidad": "77 de 180",
+    "color_relativo_p": 0.995,
+    "mitades": "103-107 | 108-114",
+    "sumas_embudo": "911 / 784",
+    "auditoria": {
+      "rotas": 1,
+      "cuerdas": 14,
+      "nota": "1.) Pendant cord thickness ranges from 0.10 to 0.18."
+    },
+    "grupos_candidato": [
+      5,
+      7,
+      5,
+      3
+    ],
+    "veces_que_aparece": 1,
+    "p_1000": 0.24675324675324675,
+    "p_integrado": 0.24675324675324675,
+    "veces_top5_de_10": null,
+    "rango_modelo_real": 77,
+    "magnitud_p": 0.11488511488511488,
+    "formato_tabla": false,
+    "p_corridas": 0.6347305389221557,
+    "p_al_reves": 0.041916167664670656
+  },
+  {
+    "ficha": "QU0501#1",
+    "puesto": null,
+    "procedencia": "Incahuasi",
+    "q_bh": 0.7150396773038283,
+    "lente": "N2@0.10",
+    "forma_v3": 0.9256,
+    "sumas_v3": [
+      101,
+      98,
+      116,
+      73,
+      63,
+      26
+    ],
+    "especificidad": "16 de 180",
+    "color_relativo_p": 0.2589,
+    "mitades": "16-23 | 24-34",
+    "sumas_embudo": "219 / 219",
+    "auditoria": {
+      "rotas": 8,
+      "cuerdas": 21,
+      "nota": "Sector A, Subsector 1, U.A. 4, Unidad 20N, UE 17"
+    },
+    "grupos_candidato": [
+      8,
+      11,
+      10
+    ],
+    "veces_que_aparece": 3,
+    "p_1000": 0.1048951048951049,
+    "p_integrado": 0.1048951048951049,
+    "veces_top5_de_10": null,
+    "rango_modelo_real": 16,
+    "magnitud_p": 0.03596403596403597,
+    "formato_tabla": false,
+    "p_corridas": 0.017964071856287425,
+    "p_al_reves": 0.08582834331337326
+  }
+]

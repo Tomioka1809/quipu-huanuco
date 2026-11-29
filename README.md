@@ -6,24 +6,27 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia)
 
 ## Respuesta
 
-| # | Quipu | Procedencia | Lente que lo elige | p | Lectura |
-|---|---|---|---|---|---|
-| 1 | QU0271 | Museo Larco (sin procedencia) | Seis categorías | 0.010 | Reparto parecido, poco específico |
-| 2 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.011 | Forma de mitades iguales; mitad de esas cuerdas rotas |
-| 3 | QU0155 | Ica | Seis categorías | 0.012 | Reparto parecido, poco específico |
-| 4 | **QU0501** | **Inkawasi** | **Las dos** | 0.025 | **El más sólido**: específico de Huánuco y elegido también por otro equipo |
-| 5 | QU0411 | Musée du quai Branly (sin procedencia) | Seis categorías | 0.030 | Reparto parecido, poco específico |
+Con la lectura oficial **"sin nudos = 0"** (una cuerda sin nudos vale 0, como confirmó el especialista):
 
-6.º QU0054 (p = 0.052), con el parecido más específico de todos. Detalle, evidencia y límites en
+| # | Quipu | Museo · procedencia | Lente | p | Lectura |
+|---|---|---|---|---|---|
+| 1 | QU0049 | Museo Nacional, Lima (sin procedencia) | Seis categorías | 0.009 | Reparto parecido con números muy chicos (de 2 a 5) |
+| 2 | **QU0118** | **Ethnologisches Museum, Berlín ("Marquez")** | **Seis categorías** | 0.013 | **El más sólido:** específico, del orden de magnitud del modelo y casi sin cuerdas rotas |
+| 3 | QU0491 | Inkawasi | Embudo (mitades 3140 / 2880) | 0.014 | Todas las cuerdas del candidato están rotas |
+| 4 | QU0155 | Ethnologisches Museum, Berlín (Ica) | Seis categorías | 0.015 | En el top 5 con las dos lecturas; poco específico |
+| 5 | QU0485 | Inkawasi | Embudo (mitades 195 / 195) | 0.015 | En el top 5 con las dos lecturas; la mitad de esas cuerdas rotas |
+
+6.º QU0432 (Pisco, p = 0.031), con el parecido más específico de todos. Los p son de 10 000 permutaciones. Detalle,
+evidencia, límites y la lista anterior (sin nudos = faltante: QU0271, QU0485, QU0155, QU0501, QU0411) en
 **[`RESPUESTA.md`](RESPUESTA.md)**.
 
 - **Cómo:** un detector integrado que mira con dos lentes (el reparto de las seis categorías tributarias y la forma de
   dos mitades con sumas parecidas), con un solo nulo de permutaciones de grupos. Pre-registrado y adoptado por su
-  regla (commits 09a706d y a950f98).
-- **Validación:** con quipus tipo Huánuco plantados en 60 quipus reales, los detecta en el 93-100 % de los casos
-  (perfil de Rojas, lectura de Murra y reparto alterado), con 1.7 % de falsas alarmas.
-- **Pregunta 3:** ningún método encuentra más quipus tipo Huánuco que los que da el azar (5 con p ≤ 0.05 frente a
-  5.7 esperados). Con la potencia medida, el negativo es informativo para quipus registrados con una agrupación como
+  regla (commits 09a706d y a950f98); la lectura "sin nudos = 0" se adoptó en la Ronda 13 (`exploratorio/README.md`).
+- **Validación:** con quipus tipo Huánuco plantados en 60 quipus reales, los detecta en el 78-100 % de los casos
+  (perfil de Rojas, lectura de Murra y reparto alterado), con 3.3 % de falsas alarmas.
+- **Pregunta 3:** ningún método encuentra más quipus tipo Huánuco que los que da el azar (13 con p ≤ 0.05 frente a
+  14.1 esperados). Con la potencia medida, el negativo es informativo para quipus registrados con una agrupación como
   la del modelo.
 
 ## Entregables
@@ -44,10 +47,12 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia)
      (en Windows, con `git -c core.autocrlf=false`, o los checksums de los CSV fallan);
    - `datos/huanuco_QU1001/`: archivos de https://hackatonquipu.com/recursos/huanuco/
 2. Dependencias: `uv sync`, o `pip install numpy scipy matplotlib pytest` y `PYTHONPATH=src`.
-3. Controles: `pytest` (33 pruebas).
+3. Controles: `pytest` (34 pruebas).
 4. Firmas: `python scripts/correr_corpus.py` (v1), `python scripts/correr_corpus_v2.py` (v2),
    `python scripts/correr_v3.py` (v3).
-5. Detector integrado: `python exploratorio/x23_integrado.py validar` y `python exploratorio/x23_integrado.py corpus`.
+5. Detector integrado: `python exploratorio/x23_integrado.py validar` y `python exploratorio/x23_integrado.py corpus`
+   (lectura anterior). Lectura oficial: `python exploratorio/x29_sin_nudos_cero.py`,
+   `python exploratorio/x31_precision_ceros.py` y `python exploratorio/x30_oficial_ceros.py validar|evidencia|magnitud|ataques|oficial`.
 6. Demo y láminas: `python scripts/demo_v3.py` y `python scripts/slides.py --pdf`.
 7. Verificación: `python scripts/verificar.py --rapido` recalcula los números clave y los compara con los guardados.
 
@@ -57,7 +62,7 @@ Secundarias: nivel 1 (quipus compatibles) y nivel 3 (regularidad o coincidencia)
 |---|---|
 | `firma.md`, `firma_v2.md`, `firma_v3.md` | Definiciones pre-registradas de cada firma |
 | `src/quipu_huanuco/` | Carga de fichas, detectores (v1, v2, v3) y nulos de permutación |
-| `exploratorio/` | Experimentos rotulados (E1-E6, X1-X24, A1-A5, B1-B2), cada uno con su pre-registro en `exploratorio/README.md` |
+| `exploratorio/` | Experimentos rotulados (E1-E6, X1-X31, A1-A5, B1-B2), cada uno con su pre-registro en `exploratorio/README.md` |
 | `resultados/`, `resultados_v2/`, `resultados_v3/` | Resultados de cada firma; `resultados_v3/fichas/` tiene los dibujos de los candidatos |
 | `scripts/` | Corridas, demo, láminas, fichas y verificación |
 | `tests/` | Controles positivos y negativos |
@@ -82,7 +87,7 @@ Requerida por las bases (§9).
 | `firma.md`, `firma_v2.md`, `firma_v3.md` | Redacción de las definiciones y pre-registros | Criterios, tolerancias y regla de selección |
 | `src/quipu_huanuco/` (`cargar`, `firma`, `firma_v2`, `firma_v3`, `nulo`) | Código del detector y de los nulos | Revisión y controles con QU1001 |
 | `tests/` | Controles positivos y negativos | Qué debe pasar antes de congelar |
-| `exploratorio/` (E1-E6, X1-X24, A1-A5, B1-B2) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
+| `exploratorio/` (E1-E6, X1-X31, A1-A5, B1-B2) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
 | `scripts/` (corridas, demo, láminas, fichas, verificación) | Código | Ejecución y verificación (`verificar.py`) |
 | `ETNOHISTORIA.md` | Búsqueda y redacción con fuentes verificadas | Las ideas de las charlas (quipus por evento, color relativo) |
 | Comparación con otros | Lectura de sus README públicos y adaptación de sus ideas, con cita | Qué ideas adoptar |

@@ -194,6 +194,37 @@
     "veces_que_aparece": 1
   },
   {
+    "ficha": "QU0432#1",
+    "puesto": 8,
+    "procedencia": "Pisco",
+    "p": 0.03696303696303696,
+    "q_bh": 0.7150396773038283,
+    "lente": "v3-forma",
+    "forma_v3": 0.9736,
+    "sumas_v3": [
+      7,
+      6,
+      6,
+      5,
+      4,
+      4
+    ],
+    "especificidad": "1 de 180",
+    "color_relativo_p": 0.5977,
+    "auditoria": {
+      "rotas": 3,
+      "cuerdas": 21,
+      "nota": ""
+    },
+    "grupos_candidato": [
+      9,
+      10,
+      9,
+      5
+    ],
+    "veces_que_aparece": 1
+  },
+  {
     "ficha": "QU0271#1",
     "puesto": 93,
     "procedencia": "",

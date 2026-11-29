@@ -502,3 +502,16 @@ permutaciones** (desempate por la forma).
 
 **Agregados a X30 después del pre-registro** (descriptivos, no cambian la lista): magnitud (X25), regla "una sola
 vez" (X28) y ataques de una propuesta pública (X26), todos con la lectura de ceros.
+
+### Resultados de X30 y X31 (28-nov ~20:30)
+
+- **Validación con ceros (X30):** Rojas 100 / 100 / 97 / 93 %, Murra 98 / 93 / 92 / 78 %, reparto alterado
+  93 / 93 / 85 %; falsas alarmas 3.3 % (2 de 60). El campo `adoptado: false` de `validacion.json` compara contra
+  las lentes medidas con la lectura anterior y no aplica aquí: la lectura la decidió el equipo, no esta regla.
+- **Orden con 10 000 permutaciones (X31):** QU0049 0.009, QU0118 0.013, QU0491 0.014, QU0155 0.015 y QU0485 0.015.
+  Son los mismos cinco que con 1000 (`cambia: false`); cuatro entran al top 5 en 10 de 10 semillas y QU0491 en 8.
+  6.º QU0432 (0.031). 13 fichas con p ≤ 0.05 (14.1 esperadas sobre 281).
+- **Evidencia (X30):** QU0118 resiste 3 de 4 pruebas (específico 7.º de 180, magnitud 0.016, una sola vez; no las
+  corridas). QU0491 tiene las 13 cuerdas del candidato rotas y QU0049 números de 2 a 5.
+- Archivos: `x30_resultados/` (`validacion.json`, `evidencia.json`, `magnitud.json`, `ataques.json`, `oficial.json`),
+  `x31_resultados/`, `x31_log.txt`.

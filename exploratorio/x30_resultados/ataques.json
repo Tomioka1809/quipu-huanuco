@@ -77,6 +77,19 @@
     "pasa_al_reves": false,
     "pasa_corridas": false
   },
+  "QU0432#1": {
+    "grupos_del_bloque": [
+      6,
+      7
+    ],
+    "repeticiones": [],
+    "formato_tabla": false,
+    "p_integrado": 0.02594810379241517,
+    "p_al_reves": 0.6327345309381237,
+    "p_corridas": 0.001996007984031936,
+    "pasa_al_reves": false,
+    "pasa_corridas": true
+  },
   "QU0271#1": {
     "grupos_del_bloque": [
       17,

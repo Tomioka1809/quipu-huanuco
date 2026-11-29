@@ -5,6 +5,7 @@ Uso:
   python exploratorio/x30_oficial_ceros.py evidencia
   python exploratorio/x30_oficial_ceros.py magnitud
   python exploratorio/x30_oficial_ceros.py ataques
+  python exploratorio/x30_oficial_ceros.py oficial     # después de X31
 """
 import argparse
 import csv
@@ -99,7 +100,9 @@ def evidencia():
     q = np.minimum.accumulate((p[o] * len(p) / np.arange(1, len(p) + 1))[::-1])[::-1]
     qbh = {con[j]["ficha"]: float(min(q[i], 1)) for i, j in enumerate(o)}
     puesto = {x["ficha"]: i + 1 for i, x in enumerate(filas)}
-    fichas = [x["ficha"] for x in filas[:6]] + [f for f in ANTERIOR if f not in [x["ficha"] for x in filas[:6]]]
+    r31 = EX / "x31_resultados" / "resumen.json"     # si ya corrió X31, también su top 6
+    top31 = [x["ficha"] for x in json.loads(r31.read_text(encoding="utf-8"))["fichas"][:6]] if r31.exists() else []
+    fichas = list(dict.fromkeys([x["ficha"] for x in filas[:6]] + top31 + ANTERIOR))
 
     r = cg.modelo_rojas()
     _, dr = puntaje(r.values, r.group_sizes, W=[1.0], detalle=True)
@@ -176,9 +179,38 @@ def ataques():
     (SAL / "ataques.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def oficial():
+    """Junta X29 (corpus), X30 (evidencia, magnitud, ataques) y X31 (orden con 10 000 permutaciones): lista oficial."""
+    x31 = json.loads((EX / "x31_resultados" / "resumen.json").read_text(encoding="utf-8"))
+    p10 = {x["ficha"]: x for x in x31["fichas"]}
+    ev = {x["ficha"]: x for x in json.loads((SAL / "evidencia.json").read_text(encoding="utf-8"))}
+    mag = json.loads((SAL / "magnitud.json").read_text(encoding="utf-8"))
+    ata = json.loads((SAL / "ataques.json").read_text(encoding="utf-8"))
+    orden = [x["ficha"] for x in x31["fichas"]]
+    out = []
+    for fid in list(dict.fromkeys(orden[:6] + list(ev))):
+        x = dict(ev.get(fid, {"ficha": fid}))
+        x["puesto"] = orden.index(fid) + 1 if fid in orden else None
+        x["p_1000"] = x.pop("p", None)
+        x["p_integrado"] = p10[fid]["p_10000"] if fid in p10 else x["p_1000"]
+        x["veces_top5_de_10"] = p10.get(fid, {}).get("veces_top5_de_10")
+        if x.get("especificidad"):
+            x["rango_modelo_real"] = int(x["especificidad"].split()[0])
+        if fid in mag:
+            x["magnitud_p"] = mag[fid]["p"]
+        if fid in ata:
+            a = ata[fid]
+            x.update(formato_tabla=a["formato_tabla"], p_corridas=a["p_corridas"], p_al_reves=a["p_al_reves"])
+        out.append(x)
+    out.sort(key=lambda x: x["puesto"] or 999)
+    (SAL / "oficial.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    for x in out:
+        print(x["puesto"], x["ficha"], x["p_integrado"], x.get("rango_modelo_real"), x.get("magnitud_p"), x.get("p_corridas"))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("que", choices=["validar", "evidencia", "magnitud", "ataques"])
+    ap.add_argument("que", choices=["validar", "evidencia", "magnitud", "ataques", "oficial"])
     ap.add_argument("--procesos", type=int, default=8)
     a = ap.parse_args()
     SAL.mkdir(exist_ok=True)
@@ -189,8 +221,10 @@ def main():
         evidencia()
     elif a.que == "magnitud":
         magnitud()
-    else:
+    elif a.que == "ataques":
         ataques()
+    else:
+        oficial()
 
 
 if __name__ == "__main__":

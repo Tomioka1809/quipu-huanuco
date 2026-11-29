@@ -165,18 +165,22 @@ con ±1.
 
 ## 5. Cómo leemos a los cinco candidatos
 
-Los cinco son los que el detector integrado distingue del azar (`RESPUESTA.md`). Su lectura etnohistórica:
+Los cinco son los que el detector integrado distingue del azar con la lectura oficial "sin nudos = 0"
+(`RESPUESTA.md`). Su lectura etnohistórica:
 
 | Ficha | Contexto | Lectura etnohistórica |
 |---|---|---|
-| **QU0501** | Inkawasi (Cañete), centro administrativo inca | El candidato más sólido: lo eligen las dos lentes y otro equipo (una propuesta pública), y su reparto calza con el orden real de Huánuco mejor que con cualquier reordenamiento. Un centro administrativo es el tipo de lugar donde se esperaría un registro de tributo. Tiene cuerdas rotas: sus sumas son mínimos |
+| **QU0118** | Ethnologisches Museum, Berlín; procedencia "Marquez" en el catálogo | El candidato más sólido: su reparto calza con el orden real de Huánuco mejor que con 173 de 179 reordenamientos, con números del orden del modelo (total 1382) y casi sin cuerdas rotas. Sin contexto de hallazgo: la primera tarea es averiguar qué lugar es "Marquez" |
 | QU0485 | Inkawasi (Cañete) | Dos mitades que suman igual (195 y 195) con totales de 10, un número fijo típico de los quipus de almacén de Inkawasi (Urton y Chu). Puede ser una cuenta de almacén más que un reparto de tributo; además, la mitad de esas cuerdas están rotas y el registro une dos quipus atados |
-| QU0271 | Museo Larco, Lima; sin procedencia | Reparto parecido, pero calza igual con otros órdenes de las mismas sumas: compatible, no específico |
-| QU0155 | Ethnologisches Museum, Berlín; Ica | Ídem; valores en miles |
-| QU0411 | Musée du quai Branly, París; sin procedencia | Ídem; valores en decenas de miles |
+| QU0491 | Inkawasi (Cañete), "Quipu del Maní" | Mitades de 3140 y 2880 en un centro administrativo inca, pero todas las cuerdas del candidato están rotas: sus sumas son mínimos y la igualdad podría ser un accidente de conservación |
+| QU0049 | Museo Nacional, Lima; sin procedencia | Reparto parecido con números muy chicos (de 2 a 5): compatible con un registro de pocas unidades, difícil de distinguir de una cuenta cualquiera |
+| QU0155 | Ethnologisches Museum, Berlín; Ica | Reparto parecido con valores en miles, pero calza igual con otros órdenes de las mismas sumas: compatible, no específico |
 
-**Menciones.** QU0054 (Museo Nacional, Lima) y QU0100 (colección Gaffron) quedan 6.º y 7.º, con el parecido más
-específico de todos. **QU0244 (Leymebamba)** no calza con el reparto (puesto 143 de 180), pero tiene totales 500 / 500
+**Con la lectura anterior** (sin nudos = faltante) la lista era QU0271, QU0485, QU0155, QU0501 y QU0411. QU0501
+(Inkawasi) era el más sólido; con los ceros baja a p = 0.105, aunque sigue resistiendo la magnitud y las corridas.
+
+**Menciones.** QU0432 (Pisco) queda 6.º con el parecido más específico de todos (1.º de 180), pero con números de
+4 a 7. **QU0244 (Leymebamba)** no calza con el reparto (puesto 143 de 180), pero tiene totales 500 / 500
 y **cuerdas resumen que suman grupos anteriores** (G6 = 2018 = cuerda 57), como notaron una propuesta pública y confirmamos en
 nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó como censo de tributarios (Urton 2001).
 
@@ -192,7 +196,7 @@ nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó co
 - **Más modelos documentales.** *Textos andinos* (Pärssinen y Kiviharju 2004, 2010) publica unas treinta
   transcripciones coloniales de quipus solo en su primer tomo. Nuestro método acepta cualquier modelo: cada transcripción con estructura
   numérica clara podría ser una firma nueva, probada con el mismo nulo y los mismos plantados.
-- **Contexto de los candidatos.** Revisar el archivo de Inkawasi para QU0501 y la procedencia de QU0054 y QU0100.
+- **Contexto de los candidatos.** Averiguar qué lugar es la procedencia "Marquez" de QU0118 en el museo de Berlín y revisar el archivo de Inkawasi para QU0485, QU0491 y QU0501.
 
 ## Fuentes
 
