@@ -798,3 +798,18 @@ de sus seis sumas contra el perfil de las seis categorías locales: 360 / 440 / 
 - de qué variante sale cada candidato;
 - ficha de evidencia: procedencia, tamaño, específico (X16), magnitud (X25), corridas (X26), cuerdas rotas, una sola
   vez, gemelo (X34) y color relativo como refuerzo (X22).
+
+**X37 · Enmienda v4.1** (28-nov ~21:20; declarada **antes** de correr la validación y el corpus, sin haber visto ningún
+candidato)
+- *Qué falló:* el primer control. La variante completa con la lectura de Murra dio 0.90 (criterio ≥ 0.95); Rojas dio
+  0.99 y la variante local 1.00 con las dos lecturas.
+- *Causa (diseño, no datos):* en la lectura de Murra, la sección estatal trae dos cuerdas añadidas entre los pares
+  (400, 400, 150, 150, **10**, 200, 200, **20**), y C1 exigía parejas estrictamente seguidas. En la mentoría, Rojas dijo
+  que esas cuerdas de 10 y 20 son "redundantes", añadidas al sistema básico.
+- *Cambio (solo C1):* HA se recorre de izquierda a derecha armando parejas de cuerdas seguidas. Entre dos parejas, o
+  antes de la primera o después de la última, se puede **saltar como máximo una cuerda** ("añadida"), con un tope de
+  saltos de ⌊len(HA) / 4⌋. Las parejas deben cubrir al menos la mitad de las cuerdas de HA. C1 es el máximo, sobre
+  todas las formas válidas de recorrer HA, del promedio de 1 − |a − b| / máx(a, b) de sus parejas (una pareja de dos
+  ceros vale 0).
+- *Lo que no cambia:* pesos, C2-C5, nulos, criterios de validez, regla de adopción y la regla de un solo intento. Si
+  la v4.1 falla cualquier criterio, se aplica la alternativa pre-registrada sin más cambios.
