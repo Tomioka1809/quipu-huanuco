@@ -1,0 +1,120 @@
+{
+  "por_tramo": {
+    "0-30": {
+      "fichas": 118,
+      "tablas": 26,
+      "en_familia": 0,
+      "prop_tablas": 0.22
+    },
+    "31-60": {
+      "fichas": 103,
+      "tablas": 28,
+      "en_familia": 3,
+      "prop_tablas": 0.272
+    },
+    "61-100": {
+      "fichas": 76,
+      "tablas": 32,
+      "en_familia": 3,
+      "prop_tablas": 0.421
+    },
+    "101-200": {
+      "fichas": 64,
+      "tablas": 40,
+      "en_familia": 9,
+      "prop_tablas": 0.625
+    },
+    "201-más": {
+      "fichas": 37,
+      "tablas": 29,
+      "en_familia": 2,
+      "prop_tablas": 0.784
+    }
+  },
+  "quipu_entero": {
+    "fichas_con_seis_grupos": 5,
+    "p_le_005": 0,
+    "esperado": 0.2,
+    "p_binomial": 1.0,
+    "falsos_media": 0.5,
+    "falsos_max": 2,
+    "puesto_real_de_31": 31,
+    "mejores": [
+      {
+        "ficha": "QU0035#1",
+        "procedencia": "",
+        "cuerdas": 18,
+        "grupos": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "forma": 0.8114,
+        "p_exacto": 0.0556
+      },
+      {
+        "ficha": "QU0228#1",
+        "procedencia": "",
+        "cuerdas": 20,
+        "grupos": [
+          2,
+          6,
+          6,
+          2,
+          2,
+          2
+        ],
+        "forma": 0.8271,
+        "p_exacto": 0.0806
+      },
+      {
+        "ficha": "QU0189#1",
+        "procedencia": "near Lima",
+        "cuerdas": 15,
+        "grupos": [
+          2,
+          5,
+          5,
+          1,
+          1,
+          1
+        ],
+        "forma": 0.7927,
+        "p_exacto": 0.0972
+      },
+      {
+        "ficha": "QU0479#1",
+        "procedencia": "Incahuasi",
+        "cuerdas": 41,
+        "grupos": [
+          2,
+          12,
+          8,
+          6,
+          12,
+          1
+        ],
+        "forma": 0.7898,
+        "p_exacto": 0.2
+      },
+      {
+        "ficha": "QU0269#1",
+        "procedencia": "Pueblo Libre, Lima, Peru",
+        "cuerdas": 43,
+        "grupos": [
+          6,
+          1,
+          10,
+          10,
+          10,
+          6
+        ],
+        "forma": 0.6263,
+        "p_exacto": 0.9333
+      }
+    ]
+  }
+}

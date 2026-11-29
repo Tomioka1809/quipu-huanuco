@@ -620,3 +620,33 @@ Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro
   de Murra (como en X31), y su p **exacto**: la proporción de los 720 órdenes de sus propios grupos con forma ≥ la
   real. Se reporta cuántas tienen p ≤ 0.05 frente a las esperadas, y las mejores. Control: la misma cuenta con 30
   perfiles falsos (las mismas cifras en otro orden).
+
+### Resultado de X32 (28-nov ~21:00)
+
+**(a) Los quipus grandes son casi siempre tablas; los chicos, casi siempre registros sin repetición:**
+
+| Tamaño (cuerdas) | Fichas | Con bloque de grupos repetido ("tabla") | En una familia (X30) | Con la estructura que exige nuestro detector (X23) |
+|---|---|---|---|---|
+| ≤ 30 | 118 | 22 % | 0 | 14 % |
+| 31-60 | 103 | 27 % | 3 | 26 % |
+| 61-100 | 76 | 42 % | 3 | 32 % |
+| 101-200 | 64 | 63 % | 9 | 48 % |
+| > 200 | 37 | **78 %** | 2 | 38 % |
+
+- La proporción de tablas crece con el tamaño, de 22 % a 78 %. Es coherente con Rojas ("cada quipu registraba un
+  evento"): los quipus chicos se parecen más a un registro único; los grandes, a series o compilaciones.
+- **Sesgo de nuestro detector:** exige la arquitectura completa de Huánuco (dos grupos de ≥ 4 cuerdas y dos cuerdas de
+  cierre), y eso **solo es posible en el 14 % de los quipus de ≤ 30 cuerdas**, frente al 48 % de los de 101-200. Sin
+  buscarlo, terminamos evaluando sobre todo quipus grandes, que son mayoritariamente tablas. Eso explica que nuestro
+  mejor candidato (QU0501, 150 cuerdas) sea parte de una serie (X28, X30).
+- En los tramos donde se puede evaluar, ninguno muestra exceso de candidatos (X23 por tramo: 1, 0, 1, 1 y 2 fichas con
+  p ≤ 0.05, frente a 0.9, 1.4, 1.2, 1.6 y 0.7 esperadas).
+
+**(b) El quipu entero como registro de seis categorías:** solo **5 fichas** tienen exactamente seis grupos completos.
+Ninguna tiene p ≤ 0.05 (la mejor es QU0035, 18 cuerdas en seis grupos de 3, con p = 0.056). Con 5 fichas la prueba
+no tiene potencia: **no permite concluir nada**.
+
+**Lectura:** la intuición del equipo es correcta en la parte descriptiva (los chicos son registros únicos más seguido) y
+señala un **límite real del método**: la firma de Huánuco completa casi no cabe en un quipu chico. Para evaluarlos
+haría falta una firma del registro local (seis categorías, sin los dos 500), que es lo que Rojas espera en la costa
+(X31, todavía sin validar).
