@@ -1,87 +1,220 @@
 {
-  "con_candidato": 281,
-  "p_le_005": 12,
-  "esperado": 14.1,
-  "p_binomial": 0.7506906263882818,
-  "top6": [
-    {
-      "ficha": "QU0049#1",
-      "p": 0.006993006993006993,
-      "variante": "v3-forma",
-      "forma": 0.8866,
-      "procedencia": ""
-    },
-    {
-      "ficha": "QU0485#1",
-      "p": 0.007992007992007992,
-      "variante": "N2@0.10",
-      "forma": 0.89044,
-      "procedencia": "Incahuasi"
-    },
-    {
-      "ficha": "QU0491#1",
-      "p": 0.01098901098901099,
-      "variante": "N2@0.10",
-      "forma": 0.79973,
-      "procedencia": "Incahuasi"
-    },
-    {
-      "ficha": "QU0155#1",
-      "p": 0.011988011988011988,
-      "variante": "v3-forma",
-      "forma": 0.79955,
-      "procedencia": "Ica"
-    },
-    {
-      "ficha": "QU0118#1",
-      "p": 0.012987012987012988,
-      "variante": "v3-forma",
-      "forma": 0.80815,
-      "procedencia": "Marquez"
-    },
-    {
-      "ficha": "QU0435#1",
-      "p": 0.025974025974025976,
-      "variante": "N2@0.10",
-      "forma": 0.8786,
-      "procedencia": "Pachacamac"
-    }
+  "top5_x23": [
+    "QU0271#1",
+    "QU0485#1",
+    "QU0155#1",
+    "QU0501#1",
+    "QU0411#1"
   ],
-  "actual": {
-    "QU0271#1": {
+  "top5_10000": [
+    "QU0271#1",
+    "QU0485#1",
+    "QU0155#1",
+    "QU0501#1",
+    "QU0411#1"
+  ],
+  "cambia": false,
+  "p_le_005_10000": 6,
+  "fichas": [
+    {
       "ficha": "QU0271#1",
-      "p": 0.24675324675324675,
-      "variante": "N2@0.20",
+      "procedencia": "",
       "forma": 0.88345,
-      "procedencia": ""
+      "p_x23": 0.01,
+      "p_10000": 0.0122,
+      "ee_mc": 0.0011,
+      "veces_top5_de_10": 10,
+      "p_semillas_media": 0.0144
     },
-    "QU0485#1": {
+    {
       "ficha": "QU0485#1",
-      "p": 0.007992007992007992,
-      "variante": "N2@0.10",
-      "forma": 0.89044,
-      "procedencia": "Incahuasi"
+      "procedencia": "Incahuasi",
+      "forma": 0.77103,
+      "p_x23": 0.011,
+      "p_10000": 0.0131,
+      "ee_mc": 0.0011,
+      "veces_top5_de_10": 10,
+      "p_semillas_media": 0.0135
     },
-    "QU0155#1": {
+    {
       "ficha": "QU0155#1",
-      "p": 0.011988011988011988,
-      "variante": "v3-forma",
+      "procedencia": "Ica",
       "forma": 0.79955,
-      "procedencia": "Ica"
+      "p_x23": 0.012,
+      "p_10000": 0.0145,
+      "ee_mc": 0.0012,
+      "veces_top5_de_10": 10,
+      "p_semillas_media": 0.0136
     },
-    "QU0501#1": {
+    {
       "ficha": "QU0501#1",
-      "p": 0.1048951048951049,
-      "variante": "N2@0.10",
+      "procedencia": "Incahuasi",
       "forma": 0.92564,
-      "procedencia": "Incahuasi"
+      "p_x23": 0.025,
+      "p_10000": 0.0188,
+      "ee_mc": 0.0014,
+      "veces_top5_de_10": 10,
+      "p_semillas_media": 0.022
     },
-    "QU0411#1": {
+    {
       "ficha": "QU0411#1",
-      "p": 0.04695304695304695,
-      "variante": "N2@0.20",
+      "procedencia": "",
       "forma": 0.80257,
-      "procedencia": ""
+      "p_x23": 0.03,
+      "p_10000": 0.0264,
+      "ee_mc": 0.0016,
+      "veces_top5_de_10": 10,
+      "p_semillas_media": 0.0268
+    },
+    {
+      "ficha": "QU0100#1",
+      "procedencia": "Peru",
+      "forma": 0.94977,
+      "p_x23": 0.0549,
+      "p_10000": 0.0457,
+      "ee_mc": 0.0021,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0478
+    },
+    {
+      "ficha": "QU0105#1",
+      "procedencia": "Pachacamac",
+      "forma": 0.89355,
+      "p_x23": 0.0729,
+      "p_10000": 0.0557,
+      "ee_mc": 0.0023,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0549
+    },
+    {
+      "ficha": "QU0238#1",
+      "procedencia": "Leymebamba",
+      "forma": 0.72963,
+      "p_x23": 0.0599,
+      "p_10000": 0.0607,
+      "ee_mc": 0.0024,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0609
+    },
+    {
+      "ficha": "QU0392#1",
+      "procedencia": "Ica Valley, near Callango",
+      "forma": 0.90352,
+      "p_x23": 0.0699,
+      "p_10000": 0.0615,
+      "ee_mc": 0.0024,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0695
+    },
+    {
+      "ficha": "QU0054#1",
+      "procedencia": "",
+      "forma": 0.94913,
+      "p_x23": 0.0519,
+      "p_10000": 0.0661,
+      "ee_mc": 0.0025,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0528
+    },
+    {
+      "ficha": "QU0231#1",
+      "procedencia": "Leymebamba",
+      "forma": 0.7013,
+      "p_x23": 0.0949,
+      "p_10000": 0.0741,
+      "ee_mc": 0.0026,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.083
+    },
+    {
+      "ficha": "QU0244#1",
+      "procedencia": "Leymebamba",
+      "forma": 0.87791,
+      "p_x23": 0.0669,
+      "p_10000": 0.0764,
+      "ee_mc": 0.0027,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0819
+    },
+    {
+      "ficha": "QU0451#1",
+      "procedencia": "Ica",
+      "forma": 0.83697,
+      "p_x23": 0.0799,
+      "p_10000": 0.0807,
+      "ee_mc": 0.0027,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0814
+    },
+    {
+      "ficha": "QU0445#1",
+      "procedencia": "Ica",
+      "forma": 0.90848,
+      "p_x23": 0.0959,
+      "p_10000": 0.0847,
+      "ee_mc": 0.0028,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0932
+    },
+    {
+      "ficha": "QU0267#1",
+      "procedencia": "",
+      "forma": 0.87256,
+      "p_x23": 0.0819,
+      "p_10000": 0.0847,
+      "ee_mc": 0.0028,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0849
+    },
+    {
+      "ficha": "QU0431#1",
+      "procedencia": "Pachacamac",
+      "forma": 0.87058,
+      "p_x23": 0.0869,
+      "p_10000": 0.0848,
+      "ee_mc": 0.0028,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0831
+    },
+    {
+      "ficha": "QU0572#1",
+      "procedencia": "",
+      "forma": 0.95995,
+      "p_x23": 0.0879,
+      "p_10000": 0.0893,
+      "ee_mc": 0.0029,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0974
+    },
+    {
+      "ficha": "QU0089#1",
+      "procedencia": "",
+      "forma": 0.80881,
+      "p_x23": 0.0829,
+      "p_10000": 0.0906,
+      "ee_mc": 0.0029,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0858
+    },
+    {
+      "ficha": "QU0182#1",
+      "procedencia": "Pachacamac",
+      "forma": 0.50002,
+      "p_x23": 0.0959,
+      "p_10000": 0.0925,
+      "ee_mc": 0.0029,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.0939
+    },
+    {
+      "ficha": "QU0489#1",
+      "procedencia": "Incahuasi",
+      "forma": 0.89871,
+      "p_x23": 0.0909,
+      "p_10000": 0.0962,
+      "ee_mc": 0.0029,
+      "veces_top5_de_10": 0,
+      "p_semillas_media": 0.1001
     }
-  }
+  ]
 }

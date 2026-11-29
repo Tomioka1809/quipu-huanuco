@@ -1,0 +1,143 @@
+{
+  "controles": {
+    "rojas": {
+      "grupos_del_bloque": [
+        1,
+        2
+      ],
+      "repeticiones": []
+    },
+    "qu0009": {
+      "grupos_del_bloque": [
+        1,
+        2
+      ],
+      "tamanos": [
+        5,
+        6
+      ],
+      "repeticiones": []
+    },
+    "rojas_pasa": true,
+    "qu0009_detectado": false
+  },
+  "candidatos": {
+    "QU0271#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        18,
+        19
+      ],
+      "tamanos": [
+        7,
+        5
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0485#1": {
+      "lente": "N2@0.10",
+      "grupos_del_bloque": [
+        28,
+        29
+      ],
+      "tamanos": [
+        4,
+        4
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0155#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        2,
+        3
+      ],
+      "tamanos": [
+        4,
+        4
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0501#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        5,
+        6
+      ],
+      "tamanos": [
+        11,
+        10
+      ],
+      "repeticiones": [
+        {
+          "grupos": [
+            16,
+            17
+          ],
+          "colores_iguales": false,
+          "sim_HA": 0.971,
+          "sim_HB": 0.914
+        }
+      ],
+      "formato_tabla": true
+    },
+    "QU0411#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        11,
+        12
+      ],
+      "tamanos": [
+        6,
+        4
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0100#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        1,
+        2
+      ],
+      "tamanos": [
+        12,
+        5
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0054#1": {
+      "lente": "v3-forma",
+      "grupos_del_bloque": [
+        13,
+        14
+      ],
+      "tamanos": [
+        6,
+        6
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    },
+    "QU0244#1": {
+      "lente": "N2@0.30",
+      "grupos_del_bloque": [
+        6,
+        7
+      ],
+      "tamanos": [
+        4,
+        8
+      ],
+      "repeticiones": [],
+      "formato_tabla": false
+    }
+  },
+  "con_formato_tabla": [
+    "QU0501#1"
+  ]
+}

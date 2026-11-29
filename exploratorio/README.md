@@ -379,25 +379,114 @@ con nuestro detector integrado (X23, 500 permutaciones):
 - *Fichas:* nuestro top 5, QU0054, QU0100 y QU0244; y sus cuatro candidatos (QU0479, QU0007, QU0465, QU0128) en
   nuestro detector, como contraste. Descriptivo: no cambia la lista.
 
-## Ronda 10 (28-nov ~18:35): cuerdas sin nudos
+## Ronda 10 (28-nov ~19:00): precisión del orden del detector integrado
 
-**X27 · "Sin nudos = 0"** (pre-registro, antes de correr). Rojas respondió en Discord (17:32) que una cuerda sin nudos
+**X27 · ¿El top 5 del detector integrado depende del ruido de las permutaciones?** (pre-registro, antes de correr)
+- *Motivo:* X23 usa 1000 permutaciones (error de Monte Carlo ≈ 0.005-0.007 alrededor de p = 0.03-0.05) y X26, con
+  500 y otra semilla, da otros p para las mismas fichas (QU0501: 0.025 en X23, 0.016 en X26; QU0100: 0.055 y 0.044).
+  El 5.º (QU0411, 0.030) y el 6.º (QU0054, 0.052) están cerca.
+- *Fichas:* las 13 con p ≤ 0.10 en `x23_resultados/corpus.csv`.
+- *Qué se corre:* el mismo `p_integrado` de X23, sin cambios, con **10 000 permutaciones** (semilla
+  [20261128, 27, crc32(ficha)]), y además 10 semillas × 1000 permutaciones (estabilidad, como A2).
+- *Regla:* es el mismo estimador con menos ruido, no un método nuevo. **El top 5 oficial pasa a ser los cinco de
+  menor p con 10 000 permutaciones** (desempate por la forma). Si coincide con X23, la lista no cambia. Se reporta
+  el error de Monte Carlo y cuántas veces entra cada ficha al top 5 en las 10 semillas.
+
+### Resultado de X27 (28-nov ~19:30)
+
+| Ficha | p X23 (1000) | p con 10 000 | Error MC | Veces en el top 5 (10 semillas) |
+|---|---|---|---|---|
+| QU0271 | 0.010 | **0.012** | 0.001 | 10 |
+| QU0485 | 0.011 | **0.013** | 0.001 | 10 |
+| QU0155 | 0.012 | **0.015** | 0.001 | 10 |
+| QU0501 | 0.025 | **0.019** | 0.001 | 10 |
+| QU0411 | 0.030 | **0.026** | 0.002 | 10 |
+| QU0100 (6.º) | 0.055 | 0.046 | 0.002 | 0 |
+| QU0054 | 0.052 | 0.066 | 0.003 | 0 |
+| QU0244 | 0.067 | 0.076 | 0.003 | 0 |
+
+- **El top 5 no cambia** (mismas fichas, mismo orden) y entra completo en las 10 semillas: la lista no depende del
+  ruido de las permutaciones. Desde aquí, los p de referencia del top 5 son los de 10 000 permutaciones.
+- Las diferencias con X26 (500 permutaciones, otra semilla) son ruido de Monte Carlo.
+- QU0100 baja a 0.046: con 10 000 permutaciones hay 6 fichas con p ≤ 0.05 (5.7 esperadas por azar). QU0054 sube a
+  0.066.
+- *Corrección al pre-registro:* decía "las 13 fichas con p ≤ 0.10"; con ese mismo criterio son 20, y se corrieron las
+  20. El número estaba mal contado; el criterio no cambió.
+- Archivos: `x27_resultados/orden.csv`, `x27_resultados/resumen.json`, `x27_log.txt`.
+
+## Ronda 11 (28-nov ~19:40): ¿el bloque del candidato aparece una sola vez?
+
+**X28 · Regla "una sola vez"** (pre-registro, antes de correr; idea duna propuesta pública, láminas "Paso 4: que aparezca
+UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 es un bloque repetido por pueblo,
+`ETNOHISTORIA.md`).
+- *Hipótesis:* en Huánuco las seis categorías se registran una vez. Si el bloque del candidato (sus dos mitades) se
+  repite en otra parte del mismo quipu, es un **formato de tabla** (un bloque por pueblo o por año), no el tipo
+  Huánuco.
+- *Fichas:* el top 5 (QU0271, QU0485, QU0155, QU0501, QU0411) y las menciones QU0100, QU0054 y QU0244.
+- *Bloque del candidato:* los dos grupos que forman sus mitades, HA y HB (v3: posiciones del mejor candidato de
+  `firma_v3.puntaje`; embudo: `det_HA` y `det_HB` de `e4b_resultados/lista.csv`, según la lente que eligió la ficha).
+- *Repetición:* otro par de grupos consecutivos (g, g+1) que no comparte grupos con el candidato y que cumple
+  cualquiera de estas dos condiciones:
+  - (a) **como una propuesta pública:** mismos tamaños que HA y HB y los mismos colores cuerda por cuerda;
+  - (b) **por valores:** mismos tamaños y similitud ≥ 0.8 en las dos mitades (1 − Σ|a − b| / Σ(a + b), la misma
+    medida del filtro de mitades copiadas; las cuerdas sin valor se omiten de la cuenta).
+- *Controles:* QU1001 (Rojas) no debe repetir su bloque. QU0009 (el ejemplo de una propuesta pública) debe repetirlo: se prueban sus
+  grupos 1-2 contra el resto con la condición (a).
+- *Regla:* **descriptiva, no cambia la lista.** Un candidato con repetición se marca "formato de tabla" en la tabla de
+  evidencia.
+
+### Resultado de X28 (28-nov ~19:45)
+
+| Ficha | Bloque (grupos, tamaños) | ¿Se repite? |
+|---|---|---|
+| QU0271 | 18-19 (7, 5) | No |
+| QU0485 | 28-29 (4, 4) | No |
+| QU0155 | 2-3 (4, 4) | No |
+| **QU0501** | 5-6 (11, 10) | **Sí, por la regla (b):** grupos 16-17, similitud 0.97 y 0.91 |
+| QU0411 | 11-12 (6, 4) | No |
+| QU0100 | 1-2 (12, 5) | No |
+| QU0054 | 13-14 (6, 6) | No |
+| QU0244 | 6-7 (4, 8) | No |
+
+- **Controles:** QU1001 no repite su bloque ✓. **El control de una propuesta pública no se reproduce:** en nuestro corpus (edición
+  Medium) QU0009 tiene grupos de 5, 6, 5, 7 y 5 cuerdas, no 2 + 4 + 2 + 4 como en sus láminas. Probablemente agrupan
+  las cuerdas de otra forma; no podemos comprobar la sensibilidad de la regla con su ejemplo.
+- **QU0501 queda marcado "formato de tabla", con un matiz:** la regla lo marca, pero el grupo 16 tiene 10 de 11
+  cuerdas sin valor, así que la similitud 0.97 de esa mitad descansa en una sola cuerda. Es un punto débil de la regla
+  (b) tal como la escribimos.
+- **Observación posterior, no pre-registrada (exploratoria):** la secuencia de tamaños de grupo de QU0501 es
+  1, 2, **12, 8, 11, 10, 5**, 6, **12, 8, 11, 10, 5**, **14, 8, 11, 10, 5**, 1. El bloque de cinco grupos (8, 11, 10, 5
+  y uno de 12 o 14) aparece **tres veces**, y el candidato (grupos 5 y 6) está dentro del primero. Con el segundo
+  bloque la similitud es 0.78 y 0.73, apenas debajo del umbral. Es la forma de una tabla (un bloque por unidad, año o
+  depósito), como las cuentas repetidas de Inkawasi (Urton y Chu) y el censo por pueblos de Canta (1549).
+- **Lectura:** la regla no cambia la lista. QU0501 sigue siendo el candidato con más señales (dos lentes, específico,
+  magnitud, corridas), pero **es probable que sea una tabla de cuentas** y no un registro único como Huánuco. Eso hay
+  que decirlo en la ficha de evidencia y en el pitch.
+- Archivos: `x28_una_vez.py`, `x28_resultados/resumen.json`.
+
+## Ronda 12 (28-nov ~18:35): cuerdas sin nudos
+
+> Al juntar las ramas (28-nov, noche), esta ronda y la siguiente se renumeraron: X27 → **X29** y X28 → **X30**,
+> porque en la otra copia del repo ya existían otro X27 (precisión) y otro X28 ("una sola vez"). El contenido y las
+> horas no cambian.
+
+**X29 · "Sin nudos = 0"** (antes X27) (pre-registro, antes de correr). Rojas respondió en Discord (17:32) que una cuerda sin nudos
 vale 0. Hasta ahora tratábamos `no_knots` como dato faltante (12 628 de las 37 526 cuerdas de nivel 1), igual que los
 vacíos. Se repite el detector integrado (X23, 1000 permutaciones, mismas semillas) con las cuerdas `no_knots` = 0; los
 vacíos de verdad (sin estado `available` ni `no_knots`) siguen siendo faltantes. Se informa el exceso a nivel corpus,
 el nuevo top 5 con la regla de X23 y qué pasa con el top 5 actual. Es sensibilidad: la respuesta solo cambiaría si el
 equipo lo decide, porque las bases dicen "vacío ≠ 0".
 
-## Ronda 11 (28-nov ~19:00): "sin nudos = 0" como lectura oficial
+## Ronda 13 (28-nov ~19:00): "sin nudos = 0" como lectura oficial
 
 **Decisión del equipo** (no de un resultado): el especialista confirmó que una cuerda sin nudos vale 0 y las bases
-dicen que no hay datos faltantes. Desde aquí la lectura oficial es la de X27: `no_knots` = 0. Las 96 cuerdas con
+dicen que no hay datos faltantes. Desde aquí la lectura oficial es la de X29: `no_knots` = 0. Las 96 cuerdas con
 `invalid_contribution` u `omitted_knots` siguen como faltantes (sus nudos no permiten leer el valor). Lo declaramos
-porque la decisión se tomó después de ver X27.
+porque la decisión se tomó después de ver X29.
 
-**X28 · Validación y evidencia con esa lectura** (pre-registro, antes de correr). Se repite la validación de X23 con la
+**X30 (antes X28) · Validación y evidencia con esa lectura** (pre-registro, antes de correr). Se repite la validación de X23 con la
 misma regla, los mismos 60 huéspedes y las mismas semillas, ahora con `no_knots` = 0 (huéspedes y modelos). La lista
-oficial es el top 5 de X27 por la regla de X23 (p, desempate por forma). Para cada uno de los 6 primeros y para los
+oficial es el top 5 de X29 por la regla de X23 (p, desempate por forma). Para cada uno de los 6 primeros y para los
 cinco de la lista anterior se informa: lente, p, q de Benjamini-Hochberg, especificidad (puesto del orden real entre
 los 180 reordenamientos de las seis sumas), color relativo (X22), cuerdas rotas del candidato (Large) y cuántas veces
 aparece en el quipu la secuencia de tamaños de grupo del candidato (regla de una propuesta pública: "aparece una sola vez"). La lista

@@ -48,6 +48,41 @@ hackatonquipu.com/recursos/huanuco/presentation.pdf). Aportan tres cosas:
 Nuestros bloques A-F son exactamente los grupos gruesos de este protocolo (1-2, 3-6, 7-12, 13-21, 25 y 26). El
 nivel fino (tres pares iguales en la mitad estatal, seis oficios en la local) es la siguiente firma que probaríamos.
 
+### Un segundo documento de 1549: la visita de Canta y Guaura
+
+Pärssinen y Kiviharju (*Textos andinos*, tomo II, documento 36, pp. 293-309) publican otra visita del **mismo año y de la misma
+visita general de La Gasca**: la del repartimiento de Nicolás de Ribera en Canta y Guaura (Huacho), hecha por
+Antonio de Ribera y Gerónimo de Silva (AGI, Patronato 95B, fols. 110r-122v; antes en Rostworowski 1978). No es el
+documento del modelo, pero sirve de contraste. Lo leímos en fotos del libro (28-nov).
+
+1. **Las listas vienen de quipus.** Los editores dicen que en Guaura "las cifras de los tributarios y viejos y viudas
+   parecen ser muy exactos siguiendo formas que habían sido utilizadas en los registros de khipus", y que en Canta "la
+   información exacta deriva de los khipus locales" (p. 294).
+2. **El tributo se asigna en pares iguales.** Don Diego, cacique de Guaura, declara lo que dan a su encomendero
+   (p. 307): maíz **D** (500) y trigo **D** (500); mantas **C** (100) y anacos **C** (100); colchones **VI** y toldos
+   **VI**; costales, tocas y pescado **X** cada uno. Es el mismo rasgo que los dos 500 finales de Huánuco y los "tres
+   pares iguales" de la mitad estatal en la presentación de Rojas. Apoya leer el 500 / 500 como **dos cuotas iguales
+   asignadas**, no como sumas; en el corpus, ninguno de los 33 pares de totales que revisamos es suma directa (X2).
+3. **Un censo tiene otra forma: un bloque por pueblo, cerrado por su suma.** Comprobamos las sumas del documento:
+
+   | Bloque | Categorías | Suma escrita |
+   |---|---|---|
+   | Vitan (Guaura) | 60 casados + 20 mancebos + 10 viudas + 12 viejos | CII = 102 ✓ |
+   | Chinbara, Quipicoy, Canan, Quintey | 6 + 1 + 10 + 4 + 5 + 3 + 1 + 3 + 10 + 2 + 2 | XLVII = 47 ✓ |
+   | Principales de Mayacatama (lo que declaran) | 25 + 20 + 15 + 10 | LXX = 70 ✓ |
+   | Rancherías de Mayacatama (lo que cuentan los visitadores) | 20 + 20 + 3 + 12 + 4 + 4 + 15 + 15 | XCIII = 93 ✓ |
+
+   El censo es un **formato de tabla**: el mismo bloque de categorías repetido por pueblo, con un cierre que sí es la
+   suma exacta. El quipu de Huánuco es otra cosa: un reparto de servicios que aparece **una vez**, con cierres que no
+   son sumas. Es el respaldo documental para no contar como "tipo Huánuco" los bloques repetidos (nuestro filtro de
+   mitades copiadas y la regla "una sola vez", X28).
+4. **La misma población se cuenta varias veces con números distintos.** En Mayacatama los principales declaran 70
+   indios y los visitadores calculan 93; en Guaura, Joan Cabrera estima "ciento setenta o ciento ochenta". Las cuentas
+   paralelas de una misma población eran práctica normal de la visita, otra razón para no confundir copias con el
+   género.
+5. **Huánuco como centro de destino.** Don Diego dice que el tributo al Inka se llevaba "al Cuzco o a Xauxa o a Bonbón
+   o a Guanuco" (p. 307): Huánuco era un centro administrativo, coherente con un quipu de planificación estatal.
+
 ## 3. Qué significa "el mismo género", y cómo lo medimos
 
 | Lo que dice la etnohistoria | Lo que hace el método |
@@ -124,10 +159,9 @@ Es el mismo orden de nuestro método: la estructura y el reparto de las seis cat
 (X22) solo corrobora. Sobre el modelo, aclaró que las subsidiarias de 10 y 20 son "redundantes" y que lo simplificó al
 valor constante 40, el más repetido en la mitad local.
 
-**Segundo documento.** La organización compartió fotos de *Textos andinos* (Pärssinen y Kiviharju, tomo II,
-documento 36): la visita de 1549 al repartimiento de Nicolás de Ribera en Canta y el valle de Huaura, con conteos de
-casas por principal (por ejemplo, 25 + 20 + 15 + 10 = 70 y 60 + 20 + 10 + 12 = 102). Buscamos esas secuencias en el
-corpus, que tiene 8 quipus de Huacho: no aparecen, ni exactas ni con ±1.
+**Búsqueda de la visita de Canta en el corpus.** Buscamos las secuencias de conteos del documento 36 (sección 2;
+por ejemplo 25, 20, 15, 10 y 60, 20, 10, 12) en el corpus, que tiene 8 quipus de Huacho: no aparecen, ni exactas ni
+con ±1.
 
 ## 5. Cómo leemos a los cinco candidatos
 
@@ -172,7 +206,9 @@ nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó co
 - Urton, G. (2003). *Signs of the Inka Khipu: Binary Coding in the Andean Knotted-String Records*. University of
   Texas Press.
 - Pärssinen, M. y J. Kiviharju (eds.) (2004, 2010). *Textos andinos: corpus de textos khipu incaicos y coloniales*.
-  Madrid y Helsinki: Instituto Iberoamericano de Finlandia y Universidad Complutense de Madrid.
+  Madrid y Helsinki: Instituto Iberoamericano de Finlandia y Universidad Complutense de Madrid. Tomo II, documento
+  36: "Visitación del repartimiento de Nicolás de Ribera en Canta (Antonio de Ribera y Gerónimo de Silva, año 1549)",
+  pp. 293-309 (AGI, Patronato 95B, fols. 110r-122v; publ. Rostworowski 1978).
 - Rojas, A. (2026). "Quipu Huánuco" (ocho láminas). https://hackatonquipu.com/recursos/huanuco/presentation.pdf
 - Hackatón del Quipu 2026: bases y guía del modelo (https://hackatonquipu.com/bases#modelo); charla de Alejo Rojas
   (27-nov); charlas del 28-nov.

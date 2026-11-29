@@ -1,4 +1,4 @@
-"""X27: detector integrado con las cuerdas sin nudos como 0 (Rojas, Discord 28-nov). Pre-registro: README, Ronda 10."""
+"""X29 (antes X27; renumerado al juntar ramas): detector integrado con las cuerdas sin nudos como 0 (Rojas, Discord 28-nov). Pre-registro: README, Ronda 12."""
 import csv
 import json
 import sys
@@ -24,7 +24,7 @@ def _con_ceros(ficha_id, filas, group_sizes=None):
 cg._ficha_desde_filas = _con_ceros
 from x23_integrado import p_integrado  # noqa: E402
 
-SAL = RAIZ / "exploratorio" / "x27_resultados"
+SAL = RAIZ / "exploratorio" / "x29_resultados"
 ACTUAL = ["QU0271#1", "QU0485#1", "QU0155#1", "QU0501#1", "QU0411#1"]
 
 

@@ -1,0 +1,66 @@
+{
+  "falsos_positivos": {
+    "x23": 0.033,
+    "v3_forma": 0.017,
+    "embudo": 0.017,
+    "embudo_a3": 0.0
+  },
+  "recuperacion": {
+    "exacto_rojas@0.00": {
+      "x23": 1.0,
+      "v3_forma": 1.0,
+      "embudo": 1.0
+    },
+    "exacto_rojas@0.10": {
+      "x23": 1.0,
+      "v3_forma": 0.983,
+      "embudo": 1.0
+    },
+    "exacto_rojas@0.20": {
+      "x23": 0.967,
+      "v3_forma": 1.0,
+      "embudo": 0.917
+    },
+    "exacto_rojas@0.30": {
+      "x23": 0.933,
+      "v3_forma": 0.95,
+      "embudo": 0.7
+    },
+    "exacto_murra@0.00": {
+      "x23": 0.983,
+      "v3_forma": 0.933,
+      "embudo": 0.967
+    },
+    "exacto_murra@0.10": {
+      "x23": 0.933,
+      "v3_forma": 0.967,
+      "embudo": 0.85
+    },
+    "exacto_murra@0.20": {
+      "x23": 0.917,
+      "v3_forma": 0.917,
+      "embudo": 0.7
+    },
+    "exacto_murra@0.30": {
+      "x23": 0.783,
+      "v3_forma": 0.883,
+      "embudo": 0.483
+    },
+    "alterado@0.00": {
+      "x23": 0.933,
+      "v3_forma": 0.833,
+      "embudo": 0.933
+    },
+    "alterado@0.10": {
+      "x23": 0.933,
+      "v3_forma": 0.767,
+      "embudo": 0.9
+    },
+    "alterado@0.20": {
+      "x23": 0.85,
+      "v3_forma": 0.817,
+      "embudo": 0.883
+    }
+  },
+  "adoptado": false
+}

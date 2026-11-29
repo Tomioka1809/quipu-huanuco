@@ -1,9 +1,9 @@
-"""X28: validación y evidencia del detector integrado con la lectura oficial "sin nudos = 0". Pre-registro: README, Ronda 11.
+"""X30 (antes X28; renumerado al juntar ramas): validación y evidencia del detector integrado con la lectura oficial "sin nudos = 0". Pre-registro: README, Ronda 13.
 
 Uso:
-  python exploratorio/x28_oficial_ceros.py validar [--procesos 8]
-  python exploratorio/x28_oficial_ceros.py evidencia
-  python exploratorio/x28_oficial_ceros.py magnitud
+  python exploratorio/x30_oficial_ceros.py validar [--procesos 8]
+  python exploratorio/x30_oficial_ceros.py evidencia
+  python exploratorio/x30_oficial_ceros.py magnitud
 """
 import argparse
 import csv
@@ -39,7 +39,7 @@ from x24_evidencia_final import OBJS, REAL, cuerdas_rotas, rango  # noqa: E402
 from quipu_huanuco.firma_v2 import MIN_BLOQUE, _rel, estructura  # noqa: E402
 from quipu_huanuco.firma_v3 import forma_multi, puntaje  # noqa: E402
 
-SAL = EX / "x28_resultados"
+SAL = EX / "x30_resultados"
 ANTERIOR = ["QU0271#1", "QU0485#1", "QU0155#1", "QU0501#1", "QU0411#1"]
 
 
@@ -91,7 +91,7 @@ def grupos_de(sizes, posiciones):
 
 
 def evidencia():
-    filas = list(csv.DictReader(open(EX / "x27_resultados" / "corpus.csv", encoding="utf-8")))
+    filas = list(csv.DictReader(open(EX / "x29_resultados" / "corpus.csv", encoding="utf-8")))
     con = [x for x in filas if float(x["p"]) < 1]
     p = np.array([float(x["p"]) for x in con])
     o = np.argsort(p, kind="stable")
