@@ -289,3 +289,26 @@ candidato": QU0501 sigue primero (4 de 5 pruebas), pero con la advertencia de ta
 
 **Qué cambió en el plan:** falta que el compañero suba la rama `experimento/busqueda-libre` (X21), que
 `RESPUESTA.md` cita y no está en GitHub.
+
+## 2026-11-28 (~18:35-21:00) — "Sin nudos = 0" pasa a ser la lectura oficial
+
+**Qué pasó:**
+- El especialista confirmó en Discord que una cuerda sin nudos vale 0, y en la hackatón se indicó que no hay datos
+  faltantes. X29 (antes X27, sensibilidad) ya mostraba que con esa lectura la lista cambia y la pregunta 3 no.
+- **El equipo adoptó la lectura** (Ronda 13). Lo declaramos: se decidió después de ver X29.
+- Al juntar `origin/ramamikin` (X27 precisión, X28 "una sola vez", Canta 1549) con el trabajo local, los nombres
+  chocaban. Los locales se renumeraron: X27 → X29 y X28 → X30. No se perdió nada de ninguna de las dos copias.
+- **X30:** validación con ceros (78-100 %, 3.3 % de falsas alarmas) y evidencia de la nueva lista (especificidad,
+  cuerdas rotas, color, magnitud, "una sola vez" y corridas).
+- **X31:** la regla de X27 aplicada a la lectura oficial (10 000 permutaciones, 35 fichas). Mismos cinco: QU0049,
+  QU0118, QU0491, QU0155, QU0485. 6.º QU0432.
+
+**Qué decidí:**
+- Respuesta oficial = top 5 de X31. QU0118 es el candidato a destacar: resiste 3 de 4 pruebas (específico,
+  magnitud, una sola vez) y tiene 1 sola cuerda rota de 18.
+- La lista anterior queda completa en `RESPUESTA.md`. QU0155 y QU0485 están en las dos.
+- `cargar.usar_sin_nudos_cero()` activa la lectura oficial. Por defecto sigue apagada para que E1-X28 se reproduzcan
+  tal cual; la usan la demo, las láminas y X29-X31.
+
+**Errores:** con 500 permutaciones y otra semilla, QU0491 dio p = 0.048 en vez de 0.011. Por eso corrimos X31 antes
+de cambiar los documentos. Con 10 000 permutaciones queda 3.º (0.014), en el top 5 en 8 de 10 semillas.

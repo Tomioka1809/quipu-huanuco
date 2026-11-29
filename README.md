@@ -54,7 +54,7 @@ evidencia, límites y la lista anterior (sin nudos = faltante: QU0271, QU0485, Q
    (lectura anterior). Lectura oficial: `python exploratorio/x29_sin_nudos_cero.py`,
    `python exploratorio/x31_precision_ceros.py` y `python exploratorio/x30_oficial_ceros.py validar|evidencia|magnitud|ataques|oficial`.
 6. Demo y láminas: `python scripts/demo_v3.py` y `python scripts/slides.py --pdf`.
-7. Verificación: `python scripts/verificar.py --rapido` recalcula los números clave y los compara con los guardados.
+7. Verificación: `python scripts/verificar.py --rapido` recalcula los números clave (incluida la lista oficial) y los compara con los guardados (36 de 36).
 
 ## Estructura
 

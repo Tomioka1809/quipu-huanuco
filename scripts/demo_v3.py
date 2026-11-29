@@ -13,13 +13,14 @@ from pathlib import Path
 
 import numpy as np
 
-from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas
+from quipu_huanuco.cargar import cargar_ficha, modelo_murra, modelo_rojas, usar_sin_nudos_cero
 from quipu_huanuco.firma_v3 import OBJETIVO, puntaje
 
 RAIZ = Path(__file__).resolve().parents[1]
 EX = RAIZ / "exploratorio"
 SALIDA = RAIZ / "demo" / "v3.html"
 DESTACADO = "QU0244#1"
+FUERTE = "QU0118#1"   # el candidato que más pruebas resiste con la lectura oficial
 
 
 def leer_json(p: Path):
@@ -46,6 +47,7 @@ def ficha_json(f, d, extra=None):
 
 def main():
     SALIDA.parent.mkdir(exist_ok=True)
+    usar_sin_nudos_cero()   # lectura oficial (Ronda 13)
     v3 = leer_json(RAIZ / "resultados_v3" / "resumen.json")
     filas = list(csv.DictReader(open(RAIZ / "resultados_v3" / "fichas.csv", encoding="utf-8")))
     x15 = {r["ficha"]: r for r in csv.DictReader(open(EX / "x15_resultados" / "consenso.csv", encoding="utf-8"))}
@@ -64,10 +66,13 @@ def main():
     e5g = leer_json(EX / "e5_resultados" / "resumen_grupos.json")
     e6b = leer_json(EX / "e6b_resultados" / "resumen.json")
     x19f = {r["ficha"]: float(r["p_esp"]) for r in csv.DictReader(open(EX / "x19_resultados" / "fichas.csv", encoding="utf-8"))}
-    x23v = leer_json(EX / "x23_resultados" / "validacion.json")
-    x23c = leer_json(EX / "x23_resultados" / "corpus.json")
-    p23 = {r["ficha"]: r for r in csv.DictReader(open(EX / "x23_resultados" / "corpus.csv", encoding="utf-8"))}
-    x24 = {x["ficha"]: x for x in leer_json(EX / "x24_resultados" / "evidencia.json")}
+    x23v = leer_json(EX / "x30_resultados" / "validacion.json")            # lectura oficial: sin nudos = 0
+    x29, x31 = leer_json(EX / "x29_resultados" / "resumen.json"), leer_json(EX / "x31_resultados" / "resumen.json")
+    x23c = dict(con_candidato=x29["con_candidato"], p_le_005=x31["p_le_005_10000"], esperado=x29["esperado"])
+    p23 = {r["ficha"]: r for r in csv.DictReader(open(EX / "x29_resultados" / "corpus.csv", encoding="utf-8"))}
+    for r_ in x31["fichas"]:
+        p23[r_["ficha"]]["p"] = r_["p_10000"]
+    x24 = {x["ficha"]: x for x in leer_json(EX / "x30_resultados" / "oficial.json")}
     TOP = [k for k, x in sorted(x24.items(), key=lambda kv: kv[1].get("puesto") or 99) if x.get("puesto") and x["puesto"] <= 5]
     SEXTO = next(k for k, x in x24.items() if x.get("puesto") == 6)
 
@@ -80,47 +85,44 @@ def main():
 
     # Explorador: todas las fichas con candidato v3
     explorador = []
-    for x in filas:
-        if float(x["S"]) <= 0:
+    meta = {x["ficha"]: x for x in filas}
+    for fid, x23f in p23.items():
+        if float(x23f["p"]) >= 1:
             continue
-        q, ri = x["ficha"].split("#")
+        x = meta.get(fid, {"ficha": fid, "procedencia": x23f.get("procedencia", "")})
+        q, ri = fid.split("#")
         f = cargar_ficha(q, int(ri))
         _, d = puntaje(f.values, f.group_sizes, W=[1.0], detalle=True)
         if d is None:
             continue
         explorador.append(ficha_json(f, d, dict(
-            p=round(float(x["p_w1.0"]), 4), proc=x.get("procedencia", ""), museo=x.get("museo", ""),
-            rango=x16r.get(x["ficha"]), consenso=int(x15[x["ficha"]]["k"]) if x["ficha"] in x15 else None,
-            p_esp=x19f.get(x["ficha"]), p23=round(float(p23[x["ficha"]]["p"]), 4) if x["ficha"] in p23 else None,
-            lente=p23.get(x["ficha"], {}).get("variante"))))
+            proc=x.get("procedencia", ""), museo=x.get("museo", ""),
+            rango=x24.get(fid, {}).get("rango_modelo_real"), consenso=None,
+            p23=round(float(x23f["p"]), 4), lente=x23f.get("variante"))))
     explorador.sort(key=lambda e: (e["p23"] if e["p23"] is not None else 1, -e["forma"]))
 
     def evid(fid):
         x = x24[fid]
         au = x.get("auditoria") or {}
         return dict(rango=x.get("rango_modelo_real"), rotas=f'{au.get("rotas")} de {au.get("cuerdas")}' if au else None,
-                    consenso=x.get("consenso_k") if x.get("consenso_k") is not None else "<3",
+                    consenso=None,
                     color_p=x.get("color_relativo_p"), p23=x.get("p_integrado"),
-                    lente=("las dos" if fid == "QU0501#1" else ("seis categorías" if x.get("lente") == "v3-forma" else "embudo")),
-                    embudo=(f'mitades {x["sumas_embudo"]}, totales {x["totales_embudo"]}' if x.get("sumas_embudo") else None),
+                    lente=("seis categorías" if x.get("lente") == "v3-forma" else "embudo"),
+                    embudo=(f'mitades {x["sumas_embudo"]}' if x.get("sumas_embudo") else None),
                     nota=(au.get("nota") or "")[:400])
 
     e4b = {r["ficha"]: r for r in csv.DictReader(open(EX / "e4b_resultados" / "lista.csv", encoding="utf-8"))}
 
     def con_embudo(item, fid):
-        if x24[fid].get("lente") != "v3-forma" and fid in e4b:
-            r_ = e4b[fid]
+        if x24[fid].get("lente") != "v3-forma" and x24[fid].get("mitades"):
+            ha, hb = x24[fid]["mitades"].split(" | ")
             item = dict(item)
-            item["emb"] = dict(HA=list(map(int, r_["det_HA"].split("-"))), HB=list(map(int, r_["det_HB"].split("-"))),
-                               S1=int(float(r_["det_S1"])) if r_.get("det_S1") else None,
-                               S2=int(float(r_["det_S2"])) if r_.get("det_S2") else None)
+            item["emb"] = dict(HA=list(map(int, ha.split("-"))), HB=list(map(int, hb.split("-"))), S1=None, S2=None)
         return item
 
     top = [con_embudo(next(e for e in explorador if e["id"] == fid) | {"evid": evid(fid)}, fid) for fid in TOP]
     sexto = next(e for e in explorador if e["id"] == SEXTO) | {"evid": evid(SEXTO)}
-    dest = next((e for e in explorador if e["id"] == DESTACADO), None)
-    if dest:
-        dest = dest | {"evid": evid(DESTACADO)}
+    dest = None   # QU0244 era la mención de la lectura anterior (ver RESPUESTA.md)
 
     potencia = dict(x23=x23v,
         v3=x14["recuperacion"], fp_v3=x14["falsos_positivos"]["v3"], v3_redondez=x14b["recuperacion"],
@@ -171,8 +173,8 @@ select,input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var
 <p class="sub">Hackatón Global del Quipu 2026 · Pregunta 2 (y 1 y 3)</p>
 <h1>¿Qué quipus del corpus se parecen al de Huánuco?</h1>
 <p class="big">Buscamos en 398 quipus el género del modelo de 1549 con un <b>detector integrado</b> que mira con dos lentes:
-el reparto de las seis categorías tributarias y la forma de dos mitades que suman parecido. Proponemos cinco candidatos;
-<b>QU0501</b> (Inkawasi) reúne todas las señales. Y mostramos que, si hubiera muchos más, los habríamos visto.</p>
+el reparto de las seis categorías tributarias y la forma de dos mitades que suman parecido. Una cuerda sin nudos vale 0. Proponemos cinco candidatos;
+<b>QU0118</b> (Ethnologisches Museum, Berlín) es el que más pruebas resiste. Y mostramos que, si hubiera muchos más, los habríamos visto.</p>
 <div class="hero" id="hero"></div>
 
 <h2>1. El modelo: dos mitades, seis categorías</h2>
@@ -183,10 +185,10 @@ categorías, no los números: una comunidad de otro tamaño tendría otros núme
 <div id="modelo"></div>
 
 <h2>2. Cómo buscamos</h2>
-<div class="paso"><i>1</i><div><b>Candidatos.</b> En cada quipu, dos grupos consecutivos (cada uno partido en dos bloques) y dos cuerdas contiguas a continuación. Todas con valor: vacío no es cero.</div></div>
+<div class="paso"><i>1</i><div><b>Candidatos.</b> En cada quipu, dos grupos consecutivos (cada uno partido en dos bloques) y dos cuerdas contiguas a continuación. Una cuerda sin nudos vale 0; solo quedan fuera 96 cuerdas con nudos ilegibles.</div></div>
 <div class="paso"><i>2</i><div><b>Sin copias.</b> Si las dos mitades son la misma cuenta repetida (como los quipus pareados de Inkawasi), no cuentan: en Huánuco las mitades registran cosas distintas.</div></div>
 <div class="paso"><i>3</i><div><b>Dos lentes.</b> (a) El reparto de las seis sumas frente al de Huánuco (1 = idéntico, sin escala). (b) El embudo: dos mitades con sumas parecidas, totales parecidos y orden decreciente.</div></div>
-<div class="paso"><i>4</i><div><b>¿Azar?</b> Desordenamos los grupos del propio quipu 1000 veces, repetimos la búsqueda con las dos lentes y corregimos por haber mirado dos veces. p = fracción de desórdenes que se parecen igual o más.</div></div>
+<div class="paso"><i>4</i><div><b>¿Azar?</b> Desordenamos los grupos del propio quipu 1000 veces (10 000 para fijar el orden), repetimos la búsqueda con las dos lentes y corregimos por haber mirado dos veces. p = fracción de desórdenes que se parecen igual o más.</div></div>
 <div class="paso"><i>5</i><div><b>Top 5.</b> Los cinco de menor p. Regla escrita antes de mirar el corpus (pre-registro en git).</div></div>
 
 <h2>3. ¿El método funciona? Plantamos quipus tipo Huánuco</h2>
@@ -216,7 +218,7 @@ Los falsos positivos se miden en los mismos 60 quipus sin bloque plantado.</p>
 <h2>9. Transparencia</h2>
 <ul>
 <li>Cada regla se escribió y se guardó en git antes de mirar el corpus; los cambios posteriores están declarados (<code>firma_v3.md</code>).</li>
-<li>Reproducir: <code>python exploratorio/x23_integrado.py validar</code>, <code>python exploratorio/x23_integrado.py corpus</code> y <code>python scripts/verificar.py --rapido</code>.</li>
+<li>Reproducir: <code>python exploratorio/x29_sin_nudos_cero.py</code>, <code>python exploratorio/x31_precision_ceros.py</code>, <code>python exploratorio/x30_oficial_ceros.py validar</code> y <code>python scripts/verificar.py --rapido</code>.</li>
 <li>Uso de IA declarado por módulo en el README. Datos: Open Quipu (Medium y Large, commit 00f56d7), no redistribuidos.</li>
 </ul>
 </main>
@@ -290,9 +292,9 @@ function tarjeta(f, titulo){
 const P=D.potencia;
 document.getElementById("hero").innerHTML=[
   ["398","quipus evaluados con la firma v3"],
-  ["93-100 %","de quipus tipo Huánuco plantados que detecta el detector integrado (tres escenarios)"],
+  ["78-100 %","de quipus tipo Huánuco plantados que detecta el detector integrado (tres escenarios)"],
   [(100*P.x23.falsos_positivos.x23).toFixed(1)+" %","de falsas alarmas"],
-  ["QU0501","el candidato que reúne todas las señales"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
+  ["QU0118","el candidato que más pruebas resiste"]].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join("");
 
 // Modelo
 document.getElementById("modelo").innerHTML=D.modelo.map(f=>`<div class="card"><h3>${f.nombre}</h3><div class="scroll">${quipuSVG(f)}</div></div>`).join("");
@@ -302,9 +304,9 @@ const sig=["0.00","0.10","0.20","0.30"];
 function fila(nombre, obj, lect, key){ return `<tr><td>${nombre}</td>`+sig.map(s=>{const v=obj[`${lect}@${s}`]; const r= v==null?null:(typeof v==="object"?v[key]:v); return `<td>${pct(r)}</td>`}).join("")+"</tr>"; }
 let tp=`<table><thead><tr><th>Método</th><th>ruido 0 %</th><th>10 %</th><th>20 %</th><th>30 %</th></tr></thead><tbody>`;
 const I=k=>Object.fromEntries(sig.map(s=>[`${k}@${s}`, P.x23 && P.x23.recuperacion[`exacto_${k}@${s}`] ? P.x23.recuperacion[`exacto_${k}@${s}`].x23 : null]));
-tp+=`<tr><th colspan="5">Lectura de Rojas</th></tr>`+fila("<b>Detector integrado (nuestra respuesta)</b>",I("rojas"),"rojas")+fila("Seis categorías (v3-forma)",P.v3,"rojas","v3")+fila("Embudo (forma de sumas)",P.embudo,"rojas")+fila("Alineamiento de secuencias (E6)",P.e6,"rojas");
+tp+=`<tr><th colspan="5">Lectura de Rojas</th></tr>`+fila("<b>Detector integrado, sin nudos = 0 (nuestra respuesta)</b>",I("rojas"),"rojas")+fila("Seis categorías (v3-forma, lectura anterior)",P.v3,"rojas","v3")+fila("Embudo (forma de sumas)",P.embudo,"rojas")+fila("Alineamiento de secuencias (E6)",P.e6,"rojas");
 tp+=`<tr><th colspan="5">Lectura de Murra</th></tr>`+fila("<b>Detector integrado</b>",I("murra"),"murra")+fila("Seis categorías",P.v3,"murra","v3")+fila("Embudo",P.embudo,"murra")+fila("Alineamiento (E6)",P.e6,"murra");
-tp+=`<tr><th colspan="5">Falsas alarmas (sin bloque plantado)</th></tr><tr><td>integrado / seis categorías / embudo / E6</td><td colspan="4">${P.x23?(100*P.x23.falsos_positivos.x23).toFixed(1):"—"} % / ${(100*P.fp_v3).toFixed(1)} % / ${(100*P.fp_embudo).toFixed(1)} % / ${pct(P.fp_e6)}</td></tr></tbody></table>`;
+tp+=`<tr><th colspan="5">Falsas alarmas (sin bloque plantado)</th></tr><tr><td>integrado (oficial) / seis categorías / embudo / E6 (lectura anterior)</td><td colspan="4">${P.x23?(100*P.x23.falsos_positivos.x23).toFixed(1):"—"} % / ${(100*P.fp_v3).toFixed(1)} % / ${(100*P.fp_embudo).toFixed(1)} % / ${pct(P.fp_e6)}</td></tr></tbody></table>`;
 document.getElementById("potencia").innerHTML=tp;
 if(P.a3){ const r=P.a3.recuperacion; document.getElementById("a3").innerHTML=`<div class="card"><h3>Prueba justa: bloques con proporciones alteradas (A3, del compañero)</h3><p>Si plantamos bloques del mismo <b>género</b> pero con el reparto alterado (cada categoría ×0.6 a ×1.4), ¿qué método los encuentra?</p><table><thead><tr><th>Método</th><th>ruido 0 %</th><th>10 %</th><th>20 %</th></tr></thead><tbody>${P.x23?`<tr><td><b>Detector integrado</b></td>${["0.00","0.10","0.20"].map(s=>`<td>${pct(P.x23.recuperacion["alterado@"+s].x23)}</td>`).join("")}</tr>`:""}<tr><td>Seis categorías</td>${["0.00","0.10","0.20"].map(s=>`<td>${pct(r[s].v3)}</td>`).join("")}</tr><tr><td>Embudo</td>${["0.00","0.10","0.20"].map(s=>`<td>${pct(r[s].embudo)}</td>`).join("")}</tr></tbody></table><p class="nota">Falsas alarmas: v3 ${pct(P.a3.falsos_positivos.v3)}, embudo ${pct(P.a3.falsos_positivos.embudo)}. Lectura pre-registrada: ${P.a3.lectura_preregistrada}.</p></div>`; }
 
@@ -321,14 +323,14 @@ document.getElementById("cinco_seis").innerHTML=`<table><thead><tr><th></th><th>
 // Explorador
 const sel=document.getElementById("sel");
 sel.innerHTML=D.explorador.map((f,i)=>`<option value="${i}">${f.id.split("#")[0]} · p integrado ${fmt(f.p23)} · forma ${fmt(f.forma)}${f.proc?" · "+f.proc:""}</option>`).join("");
-function ver(i){ const f=D.explorador[i]; document.getElementById("selinfo").textContent=`${D.explorador.length} quipus con candidato de seis categorías, ordenados por p integrado`;
+function ver(i){ const f=D.explorador[i]; document.getElementById("selinfo").textContent=`${D.explorador.length} quipus con candidato de seis categorías (sin nudos = 0), ordenados por p integrado`;
   document.getElementById("exp").innerHTML=tarjeta(Object.assign({},f,{evid:{rango:f.rango,consenso:f.consenso,p23:f.p23,lente:f.lente==="v3-forma"?"seis categorías":(f.lente?"embudo":null)}}),""); }
 sel.onchange=e=>ver(+e.target.value); ver(0);
 
 // Pregunta 3
 const C=D.corpus; let p3=`<div class="card"><table><thead><tr><th>Método</th><th>Quipus con p ≤ 0.05</th><th>Esperados por azar</th><th>Lectura</th></tr></thead><tbody>`+
  `<tr><td><b>Detector integrado</b></td><td>${C.x23.k} de ${C.x23.n}</td><td>${C.x23.esp}</td><td>sin exceso</td></tr>`+
- `<tr><td>v3-forma</td><td>${C.v3.k} de ${C.v3.n}</td><td>${C.v3.esp}</td><td>sin exceso</td></tr>`+
+ `<tr><td>v3-forma (lectura anterior)</td><td>${C.v3.k} de ${C.v3.n}</td><td>${C.v3.esp}</td><td>sin exceso</td></tr>`+
  `<tr><td>Embudo, nulo de grupos (E5)</td><td colspan="2">p global = ${fmt(C.embudo_p,2)}</td><td>sin exceso</td></tr>`+
  `<tr><td>Alineamiento, nulo de grupos (E6b)</td><td>${C.e6b.p_le_005}</td><td>${C.e6b.esperado}</td><td>sin exceso</td></tr>`;
 if(C.x21 && C.x21.corpus) p3+=`<tr><td>Búsqueda sin grupos (X21, experimental)</td><td>${C.x21.corpus.p_le_005} de ${C.x21.corpus.con_candidato}</td><td>${C.x21.corpus.esperado}</td><td>ver rama</td></tr>`;

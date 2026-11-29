@@ -122,6 +122,20 @@ def main():
             pv, _, _ = p_integrado(f, 1000, np.random.default_rng([20261128, 23, zlib.crc32(f.ficha_id.encode())]))
             chequeo(f"integrado {x['ficha']} p", round(float(x["p"]), 6), round(float(pv), 6))
 
+    # 5. respuesta oficial: sin nudos = 0 (X29); mismos p con la misma semilla
+    import quipu_huanuco.cargar as cg
+    ruta29 = RAIZ / "exploratorio" / "x29_resultados" / "corpus.csv"
+    if ruta29.exists():
+        cg.usar_sin_nudos_cero()
+        try:
+            for x in list(csv.DictReader(open(ruta29, encoding="utf-8")))[:5]:
+                q, ri = x["ficha"].split("#")
+                f = cg.cargar_ficha(q, int(ri))
+                pv, _, _ = p_integrado(f, 1000, np.random.default_rng([20261128, 23, zlib.crc32(f.ficha_id.encode())]))
+                chequeo(f"oficial (sin nudos = 0) {x['ficha']} p", round(float(x["p"]), 6), round(float(pv), 6))
+        finally:
+            cg.usar_sin_nudos_cero(False)
+
     ancho = max(len(f[0]) for f in filas)
     for n, e, o, s in filas:
         print(f"{n:<{ancho}}  esperado={e!s:<12} obtenido={o!s:<12} {s}")

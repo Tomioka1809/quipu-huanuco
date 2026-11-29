@@ -14,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-from quipu_huanuco.cargar import cargar_ficha, modelo_rojas
+from quipu_huanuco.cargar import cargar_ficha, modelo_rojas, usar_sin_nudos_cero
 from quipu_huanuco.firma_v3 import OBJETIVO, puntaje
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -22,6 +22,7 @@ EX = RAIZ / "exploratorio"
 SAL = RAIZ / "slides"
 BCOL = ["#2a6f97", "#61a5c2", "#bc4749", "#e5989b", "#6a994e", "#a7c957"]
 ETQ = ["A", "B", "C", "D", "E", "F"]
+FUERTE = "QU0118#1"   # el candidato que más pruebas resiste con la lectura oficial (RESPUESTA.md)
 
 
 def rj(p):
@@ -134,12 +135,16 @@ def main():
     ap.add_argument("--pdf", action="store_true")
     a = ap.parse_args()
     SAL.mkdir(exist_ok=True)
+    usar_sin_nudos_cero()   # lectura oficial (Ronda 13): los dibujos usan sin nudos = 0
     v3 = rj(RAIZ / "resultados_v3" / "resumen.json")
     x13, x14 = rj(EX / "x13_resultados" / "resumen.json"), rj(EX / "x14_resultados_w1" / "resumen.json")
     a3 = rj(EX / "a345_resultados" / "a3.json")
     x16, x17 = rj(EX / "x16_resultados" / "resumen.json")["candidatos"], rj(EX / "x17_resultados" / "resumen.json")["candidatos"]
     x18, x22 = rj(EX / "x18_resultados" / "resumen.json")["candidatos"], rj(EX / "x22_resultados" / "resumen.json")
-    x23v, x23c = rj(EX / "x23_resultados" / "validacion.json"), rj(EX / "x23_resultados" / "corpus.json")
+    x23v_ant, x23c_ant = rj(EX / "x23_resultados" / "validacion.json"), rj(EX / "x23_resultados" / "corpus.json")
+    x23v = rj(EX / "x30_resultados" / "validacion.json")                     # lectura oficial
+    x29, x31 = rj(EX / "x29_resultados" / "resumen.json"), rj(EX / "x31_resultados" / "resumen.json")
+    x23c = dict(p_le_005=x31["p_le_005_10000"], con_candidato=x29["con_candidato"], esperado=x29["esperado"])
     e5g, e6b = rj(EX / "e5_resultados" / "resumen_grupos.json"), rj(EX / "e6b_resultados" / "resumen.json")
 
     top = v3["v3_forma"]["top5"]
@@ -153,58 +158,53 @@ def main():
     rec_e6 = [x13["recuperacion"][f"rojas@{s}"]["e6"]["recuperacion"] for s in sig]
     mur_v3 = [x14["recuperacion"][f"murra@{s}"]["v3"] for s in sig]
     mur_emb = [x13["recuperacion"][f"murra@{s}"]["embudo"]["recuperacion"] for s in sig]
-    series_ex = [("v3-forma (seis categorías)", "#b0802a", rec_v3), ("Embudo (sumas de mitades)", "#6b4a2f", rec_emb),
-                 ("Alineamiento de secuencias", "#9aa3b5", rec_e6)]
-    if x23v:
-        series_ex.insert(0, ("Integrado (las dos lentes)", "#b5463c",
-                             [x23v["recuperacion"][f"exacto_rojas@{s}"]["x23"] for s in sig]))
+    def serie(v, k):
+        return [v["recuperacion"][k.format(x)]["x23"] for x in sig]
+    series_ex = [("Integrado, sin nudos = 0 (oficial)", "#b5463c", serie(x23v, "exacto_rojas@{}")),
+                 ("Integrado, lectura anterior", "#9aa3b5", serie(x23v_ant, "exacto_rojas@{}")),
+                 ("v3-forma (seis categorías)", "#b0802a", rec_v3), ("Embudo (sumas de mitades)", "#6b4a2f", rec_emb)]
     graf_rojas = barras_recuperacion(series_ex, ["0 %", "10 %", "20 %", "30 %"], w=640, h=330, titulo="Recuperación, perfil de Rojas")
-    s_mur = [("v3-forma", "#b0802a", mur_v3), ("Embudo", "#6b4a2f", mur_emb)]
-    s_a3 = [("v3-forma", "#b0802a", [a3["recuperacion"][k]["v3"] for k in ("0.00", "0.10", "0.20")]),
-            ("Embudo", "#6b4a2f", [a3["recuperacion"][k]["embudo"] for k in ("0.00", "0.10", "0.20")])]
-    if x23v:
-        s_mur.insert(0, ("Integrado", "#b5463c", [x23v["recuperacion"][f"exacto_murra@{s}"]["x23"] for s in sig]))
-        s_a3.insert(0, ("Integrado", "#b5463c", [x23v["recuperacion"][f"alterado@{k}"]["x23"] for k in ("0.00", "0.10", "0.20")]))
+    a3k = ("0.00", "0.10", "0.20")
+    s_mur = [("Integrado (oficial)", "#b5463c", serie(x23v, "exacto_murra@{}")),
+             ("Lectura anterior", "#9aa3b5", serie(x23v_ant, "exacto_murra@{}"))]
+    s_a3 = [("Integrado (oficial)", "#b5463c", [x23v["recuperacion"][f"alterado@{k}"]["x23"] for k in a3k]),
+            ("Lectura anterior", "#9aa3b5", [x23v_ant["recuperacion"][f"alterado@{k}"]["x23"] for k in a3k])]
     graf_murra = barras_recuperacion(s_mur, ["0 %", "10 %", "20 %", "30 %"], w=470, h=190)
     graf_a3 = barras_recuperacion(s_a3, ["0 %", "10 %", "20 %"], w=470, h=190)
-    fp_txt = (f"Falsas alarmas en los 60 quipus sin nada plantado: v3 {pct(x14['falsos_positivos']['v3'], True)}, "
-              f"embudo {pct(x13['falsos_positivos']['embudo']['recuperacion'], True)}"
-              + (f", integrado {pct(x23v['falsos_positivos']['x23'], True)}" if x23v else "")
-              + f", alineamiento {pct(x13['falsos_positivos']['e6']['recuperacion'], True)}")
+    fp_txt = (f"Falsas alarmas en los 60 quipus sin nada plantado: integrado {pct(x23v['falsos_positivos']['x23'], True)} "
+              f"(lectura anterior {pct(x23v_ant['falsos_positivos']['x23'], True)})")
 
-    # Candidatos: top 5 del detector integrado (X23), con la evidencia de X24
-    ev = {x["ficha"]: x for x in rj(EX / "x24_resultados" / "evidencia.json")}
-    top = [x for x in rj(EX / "x24_resultados" / "evidencia.json") if x.get("puesto") and x["puesto"] <= 5]
+    # Candidatos: top 5 con la lectura oficial (X29-X31), con la evidencia de X30
+    ev = {x["ficha"]: x for x in rj(EX / "x30_resultados" / "oficial.json")}
+    top = [x for x in ev.values() if x.get("puesto") and x["puesto"] <= 5]
     top.sort(key=lambda x: x["puesto"])
     sexto = next(x for x in ev.values() if x.get("puesto") == 6)
     LENTE = {"v3-forma": "Seis categorías"}
 
     def lente(x):
-        if x["ficha"] == "QU0501#1":
-            return "Las dos"
         return LENTE.get(x["lente"], "Embudo")
 
     def parecido(x):
         if x.get("lente") == "v3-forma":
             return " / ".join(str(v) for v in x["sumas_v3"])
-        return f'mitades {x["sumas_embudo"]}, totales {x["totales_embudo"].replace(".0", "")}'
+        return f'mitades de {x["sumas_embudo"].replace(" / ", " y ")}'
 
     filas = []
     for x in top:
         esp = x.get("rango_modelo_real")
         au = x.get("auditoria") or {}
         filas.append(
-            f'<tr class="{"nuc" if x["ficha"] == "QU0501#1" else ""}"><td>{x["puesto"]}</td>'
+            f'<tr class="{"nuc" if x["ficha"] == FUERTE else ""}"><td>{x["puesto"]}</td>'
             f'<td><b>{x["ficha"][:-2]}</b><br><span class="mut">{x["procedencia"] or "sin procedencia"}</span></td>'
             f'<td>{lente(x)}</td><td>{x["p_integrado"]:.3f}</td><td>{parecido(x)}</td>'
             f'<td>{"—" if esp is None else f"{esp}.º de 180"}</td><td>{au.get("rotas", "—")} de {au.get("cuerdas", "—")}</td></tr>')
     tabla_top = "".join(filas)
 
-    # Candidato de cerca: QU0501 (el que reúne más señales)
-    f501 = cargar_ficha("QU0501", 1)
+    # Candidato de cerca: el que más pruebas resiste
+    f501 = cargar_ficha(*FUERTE.split("#")[0:1], int(FUERTE.split("#")[1]))
     _, d501 = puntaje(f501.values, f501.group_sizes, W=[1.0], detalle=True)
-    cerca = quipu_svg(f501, d501.pos, lo=d501.pos["A"][0] - 2, hi=d501.pos["S2"] + 2, w=1150, h=190)
-    barras501 = seis_barras(d501.sumas, titulo="QU0501 frente a Huánuco")
+    cerca = quipu_svg(f501, d501.pos, lo=max(1, d501.pos["A"][0] - 2), hi=min(len(f501.values), d501.pos["S2"] + 2), w=1150, h=190)
+    barras501 = seis_barras(d501.sumas, titulo=f"{FUERTE[:-2]} frente a Huánuco")
     rec_int = [x23v["recuperacion"][k]["x23"] for k in x23v["recuperacion"]]
 
     # Pregunta 3
@@ -219,8 +219,10 @@ def main():
                 ("Embudo, nulo de grupos", mejor["X"], round(mejor["esperado"], 1), f'{e5g["p_global"]:.2f}'),
                 ("Alineamiento, nulo de grupos", e6b["exceso"]["rojas"]["p_le_005"], e6b["exceso"]["rojas"]["esperado"],
                  f'{e6b["exceso"]["rojas"]["p"]:.2f}')]
+    filas_p3.insert(0, ("Integrado, lectura anterior", f'{x23c_ant["p_le_005"]} de {x23c_ant["con_candidato"]}', x23c_ant["esperado"],
+                        f'{p_bin(x23c_ant["p_le_005"], x23c_ant["con_candidato"]):.2f}'))
     if x23c:
-        filas_p3.insert(1, ("Detector integrado", f'{x23c["p_le_005"]} de {x23c["con_candidato"]}', x23c["esperado"],
+        filas_p3.insert(0, ("Detector integrado (oficial)", f'{x23c["p_le_005"]} de {x23c["con_candidato"]}', x23c["esperado"],
                             f'{p_bin(x23c["p_le_005"], x23c["con_candidato"]):.2f}'))
     tabla_p3 = "".join(f"<tr><td>{a_}</td><td>{b_}</td><td>{c_}</td><td>{d_}</td></tr>" for a_, b_, c_, d_ in filas_p3)
 
@@ -236,9 +238,9 @@ def main():
         "__ESP23__": f'{x23c["esperado"]}',
         "__SEXTO__": f'{sexto["ficha"][:-2]} (p = {sexto["p_integrado"]:.3f})',
         "__X22__": f'{x22["control_QU1001"]["p"]:.4f}',
-        "__CHIPS__": "".join(f'<span class="cand {"nuc" if x["ficha"] == "QU0501#1" else ""}">{x["ficha"][:-2]}'
-                             f'<small>{"el más sólido" if x["ficha"] == "QU0501#1" else lente(x).lower()}</small></span>' for x in top),
-        "__LECTURA_POT__": "Cada lente ve mejor un tipo de parecido; el detector integrado mira con las dos y no pierde contra ninguna.",
+        "__CHIPS__": "".join(f'<span class="cand {"nuc" if x["ficha"] == FUERTE else ""}">{x["ficha"][:-2]}'
+                             f'<small>{"el más sólido" if x["ficha"] == FUERTE else lente(x).lower()}</small></span>' for x in top),
+        "__LECTURA_POT__": "Con las cuerdas sin nudos como 0 hay más cuerdas evaluables y un poco más de ruido de fondo; el detector sigue encontrando casi todos los plantados.",
     }
     for k, v in rep.items():
         html = html.replace(k, str(v))
@@ -300,14 +302,14 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
 <section class="slide dark">
   <div class="kicker">Hackatón Global del Quipu 2026 · Pregunta 2 (y 1 y 3)</div>
   <h1>¿Qué quipus del corpus<br>se parecen al de Huánuco?</h1>
-  <p class="big mut" style="margin-top:18px;max-width:900px">Buscamos el patrón de seis categorías tributarias de 1549 en 398 quipus, con un método que primero probamos con quipus plantados.</p>
+  <p class="big mut" style="margin-top:18px;max-width:900px">Buscamos el patrón de seis categorías tributarias de 1549 en 398 quipus, con un método que primero probamos con quipus plantados. Una cuerda sin nudos vale 0.</p>
   <div style="position:absolute;left:64px;right:64px;bottom:56px">__QUIPU_TITULO__</div>
   <div class="foot">QU1001, reconstrucción de Alejo Rojas · bloques A-F resaltados</div>
 </section>
 
 <section class="slide">
   <div class="kicker">La respuesta en una lámina</div>
-  <h2>Cinco candidatos, y uno reúne todas las señales: QU0501</h2>
+  <h2>Cinco candidatos, y uno resiste casi todas las pruebas: QU0118</h2>
   <div class="grid3" style="margin-top:26px">
     <div class="kpi card"><b>__RECMIN__</b><span>de los quipus tipo Huánuco que plantamos los detecta el detector integrado (tres escenarios)</span></div>
     <div class="kpi card"><b>__FPX23__</b><span>de falsas alarmas en quipus reales sin nada plantado</span></div>
@@ -343,7 +345,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <tr><td>Las mitades registran cosas distintas (Inka frente a lo local)</td><td>Descartamos mitades que son copia una de otra, como los quipus pareados de Inkawasi</td></tr>
     <tr><td>Cada quipu registraba un evento concreto</td><td>Buscamos un tipo de evento, no una plantilla; esperamos pocos casos</td></tr>
     <tr><td>"Tu blanco es mi marrón": cada khipukamayuq tenía sus convenciones de color</td><td>No puntuamos el color absoluto; probamos el color <b>relativo</b> (qué bloques lo comparten)</td></tr>
-    <tr><td>"Vacío no es cero" (guía del modelo)</td><td>Un candidato con una cuerda sin valor no entra</td></tr>
+    <tr><td>"Una cuerda sin nudos vale 0" (el especialista; no hay datos faltantes)</td><td>Leemos las 12 628 cuerdas sin nudos como 0; solo 96 cuerdas con nudos ilegibles quedan fuera</td></tr>
   </table>
 </section>
 
@@ -355,7 +357,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
       <div class="paso"><i>1</i><p><b>Candidatos:</b> dos grupos seguidos (A | B y C | D) y dos cuerdas a continuación (E, F).</p></div>
       <div class="paso"><i>2</i><p><b>Sin copias:</b> fuera las mitades que repiten la misma cuenta.</p></div>
       <div class="paso"><i>3</i><p><b>Dos lentes:</b> el reparto de las seis categorías (800 / 700 / 800 / 580 / 500 / 500) y la forma de dos mitades que suman parecido.</p></div>
-      <div class="paso"><i>4</i><p><b>¿Azar?</b> Desordenamos los grupos del propio quipu 1000 veces, repetimos la búsqueda con las dos lentes y corregimos por haber mirado dos veces.</p></div>
+      <div class="paso"><i>4</i><p><b>¿Azar?</b> Desordenamos los grupos del propio quipu 1000 veces (10 000 para fijar el orden), repetimos la búsqueda con las dos lentes y corregimos por haber mirado dos veces.</p></div>
       <div class="paso"><i>5</i><p><b>Top 5:</b> los cinco de menor p.</p></div>
     </div>
     <div class="card">
@@ -389,22 +391,22 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <tr><th>#</th><th>Quipu</th><th>Lente</th><th>p</th><th>Lo que se parece (A / B / C / D / E / F)</th><th>Específico</th><th>Cuerdas rotas</th></tr>
     __TOP__
   </table>
-  <p style="margin-top:14px">QU0501 es el único que eligen las dos lentes, otro equipo (una propuesta pública) y cuyo parecido es específico. 6.º: __SEXTO__, el más específico de todos. Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo.</p>
+  <p style="margin-top:14px">QU0118 es específico, del orden de magnitud del modelo y casi sin cuerdas rotas. QU0155 y QU0485 están en el top 5 con las dos lecturas de las cuerdas sin nudos. 6.º: __SEXTO__, el más específico de todos. Ninguno sobrevive a la corrección por comparaciones múltiples: son candidatos para un arqueólogo.</p>
   <p class="mut" style="font-size:16px;margin-top:6px">Huánuco: 800 / 700 / 800 / 580 / 500 / 500. "Específico": puesto del orden real de Huánuco entre sus 180 reordenamientos (1.º = calza mejor con el real).</p>
 </section>
 
 <section class="slide">
   <div class="kicker">Un candidato de cerca</div>
-  <h2>QU0501 (Inkawasi): el candidato más sólido</h2>
+  <h2>QU0118 (Berlín): el candidato más sólido</h2>
   <div class="grid2" style="grid-template-columns:1fr 1fr;gap:20px">
-    <div class="card" style="text-align:center">__BARRAS501__<p class="mut" style="font-size:15px">gris = Huánuco · color = QU0501</p></div>
+    <div class="card" style="text-align:center">__BARRAS501__<p class="mut" style="font-size:15px">gris = Huánuco · color = QU0118</p></div>
     <div>
       <ul class="limpia">
-        <li>Lo eligen las dos lentes: el reparto de seis categorías y las mitades que suman igual (219 y 219).</li>
-        <li>Calza con el orden real de Huánuco mejor que con sus 179 reordenamientos.</li>
-        <li>Otro equipo, con otro método (una propuesta pública), lo pone 2.º.</li>
-        <li>Viene de Inkawasi, un centro administrativo inca.</li>
-        <li>Límite: 6 de sus 23 cuerdas están rotas; sus sumas son mínimos.</li>
+        <li>Reparto de seis categorías parecido al de Huánuco: 246 / 425 / 338 / 243 / 50 / 80 (p = 0.013).</li>
+        <li>Específico: calza con el orden real de Huánuco mejor que con 173 de sus 179 reordenamientos.</li>
+        <li>Del orden de magnitud del modelo (total 1382): resiste la prueba de magnitud (p = 0.016).</li>
+        <li>Solo 1 de sus 18 cuerdas está rota, y su bloque aparece una sola vez.</li>
+        <li>Límites: no resiste el nulo por corridas (0.098); sus totales (50 y 80) no son iguales; procedencia "Marquez", sin contexto de hallazgo.</li>
       </ul>
     </div>
   </div>
@@ -434,7 +436,7 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
   <div class="grid2">
     <div>
       <ul class="limpia">
-        <li>Repo con cada regla pre-registrada, más de 20 experimentos rotulados y una bitácora con nuestros errores.</li>
+        <li>Repo con cada regla pre-registrada, más de 30 experimentos rotulados y una bitácora con nuestros errores.</li>
         <li>Demo en vivo: el modelo, los candidatos y un explorador de 112 quipus.</li>
         <li>Uso de IA declarado módulo por módulo.</li>
         <li>Límites: el modelo es una reconstrucción; el ranking depende del estado físico de las cuerdas.</li>
@@ -443,11 +445,11 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
     <div class="card">
       <p><b>Siguiente paso</b></p>
       <p style="margin-top:8px">Cada transcripción colonial de <i>Textos andinos</i> (Pärssinen y Kiviharju) puede ser un modelo nuevo para el mismo método.</p>
-      <p style="margin-top:12px">Revisar en el archivo de Inkawasi el contexto de QU0501.</p>
+      <p style="margin-top:12px">Averiguar la procedencia "Marquez" de QU0118 en el museo de Berlín y revisar en Inkawasi QU0485 y QU0491.</p>
       <div style="margin-top:16px"><span class="tag">pre-registro</span><span class="tag">quipus plantados</span><span class="tag">nulo de grupos</span><span class="tag">color relativo</span></div>
     </div>
   </div>
-  <p class="big" style="margin-top:40px"><b>Un candidato fuerte para revisar con un arqueólogo: QU0501.</b> Y un método validado que cualquiera puede repetir con otro modelo documental.</p>
+  <p class="big" style="margin-top:40px"><b>Un candidato fuerte para revisar con un arqueólogo: QU0118.</b> Y un método validado que cualquiera puede repetir con otro modelo documental.</p>
   <div class="foot">github.com/Tomioka1809/quipu-huanuco</div>
 </section>
 
