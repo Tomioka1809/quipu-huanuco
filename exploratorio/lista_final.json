@@ -1,0 +1,119 @@
+{
+  "lista_oficial": [
+    "QU0118#1",
+    "QU0155#1",
+    "QU0485#1",
+    "QU0432#1",
+    "QU0198#1"
+  ],
+  "filas": [
+    {
+      "ficha": "QU0049#1",
+      "procedencia": "",
+      "p_10000": 0.0092,
+      "lente": "v3-forma",
+      "rotas": 6,
+      "cuerdas": 10,
+      "excluido": true
+    },
+    {
+      "ficha": "QU0118#1",
+      "procedencia": "Marquez",
+      "p_10000": 0.0132,
+      "lente": "v3-forma",
+      "rotas": 1,
+      "cuerdas": 18,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0491#1",
+      "procedencia": "Incahuasi",
+      "p_10000": 0.0142,
+      "lente": "N2@0.10",
+      "rotas": 13,
+      "cuerdas": 13,
+      "excluido": true
+    },
+    {
+      "ficha": "QU0155#1",
+      "procedencia": "Ica",
+      "p_10000": 0.0145,
+      "lente": "v3-forma",
+      "rotas": 1,
+      "cuerdas": 10,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0485#1",
+      "procedencia": "Incahuasi",
+      "p_10000": 0.0151,
+      "lente": "N2@0.10",
+      "rotas": 5,
+      "cuerdas": 10,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0432#1",
+      "procedencia": "Pisco",
+      "p_10000": 0.0313,
+      "lente": "v3-forma",
+      "rotas": 3,
+      "cuerdas": 21,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0198#1",
+      "procedencia": "",
+      "p_10000": 0.0334,
+      "lente": "v3-forma",
+      "rotas": 0,
+      "cuerdas": 15,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0332#1",
+      "procedencia": "",
+      "p_10000": 0.0362,
+      "lente": "v3-forma",
+      "rotas": 23,
+      "cuerdas": 37,
+      "excluido": true
+    },
+    {
+      "ficha": "QU0241#1",
+      "procedencia": "Leymebamba",
+      "p_10000": 0.0404,
+      "lente": "v3-forma",
+      "rotas": 1,
+      "cuerdas": 16,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0435#1",
+      "procedencia": "Pachacamac",
+      "p_10000": 0.0419,
+      "lente": "N2@0.10",
+      "rotas": 1,
+      "cuerdas": 30,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0411#1",
+      "procedencia": "",
+      "p_10000": 0.045,
+      "lente": "N2@0.20",
+      "rotas": 0,
+      "cuerdas": 13,
+      "excluido": false
+    },
+    {
+      "ficha": "QU0100#1",
+      "procedencia": "Peru",
+      "p_10000": 0.0457,
+      "lente": "v3-forma",
+      "rotas": 1,
+      "cuerdas": 19,
+      "excluido": false
+    }
+  ]
+}
