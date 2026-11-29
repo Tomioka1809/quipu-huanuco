@@ -312,3 +312,43 @@ candidato": QU0501 sigue primero (4 de 5 pruebas), pero con la advertencia de ta
 
 **Errores:** con 500 permutaciones y otra semilla, QU0491 dio p = 0.048 en vez de 0.011. Por eso corrimos X31 antes
 de cambiar los documentos. Con 10 000 permutaciones queda 3.º (0.014), en el top 5 en 8 de 10 semillas.
+
+## 2026-11-28 (~19:40-20:05) — X33: embedding de ventanas (rama `experimento/embeddings`)
+
+**Qué pasó:**
+- Se probó, a pedido del equipo, un embedding lineal (PCA) de ventanas de 26 cuerdas, pre-registrado.
+- Como detector **no es válido**: 6.7 % de falsas alarmas y 58 % con la lectura de Murra.
+- En el corpus no encuentra exceso (20 frente a 15.7, p = 0.16).
+- Sus grupos (k-medias) siguen las cuerdas faltantes y el sitio.
+- Encontró 4 pares de ventanas casi idénticas entre quipus distintos:
+  - QU0048 – QU0346, de dos museos, con los mismos números;
+  - QU0479 – QU0501, de Inkawasi.
+
+**Por qué:** el embedding se aprende de lo que más varía en el corpus (completitud, sitio), y el parecido con una sola
+ventana del modelo reproduce la reconstrucción de Rojas, no el género. Coincide con lo que se anticipó antes de
+correrlo.
+
+**Qué decidí:**
+- La respuesta no cambia.
+- Los pares entre quipus son un hallazgo descriptivo para reportar.
+- QU0501 suma otra señal de pertenecer a un sistema de cuentas de Inkawasi.
+
+## 2026-11-28 (~20:10-20:30) — Charla de Rojas: firma local de la costa (X35) y familias (X34)
+
+**Qué pasó:**
+- Con la transcripción de la charla del modelo se vio que nuestra firma exige las dos mitades y los dos 500, pero
+  Rojas dice que en la costa (el 98 % del corpus) esos 500 no existen. Lo esperable ahí son las seis categorías locales
+  en orden estándar.
+- **X35** (firma local, pre-registrada) recupera el 100 % de los plantados, pero tiene 8.3 % de falsas alarmas: no es
+  válida por su regla.
+- En el corpus da 26 de 78 frente a 3.9. Un control posterior con perfiles falsos (X35b) mostró que la mayor parte de
+  ese exceso es genérica (los grupos vecinos se parecen), pero el orden real supera a los 30 órdenes falsos
+  (22 frente a 15.5 de media; p ≈ 0.03).
+- **X34:** solo QU0501 pertenece a una familia de cuentas.
+
+**Por qué:** la charla dice que el formato es el género y que la variante local es lo que se espera en la costa.
+
+**Qué decidí:**
+- Nada de esto cambia la respuesta de la pregunta 2.
+- Se reporta como pista exploratoria y como coherencia etnohistórica: es la primera señal de corpus ligada al modelo.
+- Los candidatos locales específicos son QU0465, QU0451 y QU0186.

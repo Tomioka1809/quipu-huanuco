@@ -1,0 +1,111 @@
+X31 controles {'rojas': 1.0, 'murra': 1.0} recuperación {'rojas@0.00': 1.0, 'rojas@0.10': 1.0, 'rojas@0.20': 1.0, 'rojas@0.30': 1.0, 'murra@0.00': 1.0, 'murra@0.10': 1.0, 'murra@0.20': 1.0, 'murra@0.30': 1.0} falsas alarmas 0.083 válido False
+{
+  "x31": {
+    "perfiles": {
+      "rojas": [
+        360.0,
+        440.0,
+        240.0,
+        180.0,
+        40.0,
+        120.0
+      ],
+      "murra": [
+        180.0,
+        440.0,
+        240.0,
+        200.0,
+        40.0,
+        120.0
+      ]
+    },
+    "controles": {
+      "rojas": 1.0,
+      "murra": 1.0
+    },
+    "recuperacion": {
+      "rojas@0.00": 1.0,
+      "rojas@0.10": 1.0,
+      "rojas@0.20": 1.0,
+      "rojas@0.30": 1.0,
+      "murra@0.00": 1.0,
+      "murra@0.10": 1.0,
+      "murra@0.20": 1.0,
+      "murra@0.30": 1.0
+    },
+    "falsas_alarmas": 0.083,
+    "valido": false,
+    "corpus": {
+      "con_candidato": 78,
+      "p_le_005": 26,
+      "esperado": 3.9,
+      "p_binomial": 0.0,
+      "top5": [
+        {
+          "ficha": "QU0465#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.9358,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 1
+        },
+        {
+          "ficha": "QU0451#1",
+          "procedencia": "Ica",
+          "forma": 0.8796,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 5
+        },
+        {
+          "ficha": "QU0431#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.8266,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 47
+        },
+        {
+          "ficha": "QU0236#1",
+          "procedencia": "Leymebamba",
+          "forma": 0.8094,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 157
+        },
+        {
+          "ficha": "QU0186#1",
+          "procedencia": "Between Ica and Pisco",
+          "forma": 0.8958,
+          "p": 0.003,
+          "puesto_orden_real_de_720": 5
+        }
+      ]
+    }
+  },
+  "x30": {
+    "familias": 7,
+    "fichas_en_familias": 17,
+    "candidatos_en_familia": {
+      "QU0271#1": null,
+      "QU0485#1": null,
+      "QU0155#1": null,
+      "QU0501#1": [
+        "QU0479#1",
+        "QU0501#1"
+      ],
+      "QU0411#1": null,
+      "QU0100#1": null,
+      "QU0054#1": null,
+      "QU0244#1": null,
+      "QU0465#1": null,
+      "QU0451#1": null,
+      "QU0431#1": null,
+      "QU0236#1": null,
+      "QU0186#1": null
+    }
+  }
+}
+4 [np.str_('QU0148#1'), np.str_('QU0152#1'), np.str_('QU0547#1'), np.str_('QU0575#1')] ['?', 'Nazca', 'Pachacamac']
+3 [np.str_('QU0006#1'), np.str_('QU0310#1'), np.str_('QU0343#1')] ['?', 'Paracas', 'Santa']
+2 [np.str_('QU0492#1'), np.str_('QU0502#1')] ['Incahuasi']
+2 [np.str_('QU0269#1'), np.str_('QU0442#1')] ['Ica', 'Pueblo Libre, Lima, Peru']
+2 [np.str_('QU0048#1'), np.str_('QU0346#1')] ['Costa Sur', 'Nazca']
+2 [np.str_('QU0490#1'), np.str_('QU0499#1')] ['Incahuasi']
+2 [np.str_('QU0479#1'), np.str_('QU0501#1')] ['Incahuasi']

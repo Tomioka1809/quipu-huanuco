@@ -1,0 +1,161 @@
+ventanas 24988 de 313 fichas; k = 16 (0.57 de la varianza)
+recuperación {'rojas@0.00': 1.0, 'rojas@0.10': 1.0, 'rojas@0.20': 1.0, 'rojas@0.30': 1.0, 'murra@0.00': 0.583, 'murra@0.10': 0.583, 'murra@0.20': 0.6, 'murra@0.30': 0.567} falsas alarmas 0.067
+{
+  "ventanas": 24988,
+  "fichas_con_ventanas": 313,
+  "k": 16,
+  "varianza": 0.574,
+  "controles": {
+    "rojas": 1.0,
+    "murra": 0.9191
+  },
+  "recuperacion": {
+    "rojas@0.00": 1.0,
+    "rojas@0.10": 1.0,
+    "rojas@0.20": 1.0,
+    "rojas@0.30": 1.0,
+    "murra@0.00": 0.583,
+    "murra@0.10": 0.583,
+    "murra@0.20": 0.6,
+    "murra@0.30": 0.567
+  },
+  "falsas_alarmas": 0.067,
+  "corpus": {
+    "con_ventanas": 313,
+    "p_le_005": 20,
+    "esperado": 15.7,
+    "p_binomial": 0.1585,
+    "top5": [
+      "QU0155#1",
+      "QU0055#1",
+      "QU0373#1",
+      "QU0388#1",
+      "QU0132#1"
+    ],
+    "coincide_con_oficial": [
+      "QU0155#1"
+    ],
+    "top10": [
+      {
+        "ficha": "QU0155#1",
+        "procedencia": "Ica",
+        "similitud": 0.9593,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0055#1",
+        "procedencia": "",
+        "similitud": 0.8999,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0373#1",
+        "procedencia": "Hacienda Ullujalla y Callengo",
+        "similitud": 0.8758,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0388#1",
+        "procedencia": "La Molina",
+        "similitud": 0.781,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0132#1",
+        "procedencia": "Pachacamac",
+        "similitud": 0.1839,
+        "p": 0.004975124378109453
+      },
+      {
+        "ficha": "QU0450#1",
+        "procedencia": "Pisco",
+        "similitud": 0.5891,
+        "p": 0.009950248756218905
+      },
+      {
+        "ficha": "QU0575#1",
+        "procedencia": "",
+        "similitud": 0.9071,
+        "p": 0.014925373134328358
+      },
+      {
+        "ficha": "QU0520#1",
+        "procedencia": "Pachacamac",
+        "similitud": 0.799,
+        "p": 0.014925373134328358
+      },
+      {
+        "ficha": "QU0501#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.923,
+        "p": 0.01990049751243781
+      },
+      {
+        "ficha": "QU0418#1",
+        "procedencia": "Huacho",
+        "similitud": 0.9035,
+        "p": 0.01990049751243781
+      }
+    ],
+    "oficiales": {
+      "QU0155#1": {
+        "ficha": "QU0155#1",
+        "procedencia": "Ica",
+        "similitud": 0.9593,
+        "p": 0.004975124378109453
+      },
+      "QU0501#1": {
+        "ficha": "QU0501#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.923,
+        "p": 0.01990049751243781
+      },
+      "QU0271#1": {
+        "ficha": "QU0271#1",
+        "procedencia": "",
+        "similitud": 0.8565,
+        "p": 0.32338308457711445
+      },
+      "QU0485#1": {
+        "ficha": "QU0485#1",
+        "procedencia": "Incahuasi",
+        "similitud": 0.7548,
+        "p": 0.572139303482587
+      },
+      "QU0411#1": {
+        "ficha": "QU0411#1",
+        "procedencia": "",
+        "similitud": 0.7416,
+        "p": 0.8407960199004975
+      }
+    }
+  },
+  "valido": false,
+  "pares_entre_quipus": {
+    "n": 4,
+    "quipus_distintos": 8,
+    "top": [
+      {
+        "a": "QU0048#1",
+        "b": "QU0346#1",
+        "coseno": 0.9999
+      },
+      {
+        "a": "QU0006#1",
+        "b": "QU0343#1",
+        "coseno": 0.9964
+      },
+      {
+        "a": "QU0490#1",
+        "b": "QU0499#1",
+        "coseno": 0.9948
+      },
+      {
+        "a": "QU0479#1",
+        "b": "QU0501#1",
+        "coseno": 0.9928
+      }
+    ]
+  }
+}
+uv run python x29_embeddings.py  40.86s user 3.69s system 156% cpu 28.417 total
