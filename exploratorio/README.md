@@ -491,3 +491,14 @@ cinco de la lista anterior se informa: lente, p, q de Benjamini-Hochberg, especi
 los 180 reordenamientos de las seis sumas), color relativo (X22), cuerdas rotas del candidato (Large) y cuántas veces
 aparece en el quipu la secuencia de tamaños de grupo del candidato (regla de una propuesta pública: "aparece una sola vez"). La lista
 no cambia por estos resultados: son la evidencia a favor y en contra.
+
+## Ronda 14 (28-nov ~19:45): precisión con la lectura oficial
+
+**X31 · X27 con "sin nudos = 0"** (pre-registro, antes de correr). Con 500 permutaciones y otra semilla (ataques de
+X26 repetidos en X30), QU0491 da p = 0.048 en vez de 0.011: el orden de la nueva lista podría ser ruido. Se aplica la
+regla de la Ronda 10 a la lectura oficial: las 35 fichas con p ≤ 0.10 en `x29_resultados/corpus.csv`, mismo
+`p_integrado`, 10 000 permutaciones y 10 semillas × 1000. **El top 5 oficial son los cinco de menor p con 10 000
+permutaciones** (desempate por la forma).
+
+**Agregados a X30 después del pre-registro** (descriptivos, no cambian la lista): magnitud (X25), regla "una sola
+vez" (X28) y ataques de una propuesta pública (X26), todos con la lectura de ceros.

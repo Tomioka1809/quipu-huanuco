@@ -4,6 +4,7 @@ Uso:
   python exploratorio/x30_oficial_ceros.py validar [--procesos 8]
   python exploratorio/x30_oficial_ceros.py evidencia
   python exploratorio/x30_oficial_ceros.py magnitud
+  python exploratorio/x30_oficial_ceros.py ataques
 """
 import argparse
 import csv
@@ -153,9 +154,31 @@ def magnitud():
     (SAL / "magnitud.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def ataques():
+    """Agregado al juntar ramas: regla "una sola vez" (X28) y ataques de una propuesta pública (X26), con la lectura de ceros."""
+    from x26_ataques_bw import una as una26
+    from x28_una_vez import grupo_de, grupos, repeticiones as rep28
+    ev = json.loads((SAL / "evidencia.json").read_text(encoding="utf-8"))
+    out = {}
+    for x in ev:
+        q, r = x["ficha"].split("#")
+        f = cg.cargar_ficha(q, int(r))
+        if x["lente"] == "v3-forma":
+            _, d = puntaje(f.values, f.group_sizes, W=[1.0], detalle=True)
+            ha = d.pos["HA"][0] - 1
+        else:
+            ha = int(x["mitades"].split(" | ")[0].split("-")[0]) - 1
+        ga = grupo_de(grupos(f), ha)
+        rep = rep28(f, ga)
+        out[x["ficha"]] = dict(grupos_del_bloque=[ga + 1, ga + 2], repeticiones=rep, formato_tabla=bool(rep),
+                               **{k: v for k, v in una26(q).items() if k != "ficha"})
+        print(x["ficha"], out[x["ficha"]])
+    (SAL / "ataques.json").write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("que", choices=["validar", "evidencia", "magnitud"])
+    ap.add_argument("que", choices=["validar", "evidencia", "magnitud", "ataques"])
     ap.add_argument("--procesos", type=int, default=8)
     a = ap.parse_args()
     SAL.mkdir(exist_ok=True)
@@ -164,8 +187,10 @@ def main():
         x23.validar(a.procesos)
     elif a.que == "evidencia":
         evidencia()
-    else:
+    elif a.que == "magnitud":
         magnitud()
+    else:
+        ataques()
 
 
 if __name__ == "__main__":
