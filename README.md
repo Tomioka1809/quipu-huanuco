@@ -68,7 +68,7 @@ evidencia, límites y la lista anterior (sin nudos = faltante: QU0271, QU0485, Q
 | `tests/` | Controles positivos y negativos |
 | `consejo/` | Consejo de 5 agentes que definió la firma v1 |
 | `BITACORA.md`, `FUENTES.md` | Decisiones en orden (con nuestros errores) y fuentes verificadas |
-| Rama `experimento/busqueda-libre` | X21: búsqueda que no depende de los grupos del catalogador (experimental; 0 % de falsos positivos, sin exceso en el corpus) |
+| Rama `experimento/busqueda-libre` | X21: búsqueda que no depende de los grupos del catalogador (experimental; 0 % de falsos positivos, sin exceso en el corpus). **Código pendiente de subir al repo** |
 
 ## Declaración de uso de IA
 
