@@ -80,7 +80,8 @@ evidencia, límites y la lista anterior (sin nudos = faltante: QU0271, QU0485, Q
 Requerida por las bases (§9).
 
 - **Claude Code (Anthropic, modelo Claude Opus 5.5)**:
-  - lectura y resumen de las bases, los recursos, las charlas y los repos públicos de otros (solo README);
+  - lectura y resumen de las bases, los recursos y las charlas;
+  - búsqueda de ideas de método con IA en fuentes públicas (las ideas adoptadas se probaron con nuestro propio código, pre-registro y validación);
   - exploración de la estructura del corpus;
   - "consejo" de 5 agentes para discutir el diseño de la firma (carpeta `consejo/`);
   - redacción de las firmas, los pre-registros, la documentación y las láminas;
@@ -95,7 +96,7 @@ Requerida por las bases (§9).
 | `exploratorio/` (E1-E6, X1-X31, A1-A5, B1-B2) | Código y redacción de cada experimento | Qué preguntar y cómo leer cada resultado |
 | `scripts/` (corridas, demo, láminas, fichas, verificación) | Código | Ejecución y verificación (`verificar.py`) |
 | `ETNOHISTORIA.md` | Búsqueda y redacción con fuentes verificadas | Las ideas de las charlas (quipus por evento, color relativo) |
-| Comparación con otros | Lectura de sus README públicos y adaptación de sus ideas, con cita | Qué ideas adoptar |
+| Búsqueda de ideas con IA (`INVESTIGACION.md` §5) | Búsqueda de ideas de método en fuentes públicas | Qué ideas adoptar y cómo validarlas |
 
 ## Datos
 

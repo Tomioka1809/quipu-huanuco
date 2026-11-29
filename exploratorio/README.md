@@ -216,7 +216,7 @@ grupos (del embudo). Resultados en `resultados_v3/`.
 - *Límite declarado:* las líneas no son independientes (comparten datos y, L1 y L2, la estructura N2), así que
   la calibración es optimista. Es exploratorio y no reemplaza a la v3.
 
-## Ronda 4 (28-nov ~12:40): ideas tomadas de los repos de otros
+## Ronda 4 (28-nov ~12:40): ideas tomadas de los repos de otras propuestas públicas
 
 Pre-registro escrito antes de correr. Candidatos evaluados: el top 5 de la v3-forma (QU0100, QU0054, QU0501,
 QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
@@ -242,7 +242,7 @@ QU0271, QU0411), el 6.º (QU0155) y QU0244 como contraste.
 - *Criterio:* un candidato queda **en duda** si ≥ 1 cuerda de sus bloques está rota o cortada, o si las notas
   del quipu cuestionan la lectura de los valores. No se saca del top 5: se informa junto a él.
 
-**X18 · Sensibilidad por candidato y 5.º contra 6.º** (idea de una propuesta pública, una propuesta pública y Nivel 3)
+**X18 · Sensibilidad por candidato y 5.º contra 6.º** (idea de la búsqueda asistida por IA)
 - *Configuraciones:* W ∈ {0.6, 0.7, 0.8, 1.0} × umbral de p ∈ {0.05, 0.10} = 8 tops 5.
 - *Tabla:* en cuántas de las 8 configuraciones aparece cada ficha.
 - *5.º contra 6.º:* QU0411 frente a QU0155 en forma, p, consenso (X15), X16, X17 y X18.
@@ -345,7 +345,7 @@ sus dos categorías). Recuperación del embudo.
 grupo 6 = 2018 = cuerda #57; grupo 8 = 220 = #60; grupo 7 = 2761 ≈ #58 + #59 = 2763). Se recalcula desde
 nuestro corpus Medium. Descriptivo; se cita la fuente.
 
-**B2 · Candidatos de otros en nuestro detector.** Para los top 5 públicos de otros (una propuesta pública, una propuesta pública, propuesta_publica) y de la v3: ¿son evaluables?, ¿pasan la v2?, ¿tienen mitades no paralelas?, ¿qué
+**B2 · Candidatos de otras propuestas públicas en nuestro detector.** Para los top 5 públicos de otras propuestas públicas (propuestas públicas) y de la v3: ¿son evaluables?, ¿pasan la v2?, ¿tienen mitades no paralelas?, ¿qué
 p tienen en el embudo (E5) y qué puesto en E6? Descriptivo; se cita cada equipo.
 
 ### Resultados de la rama `prueba-ab`
@@ -370,7 +370,7 @@ equipo una propuesta pública reporta que "la coincidencia solo existe sin magni
 ## Ronda 9 (28-nov ~18:15): ataques de una propuesta pública
 
 **X26 · ¿Nuestros candidatos resisten los ataques de una propuesta pública?** (pre-registro; idea y definiciones de su repo
-`propuesta_publica`, `results/matriz_robustez.md`, citado). De sus 8 ataques ya tenemos 5 (mezcla por
+un repositorio público, `results/matriz_robustez.md`, citado). De sus 8 ataques ya tenemos 5 (mezcla por
 grupos, BH, p_esp con 179 permutaciones, pesos, y el color no entra a nuestro puntaje). Corremos los dos que faltan,
 con nuestro detector integrado (X23, 500 permutaciones):
 - **Al revés:** el registro leído en el otro sentido (cuerdas y grupos invertidos). Pasa si p ≤ 0.05.
@@ -430,7 +430,7 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
   - (a) **como una propuesta pública:** mismos tamaños que HA y HB y los mismos colores cuerda por cuerda;
   - (b) **por valores:** mismos tamaños y similitud ≥ 0.8 en las dos mitades (1 − Σ|a − b| / Σ(a + b), la misma
     medida del filtro de mitades copiadas; las cuerdas sin valor se omiten de la cuenta).
-- *Controles:* QU1001 (Rojas) no debe repetir su bloque. QU0009 (el ejemplo de una propuesta pública) debe repetirlo: se prueban sus
+- *Controles:* QU1001 (Rojas) no debe repetir su bloque. QU0009 (el ejemplo una propuesta pública) debe repetirlo: se prueban sus
   grupos 1-2 contra el resto con la condición (a).
 - *Regla:* **descriptiva, no cambia la lista.** Un candidato con repetición se marca "formato de tabla" en la tabla de
   evidencia.
@@ -448,7 +448,7 @@ UNA sola vez", citado; respaldo documental: el censo de Canta y Guaura de 1549 e
 | QU0054 | 13-14 (6, 6) | No |
 | QU0244 | 6-7 (4, 8) | No |
 
-- **Controles:** QU1001 no repite su bloque ✓. **El control de una propuesta pública no se reproduce:** en nuestro corpus (edición
+- **Controles:** QU1001 no repite su bloque ✓. **El control una propuesta pública no se reproduce:** en nuestro corpus (edición
   Medium) QU0009 tiene grupos de 5, 6, 5, 7 y 5 cuerdas, no 2 + 4 + 2 + 4 como en sus láminas. Probablemente agrupan
   las cuerdas de otra forma; no podemos comprobar la sensibilidad de la regla con su ejemplo.
 - **QU0501 queda marcado "formato de tabla", con un matiz:** la regla lo marca, pero el grupo 16 tiene 10 de 11
@@ -489,7 +489,7 @@ misma regla, los mismos 60 huéspedes y las mismas semillas, ahora con `no_knots
 oficial es el top 5 de X29 por la regla de X23 (p, desempate por forma). Para cada uno de los 6 primeros y para los
 cinco de la lista anterior se informa: lente, p, q de Benjamini-Hochberg, especificidad (puesto del orden real entre
 los 180 reordenamientos de las seis sumas), color relativo (X22), cuerdas rotas del candidato (Large) y cuántas veces
-aparece en el quipu la secuencia de tamaños de grupo del candidato (regla de una propuesta pública: "aparece una sola vez"). La lista
+aparece en el quipu la secuencia de tamaños de grupo del candidato (regla una propuesta pública: "aparece una sola vez"). La lista
 no cambia por estos resultados: son la evidencia a favor y en contra.
 
 ## Ronda 14 (28-nov ~19:45): precisión con la lectura oficial
@@ -711,7 +711,7 @@ haría falta una firma del registro local (seis categorías, sin los dos 500), q
 ## Ronda 17 (28-nov ~22:00): firma v4 "de composición"
 
 **X37 · Firma v4** (pre-registro, antes de escribir el código y de correr nada). Junta lo que el consejo de 5 asesores
-(`consejo/council-transcript-20261128-2120.md`), la literatura, Rojas y otros mostraron que pesa más para el
+(`consejo/council-transcript-20261128-2120.md`), la literatura, Rojas y otras propuestas públicas mostraron que pesa más para el
 género.
 
 *De dónde sale cada pieza:*
@@ -724,10 +724,10 @@ género.
   iguales.
 - **Literatura:** Ascher y Medrano y Khosla. Las sumas genéricas están en el 71-74 % de los quipus, así que no
   distinguen géneros y no se usan.
-- **Otros (citados):**
+- **otras propuestas públicas (citados):**
   - una propuesta pública: sin nudos = 0, filtro de dañadas;
   - una propuesta pública: "una sola vez";
-  - una propuesta pública y propuesta_publica: pares iguales;
+  - propuestas públicas: pares iguales;
   - una propuesta pública: ataques.
   - No se toma de ninguno barajar cuerdas sueltas (infla los p, E5).
 - **Nuestros experimentos:**

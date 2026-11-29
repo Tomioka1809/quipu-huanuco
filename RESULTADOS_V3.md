@@ -78,7 +78,7 @@ Huánuco, como referencia: 800 / 700 / 800 / 580 / 500 / 500.
 
 **v3 con redondez (pre-registrada, W = 0.7):** QU0187 (Pachacamac), QU0054, QU0309, QU0271 y QU0182 (Pachacamac).
 
-## 5. Ronda 4: ideas tomadas de otros [EXPLORATORIO, pre-registrado en 11ee000]
+## 5. Ronda 4: ideas tomadas de otras propuestas públicas [EXPLORATORIO, pre-registrado en 11ee000]
 
 | Ficha | Forma | p | Modelo real entre 180 (X16) | Cuerdas rotas (X17) | Aparece en 8 configuraciones (X18) | Consenso (X15) | Nota del catálogo |
 |---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ de Ascher (AS), que no registran dirección, y no afectan los valores.
   con modelos falsos. Como grupo, el top 5 no difiere de la línea base (Mann-Whitney p = 0.13), por esos dos.
 - **X17 · Auditoría en Large** (idea de una propuesta pública): QU0501 tiene 6 de 23 cuerdas rotas, así que sus sumas son
   cotas inferiores. Para QU0100, el catálogo advierte que sus nudos admiten otra lectura.
-- **X18 · Sensibilidad y 5.º contra 6.º** (idea de una propuesta pública, una propuesta pública y Nivel 3): solo **QU0054** aparece en las 8
+- **X18 · Sensibilidad y 5.º contra 6.º** (idea de la búsqueda asistida por IA): solo **QU0054** aparece en las 8
   configuraciones de pesos y umbrales. QU0411 (5.º) y QU0155 (6.º) están prácticamente empatados: forma 0.803 frente a
   0.800, ninguno específico. El 5.º puesto es frágil y se presenta así.
 - **Validación cruzada externa:** una propuesta pública ETNO-26, con un método distinto (ventanas de 26 cuerdas), pone a
@@ -141,7 +141,7 @@ queda al borde con datos limpios (X20). Su límite: sus sumas son pequeñas (22 
 
 - **Pregunta 2:** la solución integrada propone QU0100, QU0054, QU0501, QU0271 y QU0411. Es el detector con
   mejor potencia probada a igual tasa de falsos positivos. Su núcleo robusto son **QU0100, QU0054 y QU0501**: su
-  parecido es específico de Huánuco y tienen apoyo de otros métodos (QU0501 también de otro equipo). QU0271 y
+  parecido es específico de Huánuco y tienen apoyo de otros métodos (QU0501 también de otra propuesta pública). QU0271 y
   QU0411 se presentan como candidatos débiles.
 - **Pregunta 3:** ningún método, incluido el integrado, encuentra más quipus tipo Huánuco que los que da el azar.
   Como la potencia es alta (≥ 88 % con hasta 30 % de ruido), el resultado negativo es informativo: si el

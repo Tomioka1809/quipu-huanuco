@@ -54,7 +54,7 @@ poco. El detector sigue encontrando casi todos los plantados y sus falsas alarma
 
 ## Por qué esta lista: la firma v4 y la regla de cuerdas rotas (X37)
 
-Probamos una **firma v4** que junta lo que más pesa para el género según Rojas, la literatura y otros:
+Probamos una **firma v4** que junta lo que más pesa para el género según Rojas, la literatura y otras propuestas públicas:
 - la secuencia de seis;
 - los pares iguales;
 - el cierre en par;
@@ -123,7 +123,7 @@ cómo se leen las cuerdas sin nudos: **QU0155 y QU0485 están en las dos listas*
 | 1 | **QU0271** | Museo Larco, Lima · sin procedencia | Seis categorías | 0.012 | 459 / 312 / 247 / 197 / 331 / 256 (forma 0.88) | El p más bajo del corpus; ninguna cuerda rota | Calza igual con otros órdenes de las mismas sumas (77.º de 180): parecido poco específico |
 | 2 | **QU0485** | Inkawasi, Cañete | Embudo | 0.013 | Mitades de 195 y 195, totales 10 y 10 | 1.º del embudo; en el top 5 con 10 de 10 semillas (A1, A2) | 5 de las 10 cuerdas de esas mitades están rotas; el registro une dos quipus atados (UR264, incompleto, y UR265); el 10 es un número fijo típico de Inkawasi (X8) |
 | 3 | **QU0155** | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.015 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | p bajo | Poco específico (101.º de 180) |
-| 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.019 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otro equipo (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos. Su bloque de grupos se repite tres veces en el quipu: probable formato de tabla (X28) |
+| 4 | **QU0501** | Inkawasi, Cañete | Seis categorías y embudo | 0.019 | 101 / 98 / 116 / 73 / 63 / 26 (forma 0.93); mitades de 219 y 219 | **El más sólido:** lo eligen las dos lentes, otra propuesta pública (una propuesta pública, 2.º) y su parecido es específico (1.º de 180) | 6 de 23 cuerdas rotas: sus sumas son mínimos. Su bloque de grupos se repite tres veces en el quipu: probable formato de tabla (X28) |
 | 5 | **QU0411** | Musée du quai Branly, París · sin procedencia | Seis categorías | 0.026 | 21914 / 6777 / 29188 / 10504 / 23284 / 24072 (forma 0.80) | Ninguna cuerda rota | Poco específico (103.º de 180) |
 | 6.º | QU0100 | Perú, sin sitio (donación Gaffron) | Seis categorías | 0.046 | 1143 / 925 / 999 / 619 / 481 / 655 (forma 0.95) | Específico (3.º de 180), resiste la magnitud (X25), 4.º en el alineamiento (E6) | Queda 6.º; no resiste el nulo por corridas (X26) |
 
@@ -173,7 +173,7 @@ correrlas y son descriptivas.
 
 ### ¿Depende de ignorar la escala? (X25, lectura anterior)
 
-Otro equipo (una propuesta pública) reporta que la coincidencia con Huánuco "solo existe sin magnitud". Lo probamos exigiendo que
+otra propuesta pública (una propuesta pública) reporta que la coincidencia con Huánuco "solo existe sin magnitud". Lo probamos exigiendo que
 el total de las seis sumas esté entre 388 y 38 800 (un orden de magnitud alrededor de los 3 880 del modelo), con la
 misma ventana dentro del nulo:
 
@@ -246,7 +246,7 @@ copiadas (`exploratorio/x29_resultados/corpus.csv`, ordenadas por p; con 10 000 
 | mañana | Embudo: mitades no copiadas + nulo de grupos; pruebas de robustez y potencia (X13) | 3b5423b … f6869e6 |
 | 11:11 | Firma v3 (seis categorías), integrando la firma de invariantes del repo `pregunta2` | 8dbc050 |
 | 12:25-13:42 | Rama `prueba-ab` del compañero: A1-A5, B1, B2 | 87be9af, 6a1ead8 |
-| 12:42-13:25 | Pruebas tomadas de otros (X16-X18), mejoras (X19, X20), color relativo (X22) | 11ee000 … 37c7274 |
+| 12:42-13:25 | Pruebas tomadas de otras propuestas públicas (X16-X18), mejoras (X19, X20), color relativo (X22) | 11ee000 … 37c7274 |
 | 13:32 | Pre-registro del detector integrado (X23) y su regla de adopción | 09a706d |
 | 13:42 | X23 cumple la regla y pasa a ser la respuesta | a950f98 |
 | 18:35 | Sensibilidad "sin nudos = 0" (X29, antes X27) | 0cfecdc, 305d751 |

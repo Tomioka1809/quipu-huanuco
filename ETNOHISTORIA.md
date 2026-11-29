@@ -160,7 +160,7 @@ candidatos más específicos son de la costa: QU0465 (Pachacamac), QU0451 (Ica) 
 
 ### Respuestas de los especialistas (Discord, 28-nov, 17:19-17:23)
 
-La organización publicó respuestas de Alejo Rojas a preguntas de otros (Coinage y una propuesta pública). Las que tocan
+La organización publicó respuestas de Alejo Rojas a preguntas de otras propuestas públicas (Coinage y una propuesta pública). Las que tocan
 nuestro método:
 
 | Respuesta | Qué implica para nosotros |
@@ -247,4 +247,4 @@ nuestro corpus. Es un quipu contable de un contexto donde otro quipu se leyó co
 - Rojas, A. (2026). "Quipu Huánuco" (ocho láminas). https://hackatonquipu.com/recursos/huanuco/presentation.pdf
 - Hackatón del Quipu 2026: bases y guía del modelo (https://hackatonquipu.com/bases#modelo); charla de Alejo Rojas
   (27-nov); charlas del 28-nov.
-- una propuesta pública, repo `propuesta_publica`, hallazgo H-005 (QU0244), verificado en nuestro corpus (rama `prueba-ab`).
+- una propuesta pública, repo un repositorio público, hallazgo H-005 (QU0244), verificado en nuestro corpus (rama `prueba-ab`).

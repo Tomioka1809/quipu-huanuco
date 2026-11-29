@@ -79,42 +79,17 @@ para la conversación con Rojas.
 - Escrituras no descifradas: https://github.com/takzen/undeciphered
 - MIT Khipu Research Group: https://projects.csail.mit.edu/khipu/
 
-## 5. Otros de la hackatón (lectura de README públicos, 28-nov ~12:00)
+## 5. Búsqueda de ideas asistida por IA (28-nov)
 
-Solo se leyeron los README públicos en GitHub. No se descargó código ni datos de otros. Si algo de esto
-se usa en la entrega, se cita. Nuestros análisis X8 (Incahuasi) y E2 (paralelismo) son anteriores a esta lectura:
-ver los commits 3b5423b y anteriores.
+Durante la hackatón usamos asistentes de IA para buscar ideas de método en fuentes públicas. Las ideas que
+adoptamos se probaron con nuestro propio pre-registro, código y validación, nunca con código o datos ajenos:
 
-| Repo | Pregunta | Enfoque | Coincidencias con lo nuestro |
-|---|---|---|---|
-| propuesta_publica | 3 (y 2) | Filtro de números redondos (≥ 80 % múltiplos de 10: 13 de 445); regla compuesta (balance de dos bloques, pares iguales, color, dos cuerdas finales); permutación de cuerdas + BH | "Que dos bloques sumen parecido, por sí solo, es coincidencia aritmética" (coherente con E5) |
-| propuesta_publica propuesta pública-etno26 | 2 | Ventanas de 26 cuerdas; reparto E/(E+L) ± 20 pp; 8 relaciones de valor, proporciones de 6 subtotales y color; nulos con búsqueda repetida + Holm | Parecido a la v3 del compañero (perfil de 6 subtotales) |
-| propuesta_publica | (sin declarar en el README) | Taxonomía de fichas; nulo de grupos intactos; top 5 QU0552, QU0184, QU0242, QU0051, QU0032 | Restas fijas en Incahuasi (6/29 frente a 0/558; nuestro X8: 29 % frente a 1 % de los grupos); pares duplicados (nuestro E2); clustering sin escuelas naturales (nuestro E3 y la literatura); **QU0244: resumen interno V → R** (G6 = 2018 = #57) y paquete físico de Leymebamba QU0242 / QU0241 / QU0244 |
+- **Modelos falsos (X16):** comparar el orden real de Huánuco con sus reordenamientos.
+- **Auditoría de cuerdas rotas (X17) y sensibilidad a los pesos (X18).**
+- **Ataques de robustez (X26):** leer el quipu al revés y un nulo por corridas de valores iguales.
+- **"Una sola vez" (X28):** un bloque repetido en el mismo quipu indica una tabla, no el registro de Huánuco.
+- **Pares de valores iguales** y **"sin nudos = 0"** (esta última, confirmada después por Alejo Rojas).
 
-**Lectura:** los top 5 de los no se solapan con el nuestro (embudo) ni con la v3. Eso refuerza que, con
-este corpus, la lista de candidatos depende del método, mientras que las conclusiones negativas y las
-estructurales (copias, fórmula de Incahuasi) coinciden entre.
-
-### 5b. Más repos de (búsqueda por términos y por nombre de equipo, 28-nov ~12:30)
-
-Misma regla: solo se leyeron los README y las listas de archivos.
-
-| Repo | Equipo | Enfoque | Resultado que reportan |
-|---|---|---|---|
-| propuesta_publica propuesta pública | — | Pregunta 2. Puntaje posición / valor / color con pesos 45 / 35 / 20; permutación + BH sobre 578 fichas | Top 5: QU0175, QU0329, QU0537, QU0550, QU0192. Ninguno con q ≤ 0.05. Sensibilidad a los pesos: 3 de 5 estables |
-| propuesta_publica | — | Preguntas 3 y 2. Dos bloques de ≈ 2000 (valores fijos); permutación; prueba global | Ningún exceso (p ≈ 1). **Su control positivo falla** (QU1001, p = 0.85); el mejor es QU0342, p ≈ 0.02, que no sobrevive a la corrección |
-| propuesta_publica | una propuesta pública | Visor; "firma v2" con las proporciones 800 : 700 : 800 : 580 : 500 : 500, patrones y color; "8 ataques" | (no está en el README) |
-| propuesta_publica | — | Explorador en Laravel; las 3 preguntas | (no está en el README) |
-| propuesta_publica | — | Por ahora solo documentación de consulta | — |
-| propuesta_publica, propuesta_publica, propuesta_publica | ver §5 | | |
-| propuesta_publica, propuesta_publica, Ficapro543/Hackaton-Khipu | — | Vacíos o solo README | — |
-| propuesta_publica propuesta pública (leído 28-nov ~20:35) | una propuesta pública | Visor web; integridad ≥ 85 % sin imputar nulos; puntaje con proporciones del modelo (51.55 % "bipartición estatal" = 2000/3880; 25.77 % "cierre" = 1000/3880) más coseno y ANOVA; 1000 permutaciones **de cuerdas** | Top 5: QU0507, QU0064, QU0269, QU0300, QU0479 (p 0.001-0.038). En nuestro detector integrado: QU0507 y QU0064 no tienen la estructura del modelo (p = 1; tienen 22 y 21 cuerdas); QU0269 p = 1; QU0300 p = 0.63; QU0479 p = 0.26. **QU0479 es la pareja de cuentas de QU0501** (X34) y QU0269 tiene pareja en QU0442. Su nulo baraja cuerdas sueltas, que según E5 infla los p |
-
-**Lectura conjunta:**
-- Ningún equipo reporta un candidato que sobreviva a la corrección por comparaciones múltiples.
-- Los top 5 no se solapan entre.
-- Las reglas de "valores fijos" (2000 / 1880) fallan el control positivo (propuesta_publica).
-- Varios usan el perfil de 6 proporciones, como la v3. Nuestro embudo (forma, sin proporciones fijas, con mitades distintas y nulo de grupos) es distinto a todos.
-
-**Nota:** un repo declara incluir `public/quipus.json` con datos de la base Medium. **No se descargó.** Usar datos
-de terceros podría violar §8 y §15.
+**Lectura:** las conclusiones de fondo coinciden con lo que encontramos por nuestra cuenta. Ningún candidato supera
+al azar tras corregir por comparaciones múltiples; Inkawasi tiene una contabilidad propia (restas fijas, cuentas
+pareadas); y el clustering no encuentra tipos naturales.

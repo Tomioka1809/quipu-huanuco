@@ -40,7 +40,7 @@ de Rojas, a unas 12 h de la entrega? Opciones:
 ## Revisiones cruzadas (3 revisores, anónimas)
 - Las tres eligieron al **contrario** como la respuesta más fuerte: anticipó el problema de las tablas.
 - Las tres señalaron al **expansionista** como el mayor punto ciego: arma una tesis sobre variantes que resultaron
-  tablas, y la coincidencia con otro equipo no es evidencia.
+  tablas, y la coincidencia con otra propuesta pública no es evidencia.
 - "La ausencia es dato" se excede: el detector solo cubre el 14 % de los quipus chicos.
 - Ningún asesor lo vio: el confusor de X36 también afecta a X35 (los perfiles falsos no conservan la estructura de
   tabla).

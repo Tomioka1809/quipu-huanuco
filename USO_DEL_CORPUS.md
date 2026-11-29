@@ -12,7 +12,7 @@
 | Lectura de Murra (1549) | traducción publicada en World History Commons | Segunda lectura del modelo, para validar |
 
 Los datos no se redistribuyen (§8 de las bases): `datos/` y la demo generada están en `.gitignore`. No usamos datos
-de otros; de sus repos solo leímos los README.
+de otras propuestas públicas; de sus repos solo leímos los README.
 
 ## Unidad de análisis y filtros
 

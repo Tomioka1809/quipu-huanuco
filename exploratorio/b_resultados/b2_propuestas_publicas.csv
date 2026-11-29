@@ -1,0 +1,27 @@
+equipo,quipu,procedencia,evaluable,pasa_v2,mitades_no_paralelas,p_embudo,puesto_e6,p_e6
+una propuesta pública,QU0552,"Costa Central, Huacho",True,False,False,,228,0.3746
+una propuesta pública,QU0184,Pachacamac,True,True,False,,71,0.045
+una propuesta pública,QU0242,Leymebamba,True,False,False,,144,0.1698
+una propuesta pública,QU0051,,True,False,False,,257,0.5195
+una propuesta pública,QU0032,,True,True,True,0.5784,254,0.5025
+una propuesta pública,QU0175,Pachacamac,True,False,False,,87,0.0699
+una propuesta pública,QU0329,,True,False,False,,216,0.3407
+una propuesta pública,QU0537,Pachacamac,True,False,False,,303,0.7103
+una propuesta pública,QU0550,"Ullujaya, Ocucaje, Ica",False,,False,,,
+una propuesta pública,QU0192,Ica,False,,False,,,
+propuesta_publica,QU0152,Nazca,True,True,True,0.8761,130,0.1439
+propuesta_publica,QU0168,Pachacamac,True,False,False,,386,1.0
+propuesta_publica,QU0275,,False,,False,,,
+propuesta_publica,QU0150,Ica,True,False,False,,34,0.012
+propuesta_publica,QU0534,Pachacamac,True,False,False,,381,0.998
+propuesta_publica,QU0342,Paracas,True,True,True,0.6873,159,0.2058
+v3 (compañero),QU0100,Peru,True,True,True,0.1019,1,0.001
+v3 (compañero),QU0054,,True,True,True,0.1828,231,0.3836
+v3 (compañero),QU0501,Incahuasi,True,True,True,0.049,245,0.4605
+v3 (compañero),QU0271,,True,False,False,,15,0.004
+v3 (compañero),QU0411,,True,True,True,0.1179,213,0.3377
+Embudo (nuestro),QU0485,Incahuasi,True,True,True,0.009,195,0.2937
+Embudo (nuestro),QU0392,"Ica Valley, near Callango",True,True,True,0.042,64,0.038
+Embudo (nuestro),QU0431,Pachacamac,True,True,True,0.043,107,0.1049
+Embudo (nuestro),QU0501,Incahuasi,True,True,True,0.049,245,0.4605
+Embudo (nuestro),QU0231,Leymebamba,True,True,True,0.049,14,0.004

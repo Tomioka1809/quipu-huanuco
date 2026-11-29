@@ -237,7 +237,7 @@ que son candidatos y no hallazgos.
 un bug del embudo. Se eliminó esa configuración y se declaró.
 **Qué decidí:** proponer al equipo los cambios para `main` que están en `RESULTADOS_AB.md`. No se tocó `main`.
 
-## 2026-11-28 ~11:10-13:45 · Rondas 3 a 7: firma v3, pruebas de otros y detector integrado (rama `ramamikin`)
+## 2026-11-28 ~11:10-13:45 · Rondas 3 a 7: firma v3, pruebas de otras propuestas públicas y detector integrado (rama `ramamikin`)
 
 **Qué pasó:**
 - Se comparó este repo con la "firma de invariantes" del repo `pregunta2` (perfil de seis categorías, nulo de
@@ -245,7 +245,7 @@ un bug del embudo. Se eliminó esa configuración y se declaró.
 - **Firma v3** (8dbc050): perfil de seis categorías + estructura N2 + mitades no paralelas + nulo de grupos. Con
   forma pura (W = 1.0) recupera 95-100 % de los plantados exactos; la decisión de quitar la redondez se tomó
   después de ver el corpus y está declarada en `firma_v3.md`.
-- **Ronda 4** (ideas de otros): modelos falsos (X16), auditoría en Large (X17), sensibilidad (X18).
+- **Ronda 4** (ideas de otras propuestas públicas): modelos falsos (X16), auditoría en Large (X17), sensibilidad (X18).
 - **Ronda 5**: X19 (p específico) se descartó por la regla; X20 mostró que el ranking depende de cómo se tratan las
   cuerdas rotas.
 - **Ronda 6**: color relativo (X22), a partir de la charla ("tu blanco es mi marrón"). El modelo es distintivo
@@ -267,7 +267,7 @@ commits (3c7d48d). Un JSON del compañero estaba en codificación de Windows; lo
 - **X27:** con 10 000 permutaciones el top 5 no cambia. Mismo orden, y entra completo en 10 de 10 semillas. Los p
   que no cuadraban entre X23 y X26 eran ruido de Monte Carlo.
 - **X28 (regla "una sola vez", idea duna propuesta pública):** QU0501 repite su bloque. La secuencia de tamaños de grupo
-  8, 11, 10, 5 aparece tres veces, así que es probablemente una tabla. El control de una propuesta pública (QU0009) no se reproduce
+  8, 11, 10, 5 aparece tres veces, así que es probablemente una tabla. El control una propuesta pública (QU0009) no se reproduce
   con nuestra edición.
 - **Etnohistoria:** se agregó la visita de Canta y Guaura de 1549 (Pärssinen y Kiviharju, *Textos andinos* II,
   doc. 36), leída en fotos del libro:

@@ -13,7 +13,7 @@
 | **A4** | ¿El top 5 depende de los umbrales? | Solapamiento con el oficial: 3 (0.8 / 4, otra semilla), 2 (similitud 0.7), 1 (similitud 0.9), 3 (mínimo 5). El mínimo 3 es idéntico al mínimo 4, porque F3 exige bloques de ≥ 2. QU0244 aparece en 3 de 4 configuraciones | **El top 5 es sensible al umbral de paralelismo**, que es lo que define qué es una copia. QU0485, QU0392 y QU0431 tienen similitud entre 0.74 y 0.76, cerca del umbral. Lo más robusto es QU0244 |
 | **A5** | ¿Y si el quipu del género se registró con otra agrupación? | Igual que el modelo: 100 / 100 / 92 %. Cuerdas 22-26 juntas: **55 / 38 / 40 %**. Mitades partidas en sus categorías: **5 / 0 / 5 %** | **Límite principal, ahora medido:** el embudo y la v3 dependen de que cada mitad esté registrada como un solo grupo. "Si existieran, los veríamos" vale solo para quipus registrados con una agrupación como la del modelo |
 | **B1** | ¿QU0244 tiene el resumen interno que reporta una propuesta pública? | Grupo 6 = 2018 = cuerda #57; grupo 8 = 220 = #60 (exactos); grupo 7 = 2761 frente a #58 + #59 = 2763 | Confirmado. Se cita a una propuesta pública (H-005) |
-| **B2** | ¿Qué dicen nuestros detectores de los candidatos de otros? | Solo 3 de 15 tienen mitades distintas, todos con p de 0.58 a 0.88. De la v3, QU0271 no pasa la forma de la v2 | Miden otro "género" (contabilidad interna, proporciones). Descriptivo |
+| **B2** | ¿Qué dicen nuestros detectores de los candidatos de otras propuestas públicas? | Solo 3 de 15 tienen mitades distintas, todos con p de 0.58 a 0.88. De la v3, QU0271 no pasa la forma de la v2 | Miden otro "género" (contabilidad interna, proporciones). Descriptivo |
 
 ## Candidatos con apoyo en varias pruebas
 
