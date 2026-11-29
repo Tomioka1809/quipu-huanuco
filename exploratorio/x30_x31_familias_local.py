@@ -188,7 +188,7 @@ def main():
                         lista=fams, candidatos_en_familia={c: (None if i is None else fams[i]["fichas"])
                                                            for c, i in en_fam.items()}))
     with open(SAL / "x31_corpus.csv", "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["ficha", "procedencia", "forma", "p"])
+        w = csv.DictWriter(fh, fieldnames=["ficha", "procedencia", "forma", "p"], extrasaction="ignore")
         w.writeheader(); w.writerows(con)
     (SAL / "resumen.json").write_text(json.dumps(res, indent=2, ensure_ascii=False))
     print(json.dumps(dict(x31={k: v for k, v in res["x31"].items() if k != "corpus"} | {"corpus": {k: v for k, v in res["x31"]["corpus"].items() if k != "top15"}},

@@ -561,3 +561,48 @@ Fuente nueva: transcripción de la charla de Alejo Rojas sobre el modelo (hackat
   20 y 30 %, lectura de Rojas y de Murra. Falsas alarmas: huéspedes sin nada plantado con p ≤ 0.05.
 - *Válido si* recupera ≥ 80 % con 10 % de ruido en las dos lecturas y tiene ≤ 5 % de falsas alarmas.
 - *Corpus:* fichas con p ≤ 0.05 frente a las esperadas (binomial); top 5 con su procedencia; cuántas son de la costa.
+
+### Resultados de X30 y X31 (28-nov ~20:25)
+
+**X30 · Familias de formato:** 7 familias con 17 fichas.
+
+| Familia | Fichas | Sitios |
+|---|---|---|
+| 1 | QU0148, QU0152, QU0547, QU0575 | Nazca, Pachacamac, sin sitio |
+| 2 | QU0006, QU0310, QU0343 | Paracas, Santa, sin sitio |
+| 3-7 | QU0492 – QU0502; QU0490 – QU0499; QU0479 – **QU0501** (Inkawasi); QU0048 – QU0346 (Costa Sur – Nazca); QU0269 – QU0442 (Ica – Lima) | |
+
+- Del top 5 oficial, **solo QU0501 pertenece a una familia** (con QU0479, Inkawasi): es parte de una serie de cuentas.
+  Los otros cuatro, QU0100, QU0054 y QU0244 son registros sin pariente cercano en el corpus.
+
+**X31 · Firma local de la costa:**
+- *Controles:* Rojas 1.00, Murra 1.00.
+- *Recuperación de los plantados:* 100 % en todos los escenarios (Rojas y Murra, ruido 0-30 %).
+- **Falsas alarmas: 8.3 % (5 de 60) → no válido por la regla pre-registrada (≤ 5 %).**
+- *Corpus:* solo 78 fichas tienen seis grupos seguidos completos. **26 de 78 tienen p ≤ 0.05**, frente a 3.9 esperadas
+  por azar.
+- *Error de ejecución:* la primera corrida se cayó al escribir el CSV (un campo extra); se corrigió esa línea y se
+  volvió a correr con las mismas semillas. El método no cambió.
+
+**X31b · Control posterior, no pre-registrado (exploratorio):** ¿el exceso es del perfil local o de cualquier perfil?
+Se repitió el corpus con 30 **perfiles falsos** (las mismas seis cifras en otro orden), con 300 permutaciones.
+
+| | Fichas con p ≤ 0.05 (de 78) |
+|---|---|
+| Perfil local real (orden de Rojas) | **22** |
+| 30 perfiles falsos | media 15.5 (mín. 9, máx. 21) |
+
+- **La mayor parte del exceso es genérica:** con cualquier orden de las seis cifras salen unas 15 de 78, porque los
+  grupos vecinos de un quipu se parecen entre sí y el nulo de grupos rompe ese parecido. Esa es la causa de las falsas
+  alarmas.
+- **El orden real de Rojas da más que los 30 órdenes falsos** (puesto 1 de 31, p ≈ 0.03). Es una señal modesta pero
+  específica a nivel de corpus: la secuencia de las seis categorías locales aparece más de lo que aparece cualquier
+  otra secuencia de las mismas cifras. **Es la primera señal a nivel de corpus que apunta al modelo de Rojas**, y es
+  coherente con lo que él dijo: la secuencia local está "en la cabeza de todo habitante" y es lo que se espera en la
+  costa.
+- *Candidatos específicos* (el orden real queda entre los primeros de sus 720 reordenamientos): **QU0465**
+  (Pachacamac; forma 0.94; 1.º de 720), **QU0451** (Ica; 5.º) y **QU0186** (entre Ica y Pisco; 5.º). Los tres son de la
+  costa. QU0431 (47.º) y QU0236 (157.º) no son específicos.
+- *Límites:* X31 no pasó su regla de validez; X31b se decidió después de ver el resultado; solo entran 78 fichas.
+  Es una pista para seguir, no un resultado firme.
+- Archivos: `x30_x31_familias_local.py`, `x31b_perfiles_falsos.py`, `x30_x31_resultados/`, `x30_x31_log.txt`.

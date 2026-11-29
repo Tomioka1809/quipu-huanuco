@@ -1,0 +1,338 @@
+{
+  "x31": {
+    "perfiles": {
+      "rojas": [
+        360.0,
+        440.0,
+        240.0,
+        180.0,
+        40.0,
+        120.0
+      ],
+      "murra": [
+        180.0,
+        440.0,
+        240.0,
+        200.0,
+        40.0,
+        120.0
+      ]
+    },
+    "controles": {
+      "rojas": 1.0,
+      "murra": 1.0
+    },
+    "recuperacion": {
+      "rojas@0.00": 1.0,
+      "rojas@0.10": 1.0,
+      "rojas@0.20": 1.0,
+      "rojas@0.30": 1.0,
+      "murra@0.00": 1.0,
+      "murra@0.10": 1.0,
+      "murra@0.20": 1.0,
+      "murra@0.30": 1.0
+    },
+    "falsas_alarmas": 0.083,
+    "valido": false,
+    "corpus": {
+      "con_candidato": 78,
+      "p_le_005": 26,
+      "esperado": 3.9,
+      "p_binomial": 0.0,
+      "top5": [
+        {
+          "ficha": "QU0465#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.9358,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 1
+        },
+        {
+          "ficha": "QU0451#1",
+          "procedencia": "Ica",
+          "forma": 0.8796,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 5
+        },
+        {
+          "ficha": "QU0431#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.8266,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 47
+        },
+        {
+          "ficha": "QU0236#1",
+          "procedencia": "Leymebamba",
+          "forma": 0.8094,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 157
+        },
+        {
+          "ficha": "QU0186#1",
+          "procedencia": "Between Ica and Pisco",
+          "forma": 0.8958,
+          "p": 0.003,
+          "puesto_orden_real_de_720": 5
+        }
+      ],
+      "top15": [
+        {
+          "ficha": "QU0465#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.9358,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 1
+        },
+        {
+          "ficha": "QU0451#1",
+          "procedencia": "Ica",
+          "forma": 0.8796,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 5
+        },
+        {
+          "ficha": "QU0431#1",
+          "procedencia": "Pachacamac",
+          "forma": 0.8266,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 47
+        },
+        {
+          "ficha": "QU0236#1",
+          "procedencia": "Leymebamba",
+          "forma": 0.8094,
+          "p": 0.001,
+          "puesto_orden_real_de_720": 157
+        },
+        {
+          "ficha": "QU0186#1",
+          "procedencia": "Between Ica and Pisco",
+          "forma": 0.8958,
+          "p": 0.003,
+          "puesto_orden_real_de_720": 5
+        },
+        {
+          "ficha": "QU0077#1",
+          "procedencia": "",
+          "forma": 0.7583,
+          "p": 0.004
+        },
+        {
+          "ficha": "QU0250#1",
+          "procedencia": "Leymebamba",
+          "forma": 0.7939,
+          "p": 0.006
+        },
+        {
+          "ficha": "QU0078#1",
+          "procedencia": "Monte de Cacatilla, Valle de Nazca",
+          "forma": 0.8332,
+          "p": 0.01
+        },
+        {
+          "ficha": "QU0152#1",
+          "procedencia": "Nazca",
+          "forma": 0.896,
+          "p": 0.011
+        },
+        {
+          "ficha": "QU0501#1",
+          "procedencia": "Incahuasi",
+          "forma": 0.8471,
+          "p": 0.013
+        },
+        {
+          "ficha": "QU0450#1",
+          "procedencia": "Pisco",
+          "forma": 0.8325,
+          "p": 0.015
+        },
+        {
+          "ficha": "QU0128#1",
+          "procedencia": "Ica",
+          "forma": 0.8388,
+          "p": 0.017
+        },
+        {
+          "ficha": "QU0370#1",
+          "procedencia": "Donation from the collection Belli",
+          "forma": 0.616,
+          "p": 0.018
+        },
+        {
+          "ficha": "QU0310#1",
+          "procedencia": "Santa",
+          "forma": 0.85,
+          "p": 0.021
+        },
+        {
+          "ficha": "QU0265#1",
+          "procedencia": "",
+          "forma": 0.7546,
+          "p": 0.023
+        }
+      ]
+    }
+  },
+  "x30": {
+    "familias": 7,
+    "fichas_en_familias": 17,
+    "lista": [
+      {
+        "fichas": [
+          "QU0148#1",
+          "QU0152#1",
+          "QU0547#1",
+          "QU0575#1"
+        ],
+        "sitios": [
+          "?",
+          "Nazca",
+          "Pachacamac"
+        ],
+        "aristas": [
+          {
+            "a": "QU0148#1",
+            "b": "QU0575#1",
+            "coseno": 0.9706
+          },
+          {
+            "a": "QU0148#1",
+            "b": "QU0152#1",
+            "coseno": 0.9784
+          },
+          {
+            "a": "QU0148#1",
+            "b": "QU0547#1",
+            "coseno": 0.9771
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0006#1",
+          "QU0310#1",
+          "QU0343#1"
+        ],
+        "sitios": [
+          "?",
+          "Paracas",
+          "Santa"
+        ],
+        "aristas": [
+          {
+            "a": "QU0006#1",
+            "b": "QU0343#1",
+            "coseno": 0.9964
+          },
+          {
+            "a": "QU0310#1",
+            "b": "QU0343#1",
+            "coseno": 0.9822
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0492#1",
+          "QU0502#1"
+        ],
+        "sitios": [
+          "Incahuasi"
+        ],
+        "aristas": [
+          {
+            "a": "QU0492#1",
+            "b": "QU0502#1",
+            "coseno": 0.9729
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0269#1",
+          "QU0442#1"
+        ],
+        "sitios": [
+          "Ica",
+          "Pueblo Libre, Lima, Peru"
+        ],
+        "aristas": [
+          {
+            "a": "QU0269#1",
+            "b": "QU0442#1",
+            "coseno": 0.9771
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0048#1",
+          "QU0346#1"
+        ],
+        "sitios": [
+          "Costa Sur",
+          "Nazca"
+        ],
+        "aristas": [
+          {
+            "a": "QU0048#1",
+            "b": "QU0346#1",
+            "coseno": 0.9999
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0490#1",
+          "QU0499#1"
+        ],
+        "sitios": [
+          "Incahuasi"
+        ],
+        "aristas": [
+          {
+            "a": "QU0490#1",
+            "b": "QU0499#1",
+            "coseno": 0.9948
+          }
+        ]
+      },
+      {
+        "fichas": [
+          "QU0479#1",
+          "QU0501#1"
+        ],
+        "sitios": [
+          "Incahuasi"
+        ],
+        "aristas": [
+          {
+            "a": "QU0479#1",
+            "b": "QU0501#1",
+            "coseno": 0.9928
+          }
+        ]
+      }
+    ],
+    "candidatos_en_familia": {
+      "QU0271#1": null,
+      "QU0485#1": null,
+      "QU0155#1": null,
+      "QU0501#1": [
+        "QU0479#1",
+        "QU0501#1"
+      ],
+      "QU0411#1": null,
+      "QU0100#1": null,
+      "QU0054#1": null,
+      "QU0244#1": null,
+      "QU0465#1": null,
+      "QU0451#1": null,
+      "QU0431#1": null,
+      "QU0236#1": null,
+      "QU0186#1": null
+    }
+  }
+}
