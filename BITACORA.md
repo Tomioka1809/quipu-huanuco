@@ -352,3 +352,30 @@ correrlo.
 - Nada de esto cambia la respuesta de la pregunta 2.
 - Se reporta como pista exploratoria y como coherencia etnohistórica: es la primera señal de corpus ligada al modelo.
 - Los candidatos locales específicos son QU0465, QU0451 y QU0186.
+
+## 2026-11-28/29 (~21:00-01:00) — Firma v4 (X37) y lista oficial final
+
+**Qué pasó:**
+- **Pre-registro de la v4** (3f6afe6), después del consejo de 5 asesores. Junta la secuencia de seis, los pares,
+  el cierre en par, la bipartición, "una sola vez" y una variante local.
+- **Enmienda v4.1** (fa8655e): C1 admite una cuerda añadida entre pares. Se hizo porque el control con la lectura de
+  Murra falló (0.90); en la mentoría, Rojas dijo que las cuerdas de 10 y 20 son "redundantes".
+- **Enmiendas de factibilidad, antes de ver resultados:**
+  - huéspedes grandes de ≤ 500 cuerdas (una ficha de 1650 cuerdas hacía inviable la corrida);
+  - corpus de ≤ 500 cuerdas (quedan fuera 4 de 398).
+- **Validación:** controles ✓; falsas alarmas 0 % y 1.7 % ✓; tablas excluidas 97 % ✓.
+  - La variante local detecta el 82-100 % ✓.
+  - **La completa, solo el 38-47 % en quipus chicos → la v4 no es válida.**
+- Se aplicó la alternativa: la lista de X31 sin los candidatos con > 50 % de cuerdas rotas.
+  - **Lista oficial: QU0118, QU0155, QU0485, QU0432, QU0198.**
+- **Corpus de la v4, descriptivo:** 9 de 355 frente a 17.8; 5 de los 9 mejores son de Pachacamac, por la variante
+  local.
+
+**Errores:**
+- La primera corrida de la validación no guardaba avance y tenía una ficha de 1650 cuerdas.
+- Un `pkill` mío cortó mi propio comando.
+- Las estimaciones de tiempo fueron demasiado optimistas.
+
+**Qué decidí:** respetar la regla de un solo intento.
+- La respuesta es la lista alternativa.
+- La variante local queda como siguiente paso validado a medias.

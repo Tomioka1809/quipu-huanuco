@@ -1,0 +1,44 @@
+{
+  "QU0198": {
+    "cuerdas": 32,
+    "variante": "v3-forma",
+    "forma": 0.868,
+    "sumas": [
+      10,
+      12,
+      12,
+      6,
+      2,
+      9
+    ],
+    "especifico": 15,
+    "rotas": 0,
+    "de": 15,
+    "tabla": false,
+    "magnitud_p": 1.0,
+    "total": null,
+    "corridas_p": 0.148,
+    "al_reves_p": 0.293
+  },
+  "QU0432": {
+    "cuerdas": 71,
+    "variante": "v3-forma",
+    "forma": 0.974,
+    "sumas": [
+      7,
+      6,
+      6,
+      5,
+      4,
+      4
+    ],
+    "especifico": 1,
+    "rotas": 3,
+    "de": 21,
+    "tabla": false,
+    "magnitud_p": 1.0,
+    "total": null,
+    "corridas_p": 0.002,
+    "al_reves_p": 0.633
+  }
+}

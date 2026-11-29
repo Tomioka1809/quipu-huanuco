@@ -856,3 +856,27 @@ candidato)
   - la regla "una sola vez" excluye el 97 % de las tablas.
   Su corpus se informa como evidencia descriptiva, no como respuesta.
 - Archivos: `x37_resultados/validacion.json`, `validacion.csv`, `validacion_avance.txt`, `x37_validar.log`.
+
+### Corpus de X37 (29-nov ~01:00; descriptivo, la firma no es válida)
+- **9 de 355** fichas con p ≤ 0.05, frente a 17.8 esperadas: **menos que el azar**. Es esperable, porque el p final
+  es el peor de dos nulos, una prueba conservadora. Por tamaño: 2 de 93 (≤ 30 cuerdas), 4 de 168 (31-100) y 3 de 94
+  (> 100).
+- **Top por p:**
+
+  | Ficha | Procedencia | Cuerdas | p | Puntaje local |
+  |---|---|---|---|---|
+  | QU0420 | Pachacamac | 216 | 0.010 | 0.91 |
+  | QU0546 | Pachacamac | 63 | 0.013 | 0.91 |
+  | QU0553 | sin sitio | 30 | 0.015 | 0.79 |
+  | QU0465 | Pachacamac | 72 | 0.028 | 0.94 |
+  | QU0233 | Leymebamba | 472 | 0.029 | (sierra 0.96) |
+  | QU0575 | sin sitio | 85 | 0.030 | |
+  | QU0435 | Pachacamac | 195 | 0.033 | 0.92 |
+  | QU0186 | entre Ica y Pisco | 13 | 0.035 | 0.90 |
+  | QU0452 | Pachacamac | 36 | 0.050 | |
+
+- **Observación descriptiva:** 5 de los 9 son de **Pachacamac**, casi todos por la **variante local** (las seis
+  categorías que Rojas espera en la costa, con puntajes de 0.91 a 0.94). QU0233 (Leymebamba, donde Rojas espera
+  planes) es el mejor de la variante completa (0.96).
+- No cambia la respuesta: es una pista para la variante local, que sí pasó su parte de la validación.
+- Archivos: `x37_resultados/corpus.json`, `corpus.csv`, `x37_corpus.log`, `evidencia_respaldo.json`.

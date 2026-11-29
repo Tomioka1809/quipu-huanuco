@@ -1,15 +1,17 @@
 # Respuesta: los cinco quipus que mejor representan el género de Huánuco
 
 > **Pregunta principal: nivel 2**, con los niveles 1 y 3. Detector integrado (X23, pre-registrado en 09a706d y
-> adoptado en a950f98), con la **lectura oficial "sin nudos = 0"** (Ronda 13) y el orden fijado con 10 000
-> permutaciones (X31). Datos: Open Quipu, commit `00f56d7`. Estado al 28-nov, 21:00.
+> adoptado en a950f98), con la **lectura oficial "sin nudos = 0"** (Ronda 13), el orden fijado con 10 000 permutaciones
+> (X31) y el **requisito de cuerdas rotas** de la regla de adopción de X37 (Ronda 17). Datos: Open Quipu, commit
+> `00f56d7`. Estado al 29-nov, 01:00.
 
 ## En una frase
 
-Integramos las dos lentes del equipo en **un solo detector**, lo probamos con quipus tipo Huánuco plantados en
-quipus reales (los encuentra en el **78-100 %** de los casos, con **3.3 %** de falsas alarmas) y lo corrimos sobre
-398 quipus, leyendo las cuerdas sin nudos como 0. Sus cinco candidatos son **QU0049, QU0118, QU0491, QU0155 y
-QU0485**. El que más pruebas resiste es **QU0118** (Ethnologisches Museum, Berlín).
+Integramos las dos lentes del equipo en **un solo detector** y lo probamos con quipus tipo Huánuco plantados en quipus
+reales: los encuentra en el **78-100 %** de los casos, con **3.3 %** de falsas alarmas. Lo corrimos sobre 398 quipus,
+leyendo las cuerdas sin nudos como 0, y descartamos los candidatos montados sobre cuerdas rotas. Los cinco candidatos
+son **QU0118, QU0155, QU0485, QU0432 y QU0198**. El que más pruebas resiste es **QU0118** (Ethnologisches Museum,
+Berlín).
 
 ## Por qué "sin nudos = 0"
 
@@ -50,47 +52,63 @@ Westfall-Young). **Top 5 = los cinco de menor p**, con 10 000 permutaciones para
 Con los ceros, los quipus huéspedes tienen más cuerdas evaluables y más candidatos, así que el ruido de fondo sube un
 poco. El detector sigue encontrando casi todos los plantados y sus falsas alarmas quedan debajo del 5 %.
 
+## Por qué esta lista: la firma v4 y la regla de cuerdas rotas (X37)
+
+Probamos una **firma v4** que junta lo que más pesa para el género según Rojas, la literatura y otros:
+- la secuencia de seis;
+- los pares iguales;
+- el cierre en par;
+- "una sola vez";
+- una variante local para la costa.
+
+Antes de correrla escribimos su validación y una regla de adopción.
+
+- **La v4 no pasó su validación.** Su variante completa detecta solo el 38-47 % del modelo plantado en quipus chicos:
+  allí, barajar los grupos vuelve a armar el patrón. Se aplicó la alternativa escrita antes: la lista del detector
+  integrado (X31), **sin los candidatos con más de la mitad de sus cuerdas rotas**.
+  - Salen QU0049 (6 de 10 rotas) y QU0491 (13 de 13).
+  - Entran QU0432 y QU0198, los siguientes por p.
+- **Lo que la v4 sí demostró:**
+  - su **variante local** (las seis categorías que Rojas espera en la costa) encuentra el 82-100 % de los casos
+    plantados, con 0-1.7 % de falsas alarmas;
+  - la regla **"una sola vez" rechaza el 97 % de las tablas**.
+  Ninguno de los cinco candidatos repite su bloque.
+
 ## Los cinco candidatos (pregunta 2)
 
-| # | Quipu | Museo · procedencia | Lente | p (10 000 perm.) | Qué se parece a Huánuco | A favor | En contra |
+| # | Quipu | Museo · procedencia | Cuerdas | p (10 000 perm.) | Qué se parece a Huánuco | A favor | En contra |
 |---|---|---|---|---|---|---|---|
-| 1 | QU0049 | Museo Nacional de Arqueología, Antropología e Historia, Lima · sin procedencia | Seis categorías | 0.009 | 3 / 5 / 4 / 2 / 2 / 2 (forma 0.89) | El p más bajo; aparece una sola vez | Números muy chicos (total 18): no resiste la magnitud. 6 de 10 cuerdas rotas. Poco específico (44.º de 180) |
-| 2 | **QU0118** | **Ethnologisches Museum, Berlín · procedencia "Marquez"** | Seis categorías | 0.013 | 246 / 425 / 338 / 243 / 50 / 80 (forma 0.81) | **El más sólido:** específico (7.º de 180), resiste la magnitud (p 0.016), 1 sola cuerda rota de 18, aparece una sola vez | No resiste el nulo por corridas (0.098); los totales (50 y 80) no son iguales |
-| 3 | QU0491 | Inkawasi, Cañete ("Quipu del Maní") | Embudo | 0.014 | Mitades de 3140 y 2880 | Viene de un centro administrativo inca; aparece una sola vez | **Las 13 cuerdas del candidato están rotas**; entra al top 5 en 8 de 10 semillas |
-| 4 | QU0155 | Ethnologisches Museum, Berlín · Ica | Seis categorías | 0.015 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | Está en el top 5 con las dos lecturas de las cuerdas sin nudos | Poco específico (101.º de 180); no resiste la magnitud ni las corridas |
-| 5 | QU0485 | Inkawasi, Cañete | Embudo | 0.015 | Mitades de 195 y 195 | También está en el top 5 con las dos lecturas; resiste las corridas (0.010) | 5 de 10 cuerdas rotas; el registro une dos quipus atados (UR264 y UR265) |
-| 6.º | QU0432 | Pisco | Seis categorías | 0.031 | 7 / 6 / 6 / 5 / 4 / 4 (forma 0.97) | **El parecido más específico** (1.º de 180); resiste las corridas | Números muy chicos: no resiste la magnitud |
+| 1 | **QU0118** | **Ethnologisches Museum, Berlín · procedencia "Marquez"** | 29 | 0.013 | 246 / 425 / 338 / 243 / 50 / 80 (forma 0.81) | **El más sólido:** específico (7.º de 180), números del orden del modelo (total 1382; resiste la magnitud, p 0.016), 1 sola cuerda rota de 18, aparece una sola vez | No resiste el nulo por corridas (0.098); los totales (50 y 80) no son iguales |
+| 2 | QU0155 | Ethnologisches Museum, Berlín · Ica | 30 | 0.015 | 6426 / 13367 / 13250 / 27812 / 9528 / 9094 (forma 0.80) | Está en el top 5 con las dos lecturas de las cuerdas sin nudos; 1 cuerda rota de 10 | Poco específico (101.º de 180); no resiste la magnitud ni las corridas |
+| 3 | QU0485 | Inkawasi, Cañete | 211 | 0.015 | Mitades de 195 y 195 | También está en el top 5 con las dos lecturas; resiste las corridas (0.010); su bloque no se repite | 5 de 10 cuerdas rotas (justo el límite); el registro une dos quipus atados (UR264 y UR265) |
+| 4 | **QU0432** | Ethnologisches Museum, Berlín · Pisco | 71 | 0.031 | 7 / 6 / 6 / 5 / 4 / 4 (forma 0.97) | **El parecido más específico** (1.º de 180: calza con el orden real mejor que con cualquier otro); resiste las corridas (0.002); 3 cuerdas rotas de 21 | Números muy chicos (total 32): no resiste la magnitud |
+| 5 | QU0198 | Ethnologisches Museum, Berlín · sin procedencia | 32 | 0.033 | 10 / 12 / 12 / 6 / 2 / 9 (forma 0.87) | Ninguna cuerda rota (0 de 15); aparece una sola vez | Números chicos (total 51); poco específico (15.º de 180); no resiste las corridas (0.15) |
 
 Huánuco: A, B = 800, 700 (estatal); C, D = 800, 580 (local); E, F = 500, 500. "Específico": puesto del reparto de
-Huánuco entre sus 180 reordenamientos posibles (X16); 1.º = el quipu calza mejor con el orden real que con cualquier
-otro. Cuerdas rotas: edición Large (X17). Evidencia completa en `exploratorio/x30_resultados/oficial.json`. Los cinco
-son los mismos con 1000 y con 10 000 permutaciones (X31); cuatro entran al top 5 en 10 de 10 semillas y QU0491 en 8.
+Huánuco entre sus 180 reordenamientos posibles (X16). Cuerdas rotas: edición Large (X17). Evidencia: `exploratorio/
+x30_resultados/oficial.json` y, para QU0198 y QU0432, `exploratorio/x37_resultados/evidencia_respaldo.json`.
 
 ### Cuánta evidencia tiene cada candidato (para priorizarlos)
-
-El orden de arriba es el del detector (menor p). Para un arqueólogo, el orden útil es el de **cuántas pruebas
-independientes resiste**. Ninguna cambia la lista: son descriptivas, escritas antes de correrlas (X16, X25, X26, X28)
-y repetidas con la lectura de ceros (X30).
 
 | Prioridad | Quipu | p | Específico (X16) | Magnitud (X25) | Corridas (X26) | Una sola vez (X28) | Cuerdas rotas | Pruebas que resiste |
 |---|---|---|---|---|---|---|---|---|
 | 1 | **QU0118** | 0.013 | ✓ 7.º de 180 | ✓ 0.016 | ✗ 0.098 | ✓ | 1 de 18 | **3 de 4** |
-| 2 | QU0485 | 0.015 | ✗ 86.º | no aplica (embudo) | ✓ 0.010 | ✓ | 5 de 10 | 2 de 3 |
-| 3 | QU0049 | 0.009 | ✗ 44.º | ✗ (total 18) | ✗ 0.15 | ✓ | 6 de 10 | 1 de 4 |
+| 2 | **QU0432** | 0.031 | ✓ 1.º | ✗ (total 32) | ✓ 0.002 | ✓ | 3 de 21 | **3 de 4** |
+| 3 | QU0485 | 0.015 | ✗ 86.º | no aplica (embudo) | ✓ 0.010 | ✓ | 5 de 10 | 2 de 3 |
 | 4 | QU0155 | 0.015 | ✗ 101.º | ✗ (total 79 487) | ✗ 0.47 | ✓ | 1 de 10 | 1 de 4 |
-| 5 | QU0491 | 0.014 | ✗ 19.º | no aplica (embudo) | ✗ 0.10 | ✓ | 13 de 13 | 1 de 3 |
-| mención | QU0432 | 0.031 | ✓ 1.º | ✗ (total 32) | ✓ 0.002 | ✓ | 3 de 21 | 3 de 4 |
-| mención | QU0501 | 0.105 | ✗ 16.º | ✓ 0.036 | ✓ 0.018 | ✓ | 8 de 21 | 3 de 4 |
+| 5 | QU0198 | 0.033 | ✗ 15.º | ✗ (total 51) | ✗ 0.15 | ✓ | 0 de 15 | 1 de 4 |
+| excluido | QU0049 | 0.009 | ✗ 44.º | ✗ (total 18) | ✗ 0.15 | ✓ | **6 de 10** | — |
+| excluido | QU0491 | 0.014 | ✗ 19.º | no aplica | ✗ 0.10 | ✓ | **13 de 13** | — |
 
 - **QU0118 es el mejor candidato:** calza con el orden real de Huánuco mejor que con 173 de sus 179 reordenamientos,
-  con números del orden del modelo (total 1382) y casi sin cuerdas rotas. Su procedencia en el catálogo es "Marquez", en el museo de
-  Berlín.
+  con números del orden del modelo y casi sin cuerdas rotas.
+- **QU0432 tiene el parecido más específico** de todo el corpus, pero con números muy chicos.
 - **QU0155 y QU0485 son los más estables:** están en el top 5 con las dos lecturas de las cuerdas sin nudos.
-- **QU0049 y QU0491 hay que leerlos con cuidado:** QU0049 tiene números muy chicos (de 2 a 5), y en QU0491 todas las
-  cuerdas del candidato están rotas.
-- **Ninguno sobrevive a la corrección por comparaciones múltiples** (q mínimo 0.72). Son candidatos para revisión
-  arqueológica, no hallazgos.
-- Color relativo (X22): ningún candidato reproduce la lógica de color del modelo (p de 0.27 a 0.68).
+- **Cuatro de los cinco son quipus chicos o medianos** (29-71 cuerdas), donde X36 mostró que los registros sin
+  repetición son más frecuentes.
+- **Ninguno sobrevive a la corrección por comparaciones múltiples.** Son candidatos para revisión arqueológica, no
+  hallazgos.
+- Color relativo (X22): ningún candidato reproduce la lógica de color del modelo.
 
 ## Antes: con las cuerdas sin nudos como faltantes (hasta la Ronda 12)
 

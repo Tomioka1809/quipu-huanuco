@@ -164,15 +164,22 @@ def main():
     # Candidatos: lista oficial (sin nudos = 0), p de 10 000 permutaciones (X31), evidencia de X30
     ev = {x["ficha"]: x for x in rj(EX / "x30_resultados" / "oficial.json")}
     x27 = {x["ficha"]: x for x in csv.DictReader(open(EX / "x27_resultados" / "orden.csv", encoding="utf-8"))}
-    top = sorted((x for x in ev.values() if x.get("puesto") and x["puesto"] <= 5), key=lambda x: x["puesto"])
-    for x in top:
-        x["p"] = float(x["p_integrado"])
+    # Lista oficial (regla de adopción de X37): X31 sin los candidatos con > 50 % de cuerdas rotas (QU0049, QU0491)
+    x31o = {x["ficha"]: float(x["p_10000"]) for x in csv.DictReader(open(EX / "x31_resultados" / "orden.csv", encoding="utf-8"))}
+    resp = rj(EX / "x37_resultados" / "evidencia_respaldo.json")["QU0198"]
+    ev["QU0198#1"] = dict(ficha="QU0198#1", lente="v3-forma", sumas_v3=resp["sumas"], rango_modelo_real=resp["especifico"],
+                          magnitud_p=resp["magnitud_p"], p_corridas=resp["corridas_p"], formato_tabla=resp["tabla"],
+                          auditoria=dict(rotas=resp["rotas"], cuerdas=resp["de"]))
+    OFICIAL = ["QU0118#1", "QU0155#1", "QU0485#1", "QU0432#1", "QU0198#1"]
+    top = [ev[f] for f in OFICIAL]
+    for i, x in enumerate(top, 1):
+        x["puesto"], x["p"] = i, x31o[x["ficha"]]
     FUERTE = "QU0118#1"
-    MUSEO = {"QU0049#1": "Museo Nacional, Lima · sin sitio", "QU0118#1": "Museo Etnológico de Berlín · \"Marquez\"",
-             "QU0491#1": "Inkawasi, Cañete", "QU0155#1": "Museo Etnológico de Berlín · Ica",
-             "QU0485#1": "Inkawasi, Cañete"}
-    CORTO = {"QU0049#1": "Lima", "QU0118#1": "más evidencia", "QU0491#1": "Inkawasi", "QU0155#1": "Ica",
-             "QU0485#1": "Inkawasi"}
+    MUSEO = {"QU0118#1": "Museo Etnológico de Berlín · \"Marquez\"", "QU0155#1": "Museo Etnológico de Berlín · Ica",
+             "QU0485#1": "Inkawasi, Cañete", "QU0432#1": "Museo Etnológico de Berlín · Pisco",
+             "QU0198#1": "Museo Etnológico de Berlín · sin sitio"}
+    CORTO = {"QU0118#1": "más evidencia", "QU0155#1": "Ica", "QU0485#1": "Inkawasi", "QU0432#1": "Pisco",
+             "QU0198#1": "sin sitio"}
 
     def pruebas(x):
         lista = [(x.get("rango_modelo_real") or 999) <= 9]                 # específico: 5 % de los 180 órdenes
@@ -462,13 +469,14 @@ ul.limpia{list-style:none}ul.limpia li{margin:10px 0;padding-left:28px;position:
       <ul class="limpia">
         <li><b>QU0118</b> (Museo de Berlín): averiguar qué lugar es su procedencia "Marquez".</li>
         <li><b>QU0155 y QU0485:</b> candidatos con las dos lecturas de las cuerdas sin nudos; en QU0485 la mitad de esas cuerdas están rotas.</li>
-        <li><b>QU0491</b> (Inkawasi): todas las cuerdas del tramo están rotas; revisar el original.</li>
-        <li><b>QU0049</b> (Museo Nacional, Lima): números muy chicos (de 2 a 5).</li>
+        <li><b>QU0432</b> (Pisco): el parecido más específico del corpus, con números muy chicos.</li>
+        <li>Descartamos los candidatos montados sobre cuerdas rotas (QU0049 y QU0491).</li>
         <li><b>QU0501</b> (Inkawasi): el mejor con la lectura anterior; ¿registro único o tabla de cuentas?</li>
       </ul>
     </div>
     <div class="card">
       <p><b>Siguiente paso</b></p>
+      <p style="margin-top:8px">Una firma de la <b>variante local</b> (las seis categorías que Rojas espera en la costa): ya encuentra el 82-100 % de los casos escondidos con 0-2 % de falsas alarmas; falta aplicarla al corpus.</p>
       <p style="margin-top:8px">Cada transcripción colonial de <i>Textos andinos</i> puede ser un modelo nuevo, probado con el mismo método: por ejemplo, el censo y el tributo de Canta (1549).</p>
       <p style="margin-top:12px">Repo con cada regla pre-registrada, la ficha de evidencia de cada candidato y una bitácora con nuestros errores. Uso de IA declarado.</p>
     </div>
